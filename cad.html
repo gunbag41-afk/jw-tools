@@ -76,7 +76,7 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
  </div>
  <div class="pane" id="p-open">
   <div class="row">
-   <button id="bPick">DXF 파일 열기</button>
+   <button id="bPick">DXF 파일 열기</button><button id="bRecent" hidden>최근 도면 열기</button>
    <input id="file" type="file" accept=".dxf,.DXF,.dwg,.DWG" hidden>
    <button id="bFit2">화면맞춤</button><button id="bShowBg" class="on">불러온 도면 보기</button><button id="bShowMy" class="on">내 그림 보기</button><button id="bColor" class="on">색상</button>
   </div>
@@ -554,7 +554,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   setBg(res,f.name);save();fit();
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소를 불러왔어요. 저장하는 중…`;
-  idb.set('bg',{list:res.list,lays:res.lays,name:f.name}).then(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. 다음에 열어도 그대로 남아 있어요.`}).catch(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. (용량이 커서 앱을 닫으면 다시 열어야 해요)`})}
+  idb.set('bg',{list:res.list,lays:res.lays,name:f.name}).then(()=>{try{localStorage.setItem('jwcadRecent',f.name)}catch(e){}$('bRecent').hidden=false;$('bRecent').textContent='최근 도면 열기: '+(f.name.length>18?f.name.slice(0,17)+'…':f.name);msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. 다음에는 <b>최근 도면 열기</b>로 바로 열 수 있어요.`}).catch(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. (용량이 커서 앱을 닫으면 다시 열어야 해요)`})}
  catch(err){msg.textContent='파일을 읽지 못했어요: '+err.message+' — 파일이 너무 크면 필요한 층·구역만 잘라서 DXF로 저장해 보세요.'}};
 
 /* ===== 덕트 물량 ===== */
@@ -575,7 +575,8 @@ $('bCopy').onclick=async()=>{calc();try{await navigator.clipboard.writeText(calc
 
 new ResizeObserver(resize).observe($('stage'));
 setTool('dim');renderLayers();resize();calc();if(first)fit();
-idb.get('bg').then(v=>{if(v&&v.list&&v.list.length){setBg(v,v.name);const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');$('openMsg').innerHTML=`<b>${esc(v.name||'도면')}</b> — ${v.list.length.toLocaleString()}개 요소`}}).catch(()=>{});
+{let rn=null;try{rn=localStorage.getItem('jwcadRecent')}catch(e){}$('bRecent').hidden=false;if(rn){$('bRecent').textContent='최근 도면 열기: '+(rn.length>18?rn.slice(0,17)+'…':rn)}}
+$('bRecent').onclick=async()=>{const msg=$('openMsg');msg.textContent='최근 도면을 여는 중…';try{const v=await idb.get('bg');if(v&&v.list&&v.list.length){hidLy=new Set(Object.keys(v.lays||{}).filter(k=>v.lays[k].off));showBg=true;$('bShowBg').classList.add('on');setBg(v,v.name);fit();const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');msg.innerHTML=`<b>${esc(v.name||'도면')}</b> — ${v.list.length.toLocaleString()}개 요소`}else msg.textContent='저장된 최근 도면이 없어요. DXF 파일을 열어주세요.'}catch(e){msg.textContent='최근 도면을 열지 못했어요.'}};
 }
 </script>
 </body>
