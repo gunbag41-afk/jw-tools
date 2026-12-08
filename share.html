@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JW 현장 공유함</title>
+<meta name="claude:search" content="현장 사진, 메모, 도면·문서 파일을 팀원과 한곳에 올리고 내려받는 모바일 공유 게시판입니다. 현장별로 모아보고 검색하며, 사진은 크게 보고 파일은 휴대폰으로 받을 수 있습니다. 짙은 남색 바탕에 노란 강조색의 카드형 피드입니다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 현장 사무실 게시판, 빠르고 실용적
+   IDEA: 현장 작업일보 철 — 날짜순으로 끼워 넣는 사진·메모·도면
+   PICTURE: 사진이 크게 깔린 카드 피드 자체
+   COLOUR/TYPE: JW 캐드와 같은 청사진 남색 + 형광 노랑, IBM Plex Sans KR
+   LAYOUT: 위 현장 필터, 작성 카드, 아래로 흐르는 피드 */
+:root{color-scheme:dark;--bg:#0a1f38;--card:#102a4a;--line:#1f4470;--ink:#e8f1ff;--mute:#9db6d6;--acc:#ffd23f;--cy:#4fd1ff;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,textarea{font-size:16px;background:#0b2340;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.pri{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 0 8px}
+.top h1{margin:0;font-size:22px;line-height:1.1}
+.top small{margin-left:auto;color:var(--mute);font-size:13px;text-align:right}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.chips button{flex:none;min-height:36px;border-radius:18px;font-size:14px}
+.chips button.on{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weight:700}
+#q{margin-bottom:10px;padding:8px 12px}
+</style>
+<header><div class="wrap">
+ <div class="top"><h1>JW 현장 공유함</h1><small id="who"></small><button id="bMe" style="min-height:36px;font-size:13px">설정</button></div>
+ <div class="chips" id="chips"></div>
+ <input id="q" type="search" placeholder="메모·파일 이름 검색" aria-label="검색">
+</div></header>
+
+<style>
+#compose{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}
+#compose textarea{min-height:76px;resize:vertical;margin-top:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btns .pri{margin-left:auto}
+#atts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.att{display:flex;align-items:center;gap:6px;background:#0b2340;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;font-size:14px;max-width:100%}
+.att img{width:40px;height:40px;object-fit:cover;border-radius:6px}
+.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att button{min-height:34px;padding:0 10px}
+#bar{height:6px;background:#0b2340;border-radius:3px;margin-top:10px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#status{font-size:14px;color:var(--mute);margin-top:6px;min-height:1em}
+#readonly{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px;margin:14px 0;color:var(--mute);font-size:14px}
+</style>
+<main class="wrap">
+ <section id="compose" hidden>
+  <input id="site" list="sites" placeholder="현장 이름 (예: 판교 OO빌딩 B1)" aria-label="현장 이름"><datalist id="sites"></datalist>
+  <textarea id="memo" placeholder="메모 — 작업 내용, 특이사항, 요청사항"></textarea>
+  <div id="atts"></div>
+  <div class="btns">
+   <button id="bPhoto">📷 사진</button><button id="bFile">📎 파일</button>
+   <input id="fPhoto" type="file" accept="image/*" multiple hidden><input id="fFile" type="file" multiple hidden>
+   <button id="bPost" class="pri">올리기</button>
+  </div>
+  <div id="bar" hidden><i></i></div><div id="status"></div>
+ </section>
+ <p id="readonly" hidden></p>
+
+<style>
+#feed{display:grid;gap:14px;padding-bottom:40px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;padding:12px 12px 0;flex-wrap:wrap}
+.av{width:32px;height:32px;border-radius:50%;background:#1f6f9c;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.nm{font-weight:600}
+.tm{color:var(--mute);font-size:13px}
+.site{margin-left:auto;background:rgba(255,210,63,.14);color:var(--acc);border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.memo{padding:8px 12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;padding:10px 12px 0}
+.photos.one{grid-template-columns:1fr}
+.photos button{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#0b2340;min-height:0}
+.photos.one button{aspect-ratio:4/3}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.files{display:grid;gap:6px;padding:10px 12px 0}
+.file{display:flex;align-items:center;gap:10px;background:#0b2340;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+.file b{font-size:13px;color:var(--cy);flex:none;width:42px}
+.file span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.file small{color:var(--mute);font-size:13px;white-space:nowrap}
+.pf{display:flex;justify-content:flex-end;padding:8px 12px 12px;gap:6px}
+.pf button{min-height:36px;font-size:14px;color:var(--mute);background:none}
+.pf button.arm{color:#fff;background:#b3261e;border-color:#b3261e}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--line);border-radius:14px}
+</style>
+ <div id="feed"><div class="empty" id="loading">불러오는 중…</div></div>
+</main>
+
+<style>
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:flex;flex-direction:column}
+#viewer img{flex:1;min-height:0;object-fit:contain;width:100%}
+#viewer .vb{display:flex;gap:8px;justify-content:center;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#06142a;border:1px solid var(--line);border-radius:12px;padding:10px 16px;z-index:30;font-size:15px;max-width:90vw}
+</style>
+<style>
+#setup{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:20px 16px}
+#setup .box{max-width:520px;margin:0 auto;display:grid;gap:12px}
+#setup h2{margin:0;font-size:24px}#setup p{margin:0;color:var(--mute);font-size:14px}
+#setup label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+</style>
+<div id="setup" hidden><div class="box">
+ <h2>공유함 설정</h2>
+ <p id="setupInfo">처음 한 번만 하면 돼요. 팀원은 초대 링크로 열면 이름만 넣으면 돼요.</p>
+ <div id="cfgFields"><label>Supabase 주소 (Project URL)<input id="cfgU" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
+ <label style="margin-top:10px">공개 키 (anon 또는 publishable key)<input id="cfgK" placeholder="eyJ… 또는 sb_publishable_…" autocomplete="off"></label></div>
+ <label>내 이름 (글 올릴 때 표시돼요)<input id="cfgN" placeholder="예: 박OO"></label>
+ <button id="cfgSave" class="pri">저장하고 시작</button>
+ <button id="cfgInvite" hidden>팀원 초대 링크 복사</button>
+ <p id="cfgMsg"></p>
+</div></div>
+<div id="viewer" hidden><img id="vImg" alt="사진 크게 보기"><div class="vb"><button id="vPrev">◀ 이전</button><button id="vSave">받기</button><button id="vClose" class="pri">닫기</button><button id="vNext">다음 ▶</button></div></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const toast=(t,ms=2600)=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms)};
+const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+'MB':n>=1024?Math.round(n/1024)+'KB':n+'B';
+function fmtTime(t){const d=new Date(t),now=new Date(),m=(now-d)/60000;if(m<1)return'방금';if(m<60)return Math.floor(m)+'분 전';
+ const hm=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+ if(d.toDateString()===now.toDateString())return'오늘 '+hm;const y=new Date(now);y.setDate(y.getDate()-1);if(d.toDateString()===y.toDateString())return'어제 '+hm;
+ return`${d.getMonth()+1}월 ${d.getDate()}일 ${hm}`}
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ===== 설정 (Supabase 주소·키·이름) ===== */
+let CFG=null,ME='',DEV=ls.get('jwsDev');if(!DEV){DEV=Math.random().toString(36).slice(2,12);ls.set('jwsDev',DEV)}
+try{const q=new URLSearchParams(location.search).get('c');if(q){const j=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));if(j.u&&j.k){ls.set('jwsCfg',JSON.stringify({u:j.u,k:j.k}))}history.replaceState(null,'',location.pathname)}}catch(e){}
+try{CFG=JSON.parse(ls.get('jwsCfg')||'null')}catch(e){}ME=ls.get('jwsName')||'';
+function inviteLink(){const b=btoa(unescape(encodeURIComponent(JSON.stringify({u:CFG.u,k:CFG.k})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return location.origin+location.pathname+'?c='+b}
+function showSetup(){$('setup').hidden=false;$('cfgFields').hidden=!!CFG&&!showSetup.full;$('cfgU').value=CFG?CFG.u:'';$('cfgK').value=CFG?CFG.k:'';$('cfgN').value=ME;$('cfgInvite').hidden=!CFG;
+ $('setupInfo').textContent=CFG?'이름을 넣으면 바로 시작해요.':'처음 한 번만 하면 돼요. 팀원은 초대 링크로 열면 이름만 넣으면 돼요.'}
+$('cfgSave').onclick=async()=>{const u=$('cfgU').value.trim().replace(/\/+$/,''),k=$('cfgK').value.trim(),n=$('cfgN').value.trim();
+ if(!$('cfgFields').hidden&&(!/^https:\/\/.+/.test(u)||k.length<20)){$('cfgMsg').textContent='Supabase 주소와 공개 키를 정확히 붙여넣어 주세요.';return}
+ if(!n){$('cfgMsg').textContent='이름을 넣어주세요.';return}
+ if(!$('cfgFields').hidden){CFG={u,k};ls.set('jwsCfg',JSON.stringify(CFG))}ME=n;ls.set('jwsName',n);
+ $('cfgMsg').textContent='연결 확인 중…';try{await api('/rest/v1/posts?select=id&limit=1');$('setup').hidden=true;$('cfgMsg').textContent='';start()}
+ catch(e){$('cfgMsg').textContent='연결하지 못했어요: '+e.message+' — 주소·키와 SQL 설정을 확인해 주세요.'}};
+$('cfgInvite').onclick=async()=>{const l=inviteLink();try{await navigator.clipboard.writeText(l);$('cfgMsg').textContent='초대 링크를 복사했어요. 카톡에 붙여넣어 팀원에게 보내세요.'}catch(e){$('cfgMsg').textContent=l}};
+$('bMe').onclick=()=>{showSetup.full=true;showSetup()};
+
+/* ===== Supabase 연결 (라이브러리 없이 직접) ===== */
+function hdr(extra){const h={apikey:CFG.k,...extra};if(CFG.k.startsWith('eyJ'))h.Authorization='Bearer '+CFG.k;return h}
+async function api(path,opt={}){const r=await fetch(CFG.u+path,{...opt,headers:hdr(opt.headers||{})});if(!r.ok){let m=r.status+'';try{const j=await r.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}const t=await r.text();return t?JSON.parse(t):null}
+async function putObj(path,blob){const r=await fetch(`${CFG.u}/storage/v1/object/files/${path}`,{method:'POST',headers:hdr({'Content-Type':'application/octet-stream','x-upsert':'true'}),body:blob});
+ if(!r.ok){let m=r.status+'';try{const j=await r.json();m=j.message||j.error||m}catch(e){}if(r.status===413||/size/i.test(m))m='파일 조각이 너무 커요';throw new Error(m)}}
+const pubUrl=p=>`${CFG.u}/storage/v1/object/public/files/${p}`;
+async function delObjs(paths){if(!paths.length)return;await fetch(`${CFG.u}/storage/v1/object/files`,{method:'DELETE',headers:hdr({'Content-Type':'application/json'}),body:JSON.stringify({prefixes:paths})})}
+
+/* ===== 파일 저장: 사진은 줄이고, 나머지는 압축해서 45MB 조각으로 ===== */
+const PART=45*1024*1024;
+let heicLib=null;
+function loadHeic(){return heicLib||(heicLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';sc.onload=()=>window.heic2any?res(window.heic2any):rej(new Error('변환기 없음'));sc.onerror=()=>{heicLib=null;rej(new Error('HEIC 변환기를 불러오지 못했어요'))};document.head.appendChild(sc)}))}
+async function shrink(file){let bmp;const isHeic=/heic|heif/i.test(file.type)||/\.(heic|heif)$/i.test(file.name);
+ try{bmp=await createImageBitmap(file)}catch(e){if(!isHeic)throw e;$('status').textContent='HEIC 사진을 JPG로 바꾸는 중…';const h=await loadHeic();let o=await h({blob:file,toType:'image/jpeg',quality:.9});if(Array.isArray(o))o=o[0];bmp=await createImageBitmap(o)}
+ const M=2400,k=Math.min(1,M/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('사진 변환 실패')),'image/jpeg',.85))}
+async function gz(blob){if(!window.CompressionStream)return null;return await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()}
+async function storeFile(pid,idx,file,onProg){const name=file.name;
+ if(/^image\//.test(file.type)||/\.(heic|heif|jpe?g|png|webp|gif)$/i.test(name)){try{const b=await shrink(file);const p=`${pid}/${idx}.jpg`;await putObj(p,b);onProg(1);return{n:name.replace(/\.[^.]+$/,'')+'.jpg',sz:b.size,k:'img',ps:[p],enc:'raw'}}catch(e){if(/조각|413/.test(e.message))throw e}}
+ let body=file,enc='raw';if(!/\.(jpe?g|png|mp4|mov|zip|gz|7z|rar|pdf|xlsx|docx|pptx)$/i.test(name)){$('status').textContent=`압축하는 중… ${name}`;const z=await gz(file);if(z&&z.size<file.size*.9){body=z;enc='gz'}}
+ const ps=[];for(let o=0,i=0;o<body.size;o+=PART,i++){const p=`${pid}/${idx}-${i}`;await putObj(p,body.slice(o,o+PART));ps.push(p);onProg(Math.min(1,(o+PART)/body.size))}
+ return{n:name,sz:file.size,k:/\.pdf$/i.test(name)?'pdf':'file',ps,enc}}
+async function loadFile(f,onProg){const parts=[];for(let i=0;i<f.ps.length;i++){const r=await fetch(pubUrl(f.ps[i]));if(!r.ok)throw new Error('파일을 찾지 못했어요');parts.push(await r.blob());onProg((i+1)/f.ps.length)}
+ let b=new Blob(parts);if(f.enc==='gz')b=await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob();return b}
+async function saveFile(f){try{toast('받는 중… 0%',60000);const b=await loadFile(f,p=>toast(`받는 중… ${Math.round(p*100)}%`,60000));
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('받았어요 — 다운로드 폴더를 확인하세요')}
+ catch(e){toast('받지 못했어요: '+((e&&e.message)||e))}}
+
+/* ===== 화면 ===== */
+let posts=[],site='전체',pending=[],busy=false,viewList=[],viewIdx=0,loaded=false;
+function shown(){const q=$('q').value.trim().toLowerCase();return posts.filter(p=>(site==='전체'||p.site===site)&&(!q||(p.memo||'').toLowerCase().includes(q)||(p.site||'').toLowerCase().includes(q)||(p.by_name||'').toLowerCase().includes(q)||(p.files||[]).some(f=>f.n.toLowerCase().includes(q))))}
+function renderChips(){const s=[...new Set(posts.map(p=>p.site).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+ $('chips').innerHTML=['전체',...s].map(x=>`<button class="${x===site?'on':''}" data-s="${esc(x)}">${esc(x)}${x==='전체'?' '+posts.length:''}</button>`).join('');
+ $('sites').innerHTML=s.map(x=>`<option value="${esc(x)}">`).join('')}
+function render(){renderChips();const list=shown(),fe=$('feed');
+ if(!list.length){fe.innerHTML=`<div class="empty">${posts.length?'조건에 맞는 글이 없어요.':'아직 올라온 글이 없어요. 위에서 첫 사진이나 파일을 올려보세요.'}</div>`;return}
+ fe.innerHTML=list.map(p=>{const nm=p.by_name||'팀원',imgs=(p.files||[]).filter(f=>f.k==='img'),fls=(p.files||[]).filter(f=>f.k!=='img'),mine=p.dev===DEV;
+  return`<article class="post" data-id="${esc(p.id)}">
+  <div class="ph"><div class="av">${esc(nm.slice(0,1))}</div><div><div class="nm">${esc(nm)}</div><div class="tm">${esc(fmtTime(p.t))}</div></div>${p.site?`<span class="site">${esc(p.site)}</span>`:''}</div>
+  ${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
+  ${imgs.length?`<div class="photos${imgs.length===1?' one':''}">${imgs.map((f,i)=>`<button data-v="${i}" aria-label="사진 크게 보기"><img loading="lazy" src="${esc(pubUrl(f.ps[0]))}" alt="${esc(f.n)}"></button>`).join('')}</div>`:''}
+  ${fls.length?`<div class="files">${fls.map((f,i)=>`<div class="file"><b>${esc((f.n.split('.').pop()||'').toUpperCase().slice(0,4))}</b><span>${esc(f.n)}</span><small>${esc(fmtSize(f.sz||0))}</small><button data-f="${i}">받기</button></div>`).join('')}</div>`:''}
+  <div class="pf">${mine?`<button data-del>삭제</button>`:''}</div></article>`}).join('')}
+async function refresh(){try{const rows=await api('/rest/v1/posts?select=*&order=t.desc&limit=300');posts=rows||[];loaded=true;render()}
+ catch(e){if(!loaded)$('feed').innerHTML=`<div class="empty">글을 불러오지 못했어요: ${esc(e.message)}<br>무료 Supabase는 1주일 쓰지 않으면 잠들어요. Supabase 사이트에서 다시 켜주세요.</div>`}}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;render()});
+$('q').addEventListener('input',()=>{clearTimeout(render.t);render.t=setTimeout(render,200)});
+$('feed').addEventListener('click',async e=>{const art=e.target.closest('.post');if(!art)return;const p=posts.find(x=>x.id===art.dataset.id);if(!p)return;
+ const v=e.target.closest('[data-v]'),f=e.target.closest('[data-f]'),d=e.target.closest('[data-del]');
+ if(v){viewList=p.files.filter(x=>x.k==='img');viewIdx=+v.dataset.v;openViewer();return}
+ if(f){saveFile(p.files.filter(x=>x.k!=='img')[+f.dataset.f]);return}
+ if(d){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='한 번 더 누르면 삭제';setTimeout(()=>{d.classList.remove('arm');d.textContent='삭제'},2500);return}
+  try{await api('/rest/v1/posts?id=eq.'+encodeURIComponent(p.id),{method:'DELETE'});delObjs((p.files||[]).flatMap(x=>x.ps)).catch(()=>{});toast('삭제했어요');refresh()}catch(err){toast('삭제하지 못했어요')}}});
+function openViewer(){const f=viewList[viewIdx];if(!f)return;$('vImg').src=pubUrl(f.ps[0]);$('viewer').hidden=false;$('vPrev').hidden=$('vNext').hidden=viewList.length<2}
+$('vClose').onclick=()=>$('viewer').hidden=true;
+$('vPrev').onclick=()=>{viewIdx=(viewIdx-1+viewList.length)%viewList.length;openViewer()};
+$('vNext').onclick=()=>{viewIdx=(viewIdx+1)%viewList.length;openViewer()};
+$('vSave').onclick=()=>saveFile(viewList[viewIdx]);
+document.addEventListener('keydown',e=>{if($('viewer').hidden)return;if(e.key==='Escape')$('vClose').click();if(e.key==='ArrowLeft')$('vPrev').click();if(e.key==='ArrowRight')$('vNext').click()});
+
+/* ===== 글쓰기 ===== */
+function renderAtts(){$('atts').innerHTML=pending.map((f,i)=>`<div class="att">${f.url?`<img src="${f.url}" alt="">`:''}<span>${esc(f.file.name)}</span><small style="color:var(--mute)">${esc(fmtSize(f.file.size))}</small><button data-x="${i}" aria-label="빼기">✕</button></div>`).join('')}
+function addFiles(list){for(const file of list){pending.push({file,url:/^image\/(jpeg|png|webp|gif)$/.test(file.type)?URL.createObjectURL(file):''})}renderAtts()}
+$('bPhoto').onclick=()=>$('fPhoto').click();$('bFile').onclick=()=>$('fFile').click();
+$('fPhoto').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('fFile').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('atts').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const it=pending.splice(+b.dataset.x,1)[0];if(it&&it.url)URL.revokeObjectURL(it.url);renderAtts()});
+{const s=ls.get('jwshareSite');if(s)$('site').value=s}
+$('bPost').onclick=async()=>{if(busy)return;const memo=$('memo').value.trim(),st=$('site').value.trim();
+ if(!memo&&!pending.length){toast('메모를 쓰거나 사진·파일을 골라주세요');return}
+ busy=true;$('bPost').disabled=true;$('bar').hidden=false;const bar=$('bar').firstElementChild;const files=[],failed=[],total=pending.length;
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ try{for(let i=0;i<pending.length;i++){const it=pending[i];$('status').textContent=`올리는 중 (${i+1}/${total}) ${it.file.name}`;
+   try{files.push(await storeFile(id,i,it.file,p=>{bar.style.width=Math.round((i+p)/total*100)+'%'}))}catch(e){failed.push(it.file.name+' ('+((e&&e.message)||e)+')')}}
+  if(failed.length&&!files.length&&!memo)throw new Error(failed.join(', '));
+  await api('/rest/v1/posts',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,t:Date.now(),by_name:ME,dev:DEV,site:st,memo,files})});
+  ls.set('jwshareSite',st);
+  pending.forEach(it=>it.url&&URL.revokeObjectURL(it.url));pending=[];renderAtts();$('memo').value='';$('status').textContent=failed.length?'못 올린 파일: '+failed.join(', '):'';toast(failed.length?`올렸어요 (${failed.length}개 실패)`:'올렸어요');refresh()}
+ catch(e){$('status').textContent='올리지 못했어요: '+((e&&e.message)||e)+(/quota|exceed|full/i.test(String(e&&e.message))?' — 저장 공간(1GB)이 가득 찼어요. 오래된 글을 지워주세요.':'')}
+ finally{busy=false;$('bPost').disabled=false;setTimeout(()=>{$('bar').hidden=true;bar.style.width='0'},600)}};
+
+/* ===== 시작 ===== */
+let timer=0;
+function start(){$('who').textContent=ME?ME+' 님':'';$('compose').hidden=false;$('loading')&&($('loading').textContent='불러오는 중…');refresh();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh()},20000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG&&ME)refresh()});
+if(!CFG||!ME)showSetup();else start();
+}
+</script>
+</body>
+</html>
