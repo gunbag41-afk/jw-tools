@@ -1,7 +1,7 @@
 {
  "id": "jw-cad",
- "name": "JW 모바일 캐드",
- "short_name": "모바일캐드",
+ "name": "지Woon's CAD",
+ "short_name": "지운CAD",
  "start_url": "cad.html",
  "scope": "cad.html",
  "display": "standalone",

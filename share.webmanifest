@@ -1,7 +1,7 @@
 {
  "id": "jw-share",
- "name": "JW 현장 공유함",
- "short_name": "현장공유함",
+ "name": "지Woon's SHARE",
+ "short_name": "지운SHARE",
  "start_url": "share.html",
  "scope": "share.html",
  "display": "standalone",
