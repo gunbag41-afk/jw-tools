@@ -70,7 +70,7 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
 </style>
 <div id="sheet">
  <div class="pane show" id="p-draw">
-  <div class="row"><span id="tools" style="display:flex;gap:6px"></span><span id="optTxt" hidden><input id="tTxt" value="SA-1 급기" aria-label="글자" style="width:130px"></span>
+  <div class="row"><span id="tools" style="display:flex;gap:6px"></span><span id="optTxt" hidden><input id="tTxt" value="" placeholder="넣을 글자" aria-label="글자" style="width:130px"></span>
    <button id="bUndo">↶</button><button id="bRedo">↷</button><button id="bPng">이미지</button><button id="bDxf">DXF</button><button id="danger">전체 지우기</button></div>
   <span hidden><select id="grid"><option selected>100</option></select><button id="bSnap"></button><button id="bOrtho"></button><button id="bFit"></button><span id="optDuct"><input id="dW" value="400"><input id="dH" value="300"></span></span>
  </div>
@@ -229,7 +229,7 @@ let ents=[],bgs=[],LAYS={},undo=[],redo=[],tool='dim',view={s:.12,ox:40,oy:260},
 let hidLy=new Set(),bgVer=0,bgName='';
 const save=()=>{try{localStorage.setItem('jwcad1',JSON.stringify({ents,view,manual,std:$('std').value,hid:[...hidLy]}))}catch(e){}};
 try{const d=JSON.parse(localStorage.getItem('jwcad1')||'null');if(d){ents=(d.ents||[]).filter(e=>!e.bg);hidLy=new Set(d.hid||[]);view=d.view||view;manual=d.manual||[];if(d.std)$('std').value=d.std}else first=true}catch(e){first=true}
-if(first){ents=[{t:'duct',x1:0,y1:0,x2:6200,y2:0,w:600,h:400},{t:'duct',x1:6200,y1:0,x2:6200,y2:3800,w:400,h:300},{t:'duct',x1:6200,y1:3800,x2:9800,y2:3800,w:400,h:300},{t:'dim',x1:0,y1:-900,x2:6200,y2:-900},{t:'text',x1:300,y1:-450,h:250,s:'SA-1 급기'}];$('sample').textContent='예시 도면 — 지우고 새로 그리세요'}
+{const isSample=e=>(e.t==='duct'&&((e.x1===0&&e.y1===0&&e.x2===6200&&e.y2===0)||(e.x1===6200&&e.y1===0&&e.x2===6200&&e.y2===3800)||(e.x1===6200&&e.y1===3800&&e.x2===9800&&e.y2===3800)))||(e.t==='dim'&&e.x1===0&&e.y1===-900&&e.x2===6200&&e.y2===-900)||(e.t==='text'&&e.s==='SA-1 급기'&&e.x1===300&&e.y1===-450);const n0=ents.length;ents=ents.filter(e=>!isSample(e));if(ents.length!==n0){try{localStorage.setItem('jwcad1',JSON.stringify({ents,view,manual,std:$('std').value,hid:[...hidLy]}))}catch(e){}}}
 const push=()=>{undo.push(JSON.stringify(ents));if(undo.length>80)undo.shift();redo=[]};
 const W2S=(x,y)=>[x*view.s+view.ox,y*view.s+view.oy];
 const S2W=(x,y)=>[(x-view.ox)/view.s,(y-view.oy)/view.s];
