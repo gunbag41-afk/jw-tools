@@ -97,6 +97,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .pf{display:flex;justify-content:flex-end;padding:8px 12px 12px;gap:6px}
 .pf button{min-height:36px;font-size:14px;color:var(--mute);background:none}
 .pf button.arm{color:#fff;background:#b3261e;border-color:#b3261e}
+.post.qd{border-style:dashed;border-color:var(--acc)}
+.post.qd .tm{color:var(--acc)}
 .empty{text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--line);border-radius:14px}
 </style>
  <div id="feed"><div class="empty" id="loading">불러오는 중…</div></div>
@@ -189,17 +191,17 @@ function shown(){const q=$('q').value.trim().toLowerCase();return posts.filter(p
 function renderChips(){const s=[...new Set(posts.map(p=>p.site).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
  $('chips').innerHTML=['전체',...s].map(x=>`<button class="${x===site?'on':''}" data-s="${esc(x)}">${esc(x)}${x==='전체'?' '+posts.length:''}</button>`).join('');
  $('sites').innerHTML=s.map(x=>`<option value="${esc(x)}">`).join('')}
-function render(){renderChips();const list=shown(),fe=$('feed');
- if(!list.length){fe.innerHTML=`<div class="empty">${posts.length?'조건에 맞는 글이 없어요.':'아직 올라온 글이 없어요. 위에서 첫 사진이나 파일을 올려보세요.'}</div>`;return}
- fe.innerHTML=list.map(p=>{const nm=p.by_name||'팀원',imgs=(p.files||[]).filter(f=>f.k==='img'),fls=(p.files||[]).filter(f=>f.k!=='img'),mine=p.dev===DEV;
+function render(){renderChips();const list=shown(),fe=$('feed'),qc=queueCards();
+ if(!list.length){fe.innerHTML=qc+(qc?'':`<div class="empty">${posts.length?'조건에 맞는 글이 없어요.':'아직 올라온 글이 없어요. 위에서 첫 사진이나 파일을 올려보세요.'}</div>`);return}
+ fe.innerHTML=qc+list.map(p=>{const nm=p.by_name||'팀원',imgs=(p.files||[]).filter(f=>f.k==='img'),fls=(p.files||[]).filter(f=>f.k!=='img'),mine=p.dev===DEV;
   return`<article class="post" data-id="${esc(p.id)}">
   <div class="ph"><div class="av">${esc(nm.slice(0,1))}</div><div><div class="nm">${esc(nm)}</div><div class="tm">${esc(fmtTime(p.t))}</div></div>${p.site?`<span class="site">${esc(p.site)}</span>`:''}</div>
   ${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}
   ${imgs.length?`<div class="photos${imgs.length===1?' one':''}">${imgs.map((f,i)=>`<button data-v="${i}" aria-label="사진 크게 보기"><img loading="lazy" src="${esc(pubUrl(f.ps[0]))}" alt="${esc(f.n)}"></button>`).join('')}</div>`:''}
   ${fls.length?`<div class="files">${fls.map((f,i)=>`<div class="file"><b>${esc((f.n.split('.').pop()||'').toUpperCase().slice(0,4))}</b><span>${esc(f.n)}</span><small>${esc(fmtSize(f.sz||0))}</small><button data-f="${i}">받기</button></div>`).join('')}</div>`:''}
   <div class="pf">${mine?`<button data-del>삭제</button>`:''}</div></article>`}).join('')}
-async function refresh(){try{const rows=await api('/rest/v1/posts?select=*&order=t.desc&limit=300');posts=rows||[];loaded=true;render()}
- catch(e){if(!loaded)$('feed').innerHTML=`<div class="empty">글을 불러오지 못했어요: ${esc(e.message)}<br>무료 Supabase는 1주일 쓰지 않으면 잠들어요. Supabase 사이트에서 다시 켜주세요.</div>`}}
+async function refresh(){try{const rows=await api('/rest/v1/posts?select=*&order=t.desc&limit=300');posts=rows||[];loaded=true;ls.set('jwsPosts',JSON.stringify(posts));render();flushQueue()}
+ catch(e){if(!loaded){if(isNet(e)){try{posts=JSON.parse(ls.get('jwsPosts')||'[]')}catch(_){posts=[]}loaded=posts.length>0;render();toast('인터넷이 안 돼서 마지막으로 받은 목록을 보여줘요',3500)}else $('feed').innerHTML=`<div class="empty">글을 불러오지 못했어요: ${esc(e.message)}<br>무료 Supabase는 1주일 쓰지 않으면 잠들어요. Supabase 사이트에서 다시 켜주세요.</div>`}}}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;render()});
 $('q').addEventListener('input',()=>{clearTimeout(render.t);render.t=setTimeout(render,200)});
 $('feed').addEventListener('click',async e=>{const art=e.target.closest('.post');if(!art)return;const p=posts.find(x=>x.id===art.dataset.id);if(!p)return;
@@ -222,25 +224,51 @@ $('bPhoto').onclick=()=>$('fPhoto').click();$('bFile').onclick=()=>$('fFile').cl
 $('fPhoto').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('fFile').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('atts').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const it=pending.splice(+b.dataset.x,1)[0];if(it&&it.url)URL.revokeObjectURL(it.url);renderAtts()});
 {const s=ls.get('jwshareSite');if(s)$('site').value=s}
+/* ===== 올리기 (신호 없으면 예약) ===== */
+const qdb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('jwshare',1);r.onupgradeneeded=()=>r.result.createObjectStore('q',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=(m,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('q',m),st=t.objectStore('q');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
+ return{all:()=>tx('readonly',st=>st.getAll()),put:v=>tx('readwrite',st=>st.put(v)),del:id=>tx('readwrite',st=>st.delete(id))}})();
+let queued=[];const qUrls=new Map();
+const isNet=e=>e instanceof TypeError||!navigator.onLine||/Failed to fetch|NetworkError|network/i.test(String(e&&e.message));
+async function loadQueue(){try{queued=(await qdb.all())||[];queued.sort((a,b)=>b.t-a.t)}catch(e){queued=[]}render()}
+async function uploadPost(item,onProg){const files=[],failed=[];const total=item.files.length||1;
+ for(let i=0;i<item.files.length;i++){const f=item.files[i];$('status').textContent=`올리는 중 (${i+1}/${item.files.length}) ${f.name}`;
+  try{files.push(await storeFile(item.id,i,f,p=>onProg((i+p)/total)))}catch(e){if(isNet(e))throw e;failed.push(f.name+' ('+((e&&e.message)||e)+')')}}
+ if(failed.length&&!files.length&&!item.memo)throw new Error(failed.join(', '));
+ await api('/rest/v1/posts?on_conflict=id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal,resolution=ignore-duplicates'},body:JSON.stringify({id:item.id,t:item.t,by_name:ME,dev:DEV,site:item.site,memo:item.memo,files})});
+ return failed}
+function clearCompose(){pending.forEach(it=>it.url&&URL.revokeObjectURL(it.url));pending=[];renderAtts();$('memo').value=''}
 $('bPost').onclick=async()=>{if(busy)return;const memo=$('memo').value.trim(),st=$('site').value.trim();
  if(!memo&&!pending.length){toast('메모를 쓰거나 사진·파일을 골라주세요');return}
- busy=true;$('bPost').disabled=true;$('bar').hidden=false;const bar=$('bar').firstElementChild;const files=[],failed=[],total=pending.length;
- const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
- try{for(let i=0;i<pending.length;i++){const it=pending[i];$('status').textContent=`올리는 중 (${i+1}/${total}) ${it.file.name}`;
-   try{files.push(await storeFile(id,i,it.file,p=>{bar.style.width=Math.round((i+p)/total*100)+'%'}))}catch(e){failed.push(it.file.name+' ('+((e&&e.message)||e)+')')}}
-  if(failed.length&&!files.length&&!memo)throw new Error(failed.join(', '));
-  await api('/rest/v1/posts',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,t:Date.now(),by_name:ME,dev:DEV,site:st,memo,files})});
-  ls.set('jwshareSite',st);
-  pending.forEach(it=>it.url&&URL.revokeObjectURL(it.url));pending=[];renderAtts();$('memo').value='';$('status').textContent=failed.length?'못 올린 파일: '+failed.join(', '):'';toast(failed.length?`올렸어요 (${failed.length}개 실패)`:'올렸어요');refresh()}
- catch(e){$('status').textContent='올리지 못했어요: '+((e&&e.message)||e)+(/quota|exceed|full/i.test(String(e&&e.message))?' — 저장 공간(1GB)이 가득 찼어요. 오래된 글을 지워주세요.':'')}
+ const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),memo,site:st,files:pending.map(p=>p.file)};ls.set('jwshareSite',st);
+ const toQueue=async()=>{try{await qdb.put(item);clearCompose();$('status').textContent='';toast('신호가 없어서 휴대폰에 보관했어요. 신호가 잡히면 자동으로 올라가요.',4000);loadQueue()}catch(e){$('status').textContent='보관하지 못했어요: '+((e&&e.message)||e)}};
+ if(!navigator.onLine){await toQueue();return}
+ busy=true;$('bPost').disabled=true;$('bar').hidden=false;const bar=$('bar').firstElementChild;
+ try{const failed=await uploadPost(item,p=>bar.style.width=Math.round(p*100)+'%');clearCompose();$('status').textContent=failed.length?'못 올린 파일: '+failed.join(', '):'';toast(failed.length?`올렸어요 (${failed.length}개 실패)`:'올렸어요');refresh()}
+ catch(e){if(isNet(e)){busy=false;await toQueue()}else $('status').textContent='올리지 못했어요: '+((e&&e.message)||e)+(/quota|exceed|full/i.test(String(e&&e.message))?' — 저장 공간(1GB)이 가득 찼어요. 오래된 글을 지워주세요.':'')}
  finally{busy=false;$('bPost').disabled=false;setTimeout(()=>{$('bar').hidden=true;bar.style.width='0'},600)}};
+let flushing=false;
+async function flushQueue(){if(flushing||busy||!navigator.onLine||!CFG||!ME)return;let list;try{list=(await qdb.all())||[]}catch(e){return}if(!list.length)return;flushing=true;let sent=0;
+ try{for(const item of list.sort((a,b)=>a.t-b.t)){await uploadPost(item,()=>{});await qdb.del(item.id);const u=qUrls.get(item.id);if(u){u.forEach(URL.revokeObjectURL);qUrls.delete(item.id)}sent++}}
+ catch(e){}finally{flushing=false;$('status').textContent='';if(sent){toast(`보관해 둔 글 ${sent}개를 올렸어요`);refresh()}loadQueue()}}
+window.addEventListener('online',()=>{toast('인터넷이 연결됐어요. 보관한 글을 올리는 중…');flushQueue()});
+window.addEventListener('offline',()=>toast('인터넷이 끊겼어요. 올리기는 휴대폰에 보관돼요.',3500));
+function queueCards(){if(!queued.length)return'';return queued.map(q=>{let urls=qUrls.get(q.id);if(!urls){urls=q.files.map(f=>/^image\/(jpeg|png|webp|gif)$/.test(f.type)?URL.createObjectURL(f):'');qUrls.set(q.id,urls)}
+ const imgs=q.files.map((f,i)=>urls[i]?`<button tabindex="-1"><img src="${urls[i]}" alt=""></button>`:'').join(''),fls=q.files.filter((f,i)=>!urls[i]);
+ return`<article class="post qd"><div class="ph"><div class="av">${esc((ME||'나').slice(0,1))}</div><div><div class="nm">${esc(ME||'나')}</div><div class="tm">전송 대기 · 신호가 잡히면 자동으로 올라가요</div></div>${q.site?`<span class="site">${esc(q.site)}</span>`:''}</div>
+ ${q.memo?`<div class="memo">${esc(q.memo)}</div>`:''}${imgs?`<div class="photos${q.files.length===1?' one':''}">${imgs}</div>`:''}${fls.length?`<div class="files">${fls.map(f=>`<div class="file"><b>${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</b><span>${esc(f.name)}</span><small>${esc(fmtSize(f.size))}</small></div>`).join('')}</div>`:''}
+ <div class="pf"><button data-qsend="${esc(q.id)}">지금 보내기</button><button data-qdel="${esc(q.id)}">취소</button></div></article>`}).join('')}
+$('feed').addEventListener('click',async e=>{const s=e.target.closest('[data-qsend]'),d=e.target.closest('[data-qdel]');
+ if(s){if(!navigator.onLine){toast('아직 인터넷이 안 돼요');return}flushQueue()}
+ if(d){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='한 번 더 누르면 취소';setTimeout(()=>{d.classList.remove('arm');d.textContent='취소'},2500);return}await qdb.del(d.dataset.qdel).catch(()=>{});loadQueue()}});
 
 /* ===== 시작 ===== */
 let timer=0;
-function start(){$('who').textContent=ME?ME+' 님':'';$('compose').hidden=false;$('loading')&&($('loading').textContent='불러오는 중…');refresh();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh()},20000)}
+function start(){loadQueue();$('who').textContent=ME?ME+' 님':'';$('compose').hidden=false;$('loading')&&($('loading').textContent='불러오는 중…');refresh();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh()},20000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG&&ME)refresh()});
 if(!CFG||!ME)showSetup();else start();
 }
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>

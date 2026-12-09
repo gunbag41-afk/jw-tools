@@ -62,6 +62,17 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
 .row label{color:var(--mute);font-size:13px;display:flex;gap:4px;align-items:center}
 .num{width:78px}
 .note{color:var(--mute);font-size:13px;margin:6px 0}
+#rPane{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.rTop{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.rTop b{font-size:18px}
+#recent{overflow-y:auto;padding:12px 14px;flex:1}
+#recent .empty{color:var(--mute);padding:30px 0;text-align:center}
+#recent h3{display:none}
+.rh{margin:16px 14px 0;font-size:15px}
+.rf{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}
+.rf .op{flex:1;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;min-height:52px;white-space:normal}
+.rf .op b{font-size:15px;overflow-wrap:anywhere}.rf .op small{color:var(--mute);font-size:13px}
+.rf.cur .op{border-color:var(--acc)}.rf.cur .op b::after{content:'  · 열림';color:var(--acc);font-size:13px}
+.rf .x{min-width:44px;color:var(--mute)}.rf .x.arm{background:#b3261e;border-color:#b3261e;color:#fff;min-width:96px}
 #layers .lys{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}
 .ly{min-height:40px;display:flex;align-items:center;gap:6px;opacity:.45;text-decoration:line-through;font-size:14px}
 .ly.on{opacity:1;text-decoration:none}
@@ -76,11 +87,11 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
  </div>
  <div class="pane" id="p-open">
   <div class="row">
-   <button id="bPick">DXF 파일 열기</button><button id="bRecent" hidden>최근 도면 열기</button>
+   <button id="bPick">도면 열기</button>
    <input id="file" type="file" accept=".dxf,.DXF,.dwg,.DWG" hidden>
-   <button id="bFit2">화면맞춤</button><button id="bShowBg" class="on">불러온 도면 보기</button><button id="bShowMy" class="on">내 그림 보기</button><button id="bColor" class="on">색상</button>
+   <button id="bFit2" hidden></button><span hidden><button id="bShowBg" class="on"></button><button id="bShowMy" class="on"></button><button id="bColor" class="on"></button></span>
   </div>
-  <div id="layers"></div><div class="row"><button id="bMeasure">길이 재기(치수)</button><button id="bPan2" hidden>보기만(터치해도 안 그려짐)</button><button id="bClearBg">불러온 도면 닫기</button></div>
+  <div id="layers"></div><div class="row"><button id="bMeasure">길이 재기(치수)</button><button id="bPan2" hidden>보기만(터치해도 안 그려짐)</button><button id="bClearBg" hidden></button></div>
   <p class="note" id="openMsg">스마트캐드·오토캐드에서 <b>다른 이름으로 저장 → DXF</b>로 저장한 파일을 열 수 있어요. 선, 원, 호, 폴리선, 글자, 블록을 표시합니다. DWG는 바로 열 수 없어요.</p>
  </div>
  <div class="pane" id="p-calc">
@@ -93,8 +104,16 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
   </style>
   <div class="row"><label>직관 기준 <input id="std" class="num" type="number" value="1435" inputmode="numeric"> mm</label><button id="bCopy">결과 복사</button></div>
   <div class="row"><label>W<input id="mW" class="num" type="number" placeholder="400" inputmode="numeric"></label><label>H<input id="mH" class="num" type="number" placeholder="300" inputmode="numeric"></label><label>길이<input id="mL" class="num" type="number" placeholder="5000" inputmode="numeric"></label><button id="bAdd">+ 직접 추가</button></div>
-  <div style="overflow-x:auto"><table class="stack"><thead><tr><th>사이즈</th><th>총길이</th><th>직관</th><th>단관</th><th>후렌지</th><th>보온㎡</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
-  <div id="manual"></div>
+  <div style="overflow-x:auto"><table class="stack"><thead><tr><th>사이즈</th><th>두께</th><th>총길이</th><th>직관</th><th>단관</th><th>후렌지</th><th>보온㎡</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+  <div id="manual"></div><div id="tkSum" class="note"></div>
+  <details id="tkSet" hidden style="margin:8px 0"><summary class="note" style="cursor:pointer">철판 두께 기준 바꾸기 (장변 기준)</summary>
+   <div class="row" style="flex-wrap:wrap;margin-top:6px">
+    <label>~<input class="num tkL" type="number" value="450" style="width:84px">mm<input class="num tkT" type="number" step="0.1" value="0.5" style="width:64px">t</label>
+    <label>~<input class="num tkL" type="number" value="750" style="width:84px">mm<input class="num tkT" type="number" step="0.1" value="0.6" style="width:64px">t</label>
+    <label>~<input class="num tkL" type="number" value="1500" style="width:84px">mm<input class="num tkT" type="number" step="0.1" value="0.8" style="width:64px">t</label>
+    <label>~<input class="num tkL" type="number" value="2250" style="width:84px">mm<input class="num tkT" type="number" step="0.1" value="1.0" style="width:64px">t</label>
+    <label>그 이상<input class="num tkT" type="number" step="0.1" value="1.2" style="width:64px">t</label>
+   </div></details>
   <p class="note">그리기 탭의 <b>덕트</b> 도구로 그린 덕트와 직접 추가한 줄을 사이즈별로 합칩니다. 직관 = 구간 길이 ÷ 기준 길이(버림), 단관 = 남는 길이, 후렌지 = 조각 수 × 2, 보온 = 둘레 × 길이.</p>
  </div>
 </div>
@@ -132,7 +151,8 @@ nav button.cur{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
 #mbox h2{margin:0 0 8px;font-size:17px}
 </style>
 <nav><button data-p="draw" class="cur">✏️ 그리기</button><button data-p="open">📂 도면보기</button><button data-p="calc">🧮 덕트 물량</button></nav>
-<div id="modal"><div id="mbox"></div></div><div id="pe" hidden>
+<div id="modal"><div id="mbox"></div></div>
+<div id="rPane" hidden><div class="rTop"><b>도면 열기</b><button id="rClose">닫기</button></div><div style="padding:12px 14px 0"><button id="bNewFile" class="on" style="width:100%;min-height:52px;font-size:16px">+ 휴대폰에서 DXF 파일 찾기</button></div><h3 class="rh">열었던 도면</h3><div id="recent"></div><p class="note" style="padding:0 14px">이름을 톡 치면 바로 열려요. ✕를 두 번 누르면 목록에서 지워져요(그 도면의 치수·사진 표시도 함께 지워져요).</p></div><div id="pe" hidden>
  <div class="pe-top"><button id="peClose" class="pri">✓ 완료</button><span id="peInfo"></span><button id="peUndo" aria-label="되돌리기">↶</button><button id="peFit" aria-label="화면 맞춤">⤢</button><button id="peMore">메뉴</button></div>
  <div id="peStage"><canvas id="peCv"></canvas>
   <div id="peTxtBar" hidden><input id="peTxtIn" placeholder="표시할 글자 (예: FL 4300)"><button id="peTxtOk" class="pri">넣기</button></div></div>
@@ -227,8 +247,9 @@ function core(){
 /* ===== 상태 ===== */
 let ents=[],bgs=[],LAYS={},undo=[],redo=[],tool='dim',view={s:.12,ox:40,oy:260},grid=100,snapOn=false,ortho=false,tmp=null,snapPt=null,showBg=true,showMy=true,manual=[],first=false,colorOn=true;
 let hidLy=new Set(),bgVer=0,bgName='';
-const save=()=>{try{localStorage.setItem('jwcad1',JSON.stringify({ents,view,manual,std:$('std').value,hid:[...hidLy]}))}catch(e){}};
-try{const d=JSON.parse(localStorage.getItem('jwcad1')||'null');if(d){ents=(d.ents||[]).filter(e=>!e.bg);hidLy=new Set(d.hid||[]);view=d.view||view;manual=d.manual||[];if(d.std)$('std').value=d.std}else first=true}catch(e){first=true}
+let docId='';
+const save=()=>{try{localStorage.setItem('jwcad1',JSON.stringify({ents,view,manual,std:$('std').value,hid:[...hidLy],docId}))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem('jwcad1')||'null');if(d){ents=(d.ents||[]).filter(e=>!e.bg);docId=d.docId||'';hidLy=new Set(d.hid||[]);view=d.view||view;manual=d.manual||[];if(d.std)$('std').value=d.std}else first=true}catch(e){first=true}
 {const isSample=e=>(e.t==='duct'&&((e.x1===0&&e.y1===0&&e.x2===6200&&e.y2===0)||(e.x1===6200&&e.y1===0&&e.x2===6200&&e.y2===3800)||(e.x1===6200&&e.y1===3800&&e.x2===9800&&e.y2===3800)))||(e.t==='dim'&&e.x1===0&&e.y1===-900&&e.x2===6200&&e.y2===-900)||(e.t==='text'&&e.s==='SA-1 급기'&&e.x1===300&&e.y1===-450);const n0=ents.length;ents=ents.filter(e=>!isSample(e));if(ents.length!==n0){try{localStorage.setItem('jwcad1',JSON.stringify({ents,view,manual,std:$('std').value,hid:[...hidLy]}))}catch(e){}}}
 const push=()=>{undo.push(JSON.stringify(ents));if(undo.length>80)undo.shift();redo=[]};
 const W2S=(x,y)=>[x*view.s+view.ox,y*view.s+view.oy];
@@ -500,7 +521,7 @@ $('bShowBg').onclick=e=>{showBg=!showBg;e.target.classList.toggle('on',showBg);b
 $('bColor').onclick=e=>{colorOn=!colorOn;e.target.classList.toggle('on',colorOn);bgChanged()};
 $('bShowMy').onclick=e=>{showMy=!showMy;e.target.classList.toggle('on',showMy);draw()};
 $('bMeasure').onclick=()=>setTool('dim');
-$('bClearBg').onclick=()=>{bgs=[];LAYS={};IDX=null;bgV=null;hidLy.clear();bgName='';save();idb.set('bg',null).catch(()=>{});bgChanged();renderLayers();$('openMsg').textContent='불러온 도면을 닫았어요.'};
+$('bClearBg').onclick=()=>{switchDoc('');bgs=[];LAYS={};IDX=null;bgV=null;bgName='';bgChanged();renderLayers();renderRecent();$('openMsg').textContent='도면을 닫았어요. 빈 화면에 그린 내용은 따로 보관돼요.'};
 function renderLayers(){const m=new Map();for(const e of bgs){const o=m.get(e.ly);if(o)o.n++;else m.set(e.ly,{n:1,c:(LAYS[e.ly]&&LAYS[e.ly].c)||e.c})}
  const box=$('layers');if(!m.size){box.innerHTML='';return}const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const list=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ko'));const on=list.filter(([k])=>!hidLy.has(k)).length;
@@ -544,30 +565,37 @@ function parseFile(f,onProg){return new Promise((resolve,reject)=>{let w=null;
  if(!w){setTimeout(async()=>{try{const K=core();const t=K.decode(await f.arrayBuffer());resolve(K.parse(t,()=>{}))}catch(e){reject(e)}},50);return}
  w.onmessage=ev=>{const m=ev.data;if(m.prog!==undefined)onProg(m.prog);else if(m.done){w.terminate();resolve(m.done)}else if(m.err){w.terminate();reject(new Error(m.err))}};
  w.onerror=ev=>{w.terminate();reject(new Error(ev.message||'작업자 오류'))};w.postMessage(f)})}
-$('bPick').onclick=()=>$('file').click();
+$('bPick').onclick=()=>{renderRecent();$('rPane').hidden=false};$('bNewFile').onclick=()=>{$('rPane').hidden=true;$('file').click()};
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('openMsg');
  if(/\.dwg$/i.test(f.name)){msg.innerHTML='<b>DWG 파일은 바로 열 수 없어요.</b> 스마트캐드나 오토캐드에서 <b>다른 이름으로 저장 → DXF</b>로 바꾼 뒤 열어주세요.';return}
  const mb=(f.size/1048576).toFixed(1);msg.textContent=`읽는 중… 0% (${mb}MB)`;
  try{const res=await parseFile(f,p=>{msg.textContent=`읽는 중… ${Math.round(p*100)}% (${mb}MB)`});
   if(!res.list.length){msg.textContent='표시할 선을 찾지 못했어요. 바이너리 DXF이거나 비어있는 파일일 수 있어요.';return}
   hidLy=new Set(Object.keys(res.lays).filter(k=>res.lays[k].off));showBg=true;$('bShowBg').classList.add('on');$('sample').textContent='';
-  setBg(res,f.name);save();fit();
+  const ex=recentList().find(x=>x.name===f.name&&x.size===f.size),nid=ex?ex.id:Date.now().toString(36);
+  switchDoc(nid);if(!hidLy.size)hidLy=new Set(Object.keys(res.lays).filter(k=>res.lays[k].off));setBg(res,f.name);fit();save();
   const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소를 불러왔어요. 저장하는 중…`;
-  idb.set('bg',{list:res.list,lays:res.lays,name:f.name}).then(()=>{try{localStorage.setItem('jwcadRecent',f.name)}catch(e){}$('bRecent').hidden=false;$('bRecent').textContent='최근 도면 열기: '+(f.name.length>18?f.name.slice(0,17)+'…':f.name);msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. 다음에는 <b>최근 도면 열기</b>로 바로 열 수 있어요.`}).catch(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. (용량이 커서 앱을 닫으면 다시 열어야 해요)`})}
+  msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소를 불러왔어요. 목록에 보관하는 중…`;
+  addRecent({id:nid,name:f.name,size:f.size,n:res.list.length,t:Date.now()});
+  idb.set('bg:'+nid,{list:res.list,lays:res.lays,name:f.name}).then(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — ${res.list.length.toLocaleString()}개 요소. 다음에는 <b>도면 열기</b>에서 바로 열 수 있어요.`}).catch(()=>{msg.innerHTML=`<b>${esc(f.name)}</b> — 휴대폰 저장 공간이 부족해서 목록에 보관하지 못했어요. 목록에서 안 쓰는 도면을 지워주세요.`;dropRecent(nid,true)})}
  catch(err){msg.textContent='파일을 읽지 못했어요: '+err.message+' — 파일이 너무 크면 필요한 층·구역만 잘라서 DXF로 저장해 보세요.'}};
 
 /* ===== 덕트 물량 ===== */
+function tkOf(w,h){const L=[...document.querySelectorAll('.tkL')].map(i=>+i.value||0),T=[...document.querySelectorAll('.tkT')].map(i=>+i.value||0),m=Math.max(w,h);for(let i=0;i<L.length;i++)if(m<=L[i])return T[i];return T[T.length-1]}
+try{const k=JSON.parse(localStorage.getItem('jwTk')||'null');if(k){document.querySelectorAll('.tkL').forEach((i,j)=>{if(k.L[j]!=null)i.value=k.L[j]});document.querySelectorAll('.tkT').forEach((i,j)=>{if(k.T[j]!=null)i.value=k.T[j]})}}catch(e){}
+$('tkSet').addEventListener('input',()=>{try{localStorage.setItem('jwTk',JSON.stringify({L:[...document.querySelectorAll('.tkL')].map(i=>i.value),T:[...document.querySelectorAll('.tkT')].map(i=>i.value)}))}catch(e){}calc()});
 function calc(){const std=+$('std').value||1435,G={};
  const add=(w,h,L)=>{const k=`${w}×${h}`;const g=G[k]||(G[k]={w,h,L:0,n:0,sh:[],fl:0});const n=Math.floor(L/std),rem=Math.round(L-n*std);g.L+=L;g.n+=n;if(rem>0)g.sh.push(rem);g.fl+=(n+(rem>0?1:0))*2};
  ents.filter(e=>e.t==='duct').forEach(e=>add(e.w,e.h,Math.hypot(e.x2-e.x1,e.y2-e.y1)));manual.forEach(m=>add(m.w,m.h,m.L));
  const rows=Object.values(G).sort((a,b)=>b.w*b.h-a.w*a.h);let T={L:0,n:0,s:0,f:0,a:0};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  $('tb').innerHTML=rows.length?rows.map(g=>{const a=2*(g.w+g.h)/1000*g.L/1000;T.L+=g.L;T.n+=g.n;T.s+=g.sh.length;T.f+=g.fl;T.a+=a;
-  return`<tr><td>${esc(g.w)}×${esc(g.h)}</td><td>${(g.L/1000).toFixed(2)}m</td><td>${g.n}개</td><td>${g.sh.length?g.sh.length+'개 ('+g.sh.map(fmt).join(', ')+')':'-'}</td><td>${g.fl}개</td><td>${a.toFixed(2)}</td></tr>`}).join(''):'<tr><td colspan="6">아직 덕트가 없어요. 위에서 W·H·길이를 넣고 직접 추가하세요.</td></tr>';
- $('tf').innerHTML=rows.length?`<tr><td>합계</td><td>${(T.L/1000).toFixed(2)}m</td><td>${T.n}개</td><td>${T.s}개</td><td>${T.f}개</td><td>${T.a.toFixed(2)}</td></tr>`:'';
+  return`<tr><td>${esc(g.w)}×${esc(g.h)}</td><td>${tkOf(g.w,g.h).toFixed(1)}t</td><td>${(g.L/1000).toFixed(2)}m</td><td>${g.n}개</td><td>${g.sh.length?g.sh.length+'개 ('+g.sh.map(fmt).join(', ')+')':'-'}</td><td>${g.fl}개</td><td>${a.toFixed(2)}</td></tr>`}).join(''):'<tr><td colspan="7">아직 덕트가 없어요. 위에서 W·H·길이를 넣고 직접 추가하세요.</td></tr>';
+ $('tf').innerHTML=rows.length?`<tr><td>합계</td><td></td><td>${(T.L/1000).toFixed(2)}m</td><td>${T.n}개</td><td>${T.s}개</td><td>${T.f}개</td><td>${T.a.toFixed(2)}</td></tr>`:'';
  $('manual').innerHTML=manual.length?'<p class="note">직접 추가한 줄</p><div class="row" style="flex-wrap:wrap">'+manual.map((m,i)=>`<button class="del" data-i="${i}">${esc(m.w)}×${esc(m.h)} ${fmt(m.L)}mm ✕</button>`).join('')+'</div>':'';
- calc.text=`덕트 물량 (직관 ${std}mm 기준)\n`+rows.map(g=>`${g.w}x${g.h}: 총 ${(g.L/1000).toFixed(2)}m / 직관 ${g.n}개 / 단관 ${g.sh.length}개${g.sh.length?' ('+g.sh.map(fmt).join(', ')+')':''} / 후렌지 ${g.fl}개 / 보온 ${(2*(g.w+g.h)/1000*g.L/1000).toFixed(2)}㎡`).join('\n')+`\n합계: ${(T.L/1000).toFixed(2)}m, 직관 ${T.n}개, 단관 ${T.s}개, 후렌지 ${T.f}개, 보온 ${T.a.toFixed(2)}㎡`}
+ const TK={};rows.forEach(g=>{const t=tkOf(g.w,g.h).toFixed(1);TK[t]=(TK[t]||0)+2*(g.w+g.h)/1000*g.L/1000});const tkLine=Object.keys(TK).sort((a,b)=>a-b).map(t=>`${t}t ${TK[t].toFixed(2)}㎡`).join(' · ');
+ $('tkSum').innerHTML=rows.length?'<b>두께별 철판 면적</b> (덕트 표면적 기준): '+tkLine:'';
+ calc.text=`덕트 물량 (직관 ${std}mm 기준)\n`+rows.map(g=>`${g.w}x${g.h} (${tkOf(g.w,g.h).toFixed(1)}t): 총 ${(g.L/1000).toFixed(2)}m / 직관 ${g.n}개 / 단관 ${g.sh.length}개${g.sh.length?' ('+g.sh.map(fmt).join(', ')+')':''} / 후렌지 ${g.fl}개 / 보온 ${(2*(g.w+g.h)/1000*g.L/1000).toFixed(2)}㎡`).join('\n')+`\n합계: ${(T.L/1000).toFixed(2)}m, 직관 ${T.n}개, 단관 ${T.s}개, 후렌지 ${T.f}개, 보온 ${T.a.toFixed(2)}㎡`+(tkLine?`\n두께별 철판 면적: ${tkLine}`:'')}
 $('std').oninput=()=>{calc();save()};
 $('bAdd').onclick=()=>{const w=+$('mW').value,h=+$('mH').value,L=+$('mL').value;if(!(w>0&&h>0&&L>0)){$('bAdd').textContent='W·H·길이를 넣어주세요';setTimeout(()=>$('bAdd').textContent='+ 직접 추가',1800);return}manual.push({w,h,L});$('mL').value='';save();calc()};
 $('manual').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;manual.splice(+b.dataset.i,1);save();calc()});
@@ -575,9 +603,34 @@ $('bCopy').onclick=async()=>{calc();try{await navigator.clipboard.writeText(calc
 
 new ResizeObserver(resize).observe($('stage'));
 setTool('dim');renderLayers();resize();calc();if(first)fit();
-{let rn=null;try{rn=localStorage.getItem('jwcadRecent')}catch(e){}$('bRecent').hidden=false;if(rn){$('bRecent').textContent='최근 도면 열기: '+(rn.length>18?rn.slice(0,17)+'…':rn)}}
-$('bRecent').onclick=async()=>{const msg=$('openMsg');msg.textContent='최근 도면을 여는 중…';try{const v=await idb.get('bg');if(v&&v.list&&v.list.length){hidLy=new Set(Object.keys(v.lays||{}).filter(k=>v.lays[k].off));showBg=true;$('bShowBg').classList.add('on');setBg(v,v.name);fit();const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');msg.innerHTML=`<b>${esc(v.name||'도면')}</b> — ${v.list.length.toLocaleString()}개 요소`}else msg.textContent='저장된 최근 도면이 없어요. DXF 파일을 열어주세요.'}catch(e){msg.textContent='최근 도면을 열지 못했어요.'}};
+/* ===== 열었던 도면 목록 ===== */
+const MAXR=6;
+function recentList(){let l=null;try{l=JSON.parse(localStorage.getItem('jwcadFiles')||'null')}catch(e){}
+ if(!l){l=[];let rn=null;try{rn=localStorage.getItem('jwcadRecent')}catch(e){}if(rn){l=[{id:'legacy',name:rn,size:0,n:0,t:Date.now()}];if(!docId&&ents.length){try{localStorage.setItem('jwu:legacy',JSON.stringify({ents,hid:[...hidLy]}))}catch(e){}ents=[];save()}}try{localStorage.setItem('jwcadFiles',JSON.stringify(l))}catch(e){}}return l}
+const keyOf=id=>id==='legacy'?'bg':'bg:'+id;
+function setRecent(l){try{localStorage.setItem('jwcadFiles',JSON.stringify(l))}catch(e){}renderRecent()}
+function addRecent(it){let l=recentList().filter(x=>x.id!==it.id);l.unshift(it);while(l.length>MAXR){const old=l.pop();idb.set(keyOf(old.id),null).catch(()=>{});try{localStorage.removeItem('jwu:'+old.id)}catch(e){}}setRecent(l)}
+function dropRecent(id,keepDims){setRecent(recentList().filter(x=>x.id!==id));idb.set(keyOf(id),null).catch(()=>{});if(!keepDims){try{localStorage.removeItem('jwu:'+id)}catch(e){}}}
+function stashCurrent(){try{localStorage.setItem('jwu:'+docId,JSON.stringify({ents,hid:[...hidLy],view}))}catch(e){}}
+function switchDoc(id){if(id===docId)return;stashCurrent();docId=id;let u=null;try{u=JSON.parse(localStorage.getItem('jwu:'+id)||'null')}catch(e){}
+ ents=(u&&u.ents)||[];hidLy=new Set((u&&u.hid)||[]);undo=[];redo=[];sel=null;tmp=null;$('selBar').hidden=true;save();calc();draw()}
+function dimCount(id){if(id===docId)return ents.filter(e=>e.t==='dim').length+'/'+ents.filter(e=>e.t==='photo').length;try{const u=JSON.parse(localStorage.getItem('jwu:'+id)||'null');const e=(u&&u.ents)||[];return e.filter(x=>x.t==='dim').length+'/'+e.filter(x=>x.t==='photo').length}catch(e){return'0/0'}}
+function renderRecent(){const l=recentList(),box=$('recent');if(!l.length){box.innerHTML='<div class="empty">아직 열었던 도면이 없어요.<br>위 버튼으로 DXF 파일을 열면 여기에 쌓여요.</div>';return}const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ box.innerHTML='<h3>열었던 도면</h3>'+l.map(x=>{const d=new Date(x.t),[dm,ph]=dimCount(x.id).split('/');return`<div class="rf${x.id===docId&&bgs.length?' cur':''}" data-id="${esc(x.id)}"><button class="op"><b>${esc(x.name)}</b><small>${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}${x.n?' · '+(x.n>=10000?Math.round(x.n/10000)+'만':x.n.toLocaleString())+'개 요소':''} · 치수 ${dm} · 사진 ${ph}</small></button><button class="x" aria-label="목록에서 지우기">✕</button></div>`}).join('')}
+$('rClose').onclick=()=>$('rPane').hidden=true;
+$('recent').addEventListener('click',async e=>{const row=e.target.closest('.rf');if(!row)return;const id=row.dataset.id,it=recentList().find(x=>x.id===id);if(!it)return;const msg=$('openMsg');
+ const xb=e.target.closest('.x');if(xb){if(!xb.classList.contains('arm')){xb.classList.add('arm');xb.textContent='삭제 확인';setTimeout(()=>{xb.classList.remove('arm');xb.textContent='✕'},2500);return}
+  if(id===docId){bgs=[];LAYS={};IDX=null;bgV=null;bgName='';switchDoc('');bgChanged();renderLayers()}dropRecent(id);msg.textContent='목록에서 지웠어요. 그 도면에 찍은 치수·사진 표시도 함께 지워졌어요.';return}
+ if(!e.target.closest('.op'))return;$('rPane').hidden=true;msg.textContent=`${it.name} 여는 중…`;
+ try{const v=await idb.get(keyOf(id));if(!(v&&v.list&&v.list.length)){msg.textContent='이 도면은 휴대폰에 남아 있지 않아요. 도면 열기 → 휴대폰에서 DXF 파일 찾기로 다시 열어주세요.';dropRecent(id,true);return}
+  switchDoc(id);if(!hidLy.size)hidLy=new Set(Object.keys(v.lays||{}).filter(k=>v.lays[k].off));showBg=true;$('bShowBg').classList.add('on');setBg(v,v.name);
+  let u=null;try{u=JSON.parse(localStorage.getItem('jwu:'+id)||'null')}catch(_){}if(u&&u.view){view=u.view;draw()}else fit();
+  it.t=Date.now();if(!it.n)it.n=v.list.length;addRecent(it);const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');msg.innerHTML=`<b>${esc(it.name)}</b> — ${v.list.length.toLocaleString()}개 요소`}
+ catch(err){msg.textContent='도면을 열지 못했어요.'}});
+if(docId){/* 앱은 빈 화면으로 시작: 마지막 도면의 치수는 목록에서 열 때 같이 나와요 */const keep=docId;stashCurrent();docId='';let u=null;try{u=JSON.parse(localStorage.getItem('jwu:')||'null')}catch(e){}ents=(u&&u.ents)||[];hidLy=new Set((u&&u.hid)||[]);save();draw()}
+renderRecent();
 }
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
