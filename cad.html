@@ -92,7 +92,7 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
    <button id="bFit2" hidden></button><span hidden><button id="bShowBg" class="on"></button><button id="bShowMy" class="on"></button><button id="bColor" class="on"></button></span>
   </div>
   <div id="layers"></div><div class="row"><button id="bMeasure">길이 재기(치수)</button><button id="bPan2" hidden>보기만(터치해도 안 그려짐)</button><button id="bClearBg" hidden></button></div>
-  <p class="note" id="openMsg">스마트캐드·오토캐드에서 <b>다른 이름으로 저장 → DXF</b>로 저장한 파일을 열 수 있어요. 선, 원, 호, 폴리선, 글자, 블록을 표시합니다. DWG는 바로 열 수 없어요.</p>
+  <p class="note" id="openMsg">쓰시는 캐드 프로그램에서 <b>다른 이름으로 저장 → DXF</b>로 저장한 파일을 열 수 있어요. 선, 원, 호, 폴리선, 글자, 블록을 표시합니다. DWG는 바로 열 수 없어요.</p>
  </div>
  <div class="pane" id="p-calc">
   <style>
@@ -554,7 +554,7 @@ async function zipOne(name,blob){let crc=0xFFFFFFFF;for(let o=0;o<blob.size;o+=8
  const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,1,true);end.setUint16(10,1,true);end.setUint32(12,46+nb.length,true);end.setUint32(16,30+nb.length+sz,true);
  return new Blob([lh,nb,blob,cd,nb,end])}
 $('bDxf').onclick=async()=>{const t=toDXF();if(dl)tryDownload('도면.zip',await zipOne('도면.dxf',new Blob([t])));else tryDownload('도면.dxf',new Blob([t]));
- modal(`<h2>DXF 저장</h2><p class="note"><b>도면.zip</b>으로 받아져요. 압축을 풀면 도면.dxf가 나와요. 파일이 안 받아지면 <b>복사</b>해서 메모장에 붙여넣고 <b>도면.dxf</b>로 저장하세요. 스마트캐드·오토캐드에서 열립니다.</p><textarea id="dxfT" readonly></textarea><div class="row" style="margin-top:8px"><button id="dxfC">복사</button></div>`);
+ modal(`<h2>DXF 저장</h2><p class="note"><b>도면.zip</b>으로 받아져요. 압축을 풀면 도면.dxf가 나와요. 파일이 안 받아지면 <b>복사</b>해서 메모장에 붙여넣고 <b>도면.dxf</b>로 저장하세요. DXF를 지원하는 캐드 프로그램에서 열립니다.</p><textarea id="dxfT" readonly></textarea><div class="row" style="margin-top:8px"><button id="dxfC">복사</button></div>`);
  $('dxfT').value=t;$('dxfC').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('dxfC').textContent='복사됨 ✓'}catch(e){$('dxfT').select();$('dxfC').textContent='글자를 길게 눌러 복사하세요'}}};
 
 /* ===== DXF 열기 (별도 작업자에서 읽어서 화면이 멈추지 않게) ===== */
@@ -567,7 +567,7 @@ function parseFile(f,onProg){return new Promise((resolve,reject)=>{let w=null;
  w.onerror=ev=>{w.terminate();reject(new Error(ev.message||'작업자 오류'))};w.postMessage(f)})}
 $('bPick').onclick=()=>{renderRecent();$('rPane').hidden=false};$('bNewFile').onclick=()=>{$('rPane').hidden=true;$('file').click()};
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('openMsg');
- if(/\.dwg$/i.test(f.name)){msg.innerHTML='<b>DWG 파일은 바로 열 수 없어요.</b> 스마트캐드나 오토캐드에서 <b>다른 이름으로 저장 → DXF</b>로 바꾼 뒤 열어주세요.';return}
+ if(/\.dwg$/i.test(f.name)){msg.innerHTML='<b>DWG 파일은 바로 열 수 없어요.</b> 쓰시는 캐드 프로그램에서 <b>다른 이름으로 저장 → DXF</b>로 바꾼 뒤 열어주세요.';return}
  const mb=(f.size/1048576).toFixed(1);msg.textContent=`읽는 중… 0% (${mb}MB)`;
  try{const res=await parseFile(f,p=>{msg.textContent=`읽는 중… ${Math.round(p*100)}% (${mb}MB)`});
   if(!res.list.length){msg.textContent='표시할 선을 찾지 못했어요. 바이너리 DXF이거나 비어있는 파일일 수 있어요.';return}

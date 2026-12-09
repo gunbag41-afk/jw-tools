@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 실무용 데스크톱 캐드, 조용하고 정확함
-   IDEA: 어두운 제도 화면 + 아래 명령줄 (오토캐드식)
+   IDEA: 어두운 제도 화면 + 아래 명령줄
    PICTURE: 화면 대부분을 차지하는 도면 캔버스
    COLOUR/TYPE: 짙은 남색 바탕, 노란 강조, IBM Plex Sans KR / Mono
    LAYOUT: 위 도구줄, 가운데 캔버스 + 오른쪽 패널, 아래 명령 기록·입력·상태줄 */
@@ -19,7 +19,7 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;display:grid;grid-template-rows:auto auto auto 1fr auto auto;overflow:hidden}
-body.clean #bar,body.clean #props,body.clean #side{display:none!important}body.clean #main{grid-template-columns:minmax(0,1fr)}
+body.clean #bar,body.clean #props,body.clean #side{display:none!important}body.clean #main,body.noside #main{grid-template-columns:minmax(0,1fr)}body.noside #side{display:none!important}#sideO{display:none;position:absolute;right:0;top:10px;z-index:5;border-radius:6px 0 0 6px;background:#0b1e36;padding:8px 10px;font-size:13px;cursor:pointer}body.noside:not(.clean) #sideO{display:block}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:#3c6ea8}
@@ -27,6 +27,7 @@ button.on{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weigh
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 input,select{background:#0b2340;border:1px solid var(--line);border-radius:6px;padding:4px 7px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#layBtn.selmode{border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f inset}#layBtn .seltag{background:#ffd23f;color:#0a1f38;font-size:11px;font-weight:700;border-radius:3px;padding:0 4px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -112,9 +113,9 @@ tr.tot td{color:var(--acc);font-weight:700}
 .note{color:var(--mute);font-size:12px}
 </style>
 <div id="main">
- <div id="stage"><canvas id="cv"></canvas><div id="dyn" hidden><div id="dynP"></div><div id="dynV"></div><div id="dynList"></div></div><div id="busy" hidden>도면 읽는 중…</div></div>
+ <div id="stage"><canvas id="cv"></canvas><div id="dyn" hidden><div id="dynP"></div><div id="dynV"></div><div id="dynList"></div></div><div id="busy" hidden>도면 읽는 중…</div><button id="sideO" title="오른쪽 창 보이기 (Ctrl+3)">◀ 레이어·물량</button></div>
  <aside id="side">
-  <div class="tabs"><button data-t="lay" class="on">레이어</button><button data-t="qty">덕트 물량</button><button data-t="help">명령어</button></div>
+  <div class="tabs"><button id="sideX" title="오른쪽 창 숨기기 (Ctrl+3)" style="flex:0 0 auto;padding:5px 8px">▶</button><button data-t="lay" class="on">레이어</button><button data-t="qty">덕트 물량</button><button data-t="help">명령어</button></div>
   <div class="tab" id="t-lay">
    <div class="row"><label class="note">현재 레이어</label><select id="curLay" style="flex:1"></select></div>
    <div class="row"><input id="newLay" placeholder="새 레이어 이름" style="flex:1"><button id="addLay">추가</button></div>
@@ -205,13 +206,21 @@ tr.tot td{color:var(--acc);font-weight:700}
 .onote{color:#5b6878;font-size:12px;margin:4px 0 0}
 </style>
 
+<div id="about" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:62;display:grid;place-items:center" onclick="if(event.target===this)this.hidden=true"><div role="dialog" aria-label="지운CAD 정보" style="width:min(420px,92vw);background:#fff;color:#1b2430;border-radius:10px;padding:22px;font-size:14px;line-height:1.6">
+<div style="font-size:22px;font-weight:700;color:#0a1f38">지Woon's CAD <span style="color:#c99a00">PC</span></div>
+<div style="color:#5b6878">덕트·설비 현장 실무용 2D 도면 프로그램 · 버전 1.0</div>
+<p style="margin:14px 0 6px">© 2026 박지운 (JW툴툴박스). 모든 권리 보유.</p>
+<p style="margin:0 0 6px;color:#5b6878;font-size:12.5px">이 프로그램의 코드, 화면, 아이콘은 지운CAD에서 직접 만든 것입니다. 다른 회사 프로그램의 코드나 자료를 쓰지 않았습니다.</p>
+<p style="margin:0 0 6px;color:#5b6878;font-size:12.5px">DXF 파일 형식과 .pgp 단축키 파일을 읽고 쓸 수 있으며, 다른 캐드 회사와 제휴하거나 승인받은 제품이 아닙니다. 각 상표는 해당 회사의 소유입니다.</p>
+<p style="margin:0 0 14px;color:#5b6878;font-size:12.5px">글꼴: IBM Plex Sans KR / Plex Mono (SIL 오픈 폰트 라이선스)</p>
+<button onclick="document.getElementById('about').hidden=true" style="padding:8px 18px;border:0;border-radius:6px;background:#0a1f38;color:#ffd23f;font-weight:700">닫기</button></div></div>
 <div id="alias" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:61;display:grid;place-items:center"><div id="aliasBox" role="dialog" aria-label="단축키 설정" style="width:min(720px,96vw);max-height:90vh;display:flex;flex-direction:column;background:#f3f5f8;color:#1b2430;border-radius:8px;box-shadow:0 20px 60px #000a">
  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #d5dbe3"><b>단축키 설정</b><button id="alX" style="background:none;border:0;color:#1b2430;font-size:20px">✕</button></div>
- <p style="margin:8px 14px;color:#5b6878;font-size:13px">오토캐드 acad.pgp처럼 명령마다 단축키를 정해요. 여러 개는 쉼표로 구분(예: <b>CO, CP</b>). 비워두면 전체 명령 이름으로만 실행돼요.</p>
+ <p style="margin:8px 14px;color:#5b6878;font-size:13px">명령마다 원하는 단축키를 정해요. 여러 개는 쉼표로 구분(예: <b>CO, CP</b>). 비워두면 전체 명령 이름으로만 실행돼요.</p>
  <div style="padding:0 14px"><input id="alQ" placeholder="찾기 (예: 복사, MOVE)" style="width:100%;background:#fff;color:#1b2430;border:1px solid #c8d0da"></div>
  <div style="overflow:auto;padding:8px 14px;flex:1"><table style="font-size:14px"><thead><tr><th style="color:#5b6878">기능</th><th style="color:#5b6878">명령</th><th style="color:#5b6878">단축키</th></tr></thead><tbody id="alBody"></tbody></table></div>
  <p id="alMsg" style="margin:0 14px;color:#b3261e;font-size:13px;min-height:1.2em"></p>
- <div style="display:flex;gap:8px;padding:10px 14px;border-top:1px solid #d5dbe3"><button id="alDef" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">기본값으로</button><button id="alPgp" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">acad.pgp 불러오기</button><input id="pgpIn" type="file" accept=".pgp,.txt" hidden><span style="flex:1"></span><button id="alOk" style="background:#1f6fd1;color:#fff;border:1px solid #1f6fd1;min-width:90px">저장</button><button id="alCancel" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf;min-width:90px">취소</button></div>
+ <div style="display:flex;gap:8px;padding:10px 14px;border-top:1px solid #d5dbe3"><button id="alDef" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">기본값으로</button><button id="alPgp" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">단축키 파일(.pgp) 불러오기</button><input id="pgpIn" type="file" accept=".pgp,.txt" hidden><span style="flex:1"></span><button id="alOk" style="background:#1f6fd1;color:#fff;border:1px solid #1f6fd1;min-width:90px">저장</button><button id="alCancel" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf;min-width:90px">취소</button></div>
 </div></div>
 <style>#alBody td{padding:3px 6px;border-bottom:1px solid #e1e6ec;color:#1b2430}#alBody input{width:100%;background:#fff;color:#1b2430;border:1px solid #c8d0da;font:13px "IBM Plex Mono",monospace;text-transform:uppercase}#alBody tr.dup input{border-color:#b3261e;background:#fdecea}</style>
 <div id="opt" hidden><div id="optBox" role="dialog" aria-label="옵션">
@@ -377,11 +386,14 @@ function query(x0,y0,x1,y1,fn){const i0=Math.floor(x0/CS),i1=Math.floor(x1/CS),j
 
 /* ===== 실행취소 ===== */
 const undoS=[],redoS=[];
-const CREATE=new Set(['선','폴리선','사각형','원','치수','글자','덕트']);let curProps={col:'',lt:'',lw:''};
+const CREATE=new Set(['선','폴리선','사각형','원','치수','글자','덕트','곡관']);let curProps={col:'',lt:'',lw:''};
 function commit(add,del,label){del=del.filter(Boolean);if(CREATE.has(label))for(const e of add){if(curProps.col&&!e.col)e.col=curProps.col;if(curProps.lt&&!SPECIAL_T.has(e.t))e.lt=curProps.lt;if(curProps.lw&&!SPECIAL_T.has(e.t))e.lw=+curProps.lw}for(const e of del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of add){if(!e.id)e.id=nextId++;if(!e.ly)e.ly=curLayer;ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}
  undoS.push({add,del,label});if(undoS.length>200)undoS.shift();redoS.length=0;changed(del.some(e=>e.st))}
-function undo(){const o=undoS.pop();if(!o){msg('되돌릴 작업이 없어요');return}for(const e of o.add){ents.delete(e.id);live.delete(e.id);idxDel(e)}for(const e of o.del){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e);if(e.st)staticDel.delete(e.id)}redoS.push(o);sel.clear();changed(true);msg('되돌림: '+(o.label||''))}
-function redo(){const o=redoS.pop();if(!o)return;for(const e of o.del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of o.add){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}undoS.push(o);sel.clear();changed(true);msg('다시: '+(o.label||''))}
+function laySnap(){return{cur:curLayer,st:[...layers.entries()].map(([n,L])=>[n,L.on,L.lock])}}
+function layApply(sn){for(const[n,on,lk]of sn.st){const L=layers.get(n);if(L){L.on=on;L.lock=lk}}curLayer=sn.cur;layerVer++;cacheDirty();renderLayers();saveSoon();reqDraw()}
+function layUndo(label,before){undoS.push({add:[],del:[],lay:before||laySnap(),label});if(undoS.length>200)undoS.shift();redoS.length=0}
+function undo(){const o=undoS.pop();if(!o){msg('되돌릴 작업이 없어요');return}if(o.lay){const now=laySnap();layApply(o.lay);o.lay=now;redoS.push(o);msg('되돌림: '+(o.label||''));return}for(const e of o.add){ents.delete(e.id);live.delete(e.id);idxDel(e)}for(const e of o.del){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e);if(e.st)staticDel.delete(e.id)}redoS.push(o);sel.clear();changed(true);msg('되돌림: '+(o.label||''))}
+function redo(){const o=redoS.pop();if(!o)return;if(o.lay){const now=laySnap();layApply(o.lay);o.lay=now;undoS.push(o);msg('다시: '+(o.label||''));return}for(const e of o.del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of o.add){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}undoS.push(o);sel.clear();changed(true);msg('다시: '+(o.label||''))}
 let lyT=0;function changed(staticToo){if(staticToo)cacheDirty();saveSoon();renderQty();clearTimeout(lyT);lyT=setTimeout(renderLayers,300);reqDraw()}
 
 /* ===== 그리기 ===== */
@@ -426,7 +438,8 @@ function renderCache(){if(staticDirty){staticList=[...ents.values()].filter(e=>e
  const step=()=>{if(job!==cJob)return;if(!drawSet(b,staticList,s,ox,oy,wx0,wy0,wx1,wy1,st)){requestAnimationFrame(step);return}[cache,back]=[back,cache];cV={s,ox,oy,W:Wc,H:Hc};reqDraw(true)};step()}
 
 let rq=0;const reqDraw=(fromCache)=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;draw(fromCache)})};
-function draw(fromCache){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle=BG;cx.fillRect(0,0,SW,SH);
+function draw(){if(lbKey!==sel.size+'|'+curLayer)try{renderLayBtn()}catch(e){}return draw0.apply(this,arguments)}
+function draw0(fromCache){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle=BG;cx.fillRect(0,0,SW,SH);
  if(cV&&staticList.length){const k=view.s/cV.s;cx.drawImage(cache,view.ox-cV.ox*k,view.oy-cV.oy*k,cV.W*k,cV.H*k)}
  if(!fromCache)scheduleCache();
  const[wx0,wy0]=S2W(0,0),[wx1,wy1]=S2W(SW,SH);const lv=[];for(const id of live){const e=ents.get(id);if(e)lv.push(e)}drawSet(cx,lv,view.s,view.ox,view.oy,wx0,wy0,wx1,wy1,null);
@@ -486,7 +499,7 @@ function hitTest(sp,anyLock){const w=S2W(...sp),tol=OPT.pickbox/view.s;let best=
   if(d<bd){bd=d;best=e}});return best}
 function winSelect(a,b){const[x0,y0]=S2W(Math.min(a[0],b[0]),Math.min(a[1],b[1])),[x1,y1]=S2W(Math.max(a[0],b[0]),Math.max(a[1],b[1]));const cross=b[0]<a[0];let n=0;
  query(x0,y0,x1,y1,e=>{if(!isVis(e)||isLock(e))return;const q=e.b;if(cross||(q[0]>=x0&&q[2]<=x1&&q[1]>=y0&&q[3]<=y1)){sel.add(e.id);n++}});return n}
-function selInfo(){$('selInfo').textContent=sel.size?`선택 ${sel.size.toLocaleString()}개`:''}
+function selInfo(){$('selInfo').textContent=sel.size?`선택 ${sel.size.toLocaleString()}개`:'';renderLayBtn()}
 
 /* ===== 명령어 ===== */
 let cmd=null,lastCmd='',lastDuct='600x400',lastOff=100,lastTextH=300,dimTH=250;
@@ -523,6 +536,22 @@ const CMDS={
   enter(){if(!this.size){const m=lastDuct.match(/(\d+)x(\d+)/);this.size=[+m[1],+m[2]];setPrompt();return}if(this.pts.length>1)commit([{t:'duct',p:this.pts.flat(),w:this.size[0],h:this.size[1],ly:'DUCT'}],[],'덕트');endCmd()},
   point(w){if(!this.size){this.enter();}this.pts.push(w);this.base=w},
   preview(c,w){if(!this.size||!this.pts.length)return;const e={t:'duct',p:[...this.pts.flat(),...w],w:this.size[0],h:this.size[1]};drawSpecial(c,e,view.s,view.ox,view.oy,'#ffd23f');const a=this.pts[this.pts.length-1];tip(c,...W2S(...w),fmt(Math.hypot(w[0]-a[0],w[1]-a[1])))}}},
+ DY(){return{pts:[],mode:'pt',st:null,prompt(){
+   if(this.mode==='dim'&&!this.vals)return `길이,장변,오프셋 입력 (예 1000,400,300) <${lastDyV}>:`;
+   if(this.mode==='dim'&&!this.b)return '시작점 (1번 덕트 끝선 아래쪽 점):';
+   if(this.mode==='dim')return '방향 점 <Enter=오른쪽>:';
+   if(this.pts.length<4)return ['1번 덕트 끝선 첫 점 [치수입력 D]:','1번 덕트 끝선 둘째 점:','2번 덕트 끝선 첫 점:','2번 덕트 끝선 둘째 점:'][this.pts.length];
+   return `양쪽 직관부(직선) 길이 <${lastDyS}>:`},
+  text(s){if(!this.pts.length&&this.mode==='pt'&&/^d$/i.test(s)){this.mode='dim';return true}
+   if(this.mode==='dim'&&!this.vals){const m=s.split(/[,\s]+/).map(Number);if(m.length!==3||m.some(isNaN)||m[0]<=0||m[1]<=0)return false;this.vals=m;lastDyV=m.join(',');return true}
+   if(this.pts.length===4&&/^[\d.]+$/.test(s)){this.make(+s);return true}},
+  enter(){if(this.mode==='dim'&&!this.vals){this.vals=lastDyV.split(',').map(Number);setPrompt();return}if(this.mode==='dim'&&this.b){this.dimPts([this.b[0]+1,this.b[1]]);return}if(this.pts.length===4){this.make(lastDyS);return}endCmd()},
+  dimPts(d){const[L,W,H]=this.vals,b=this.b;let ux=d[0]-b[0],uy=d[1]-b[1];const n=Math.hypot(ux,uy)||1;ux/=n;uy/=n;const vx=-uy,vy=ux;
+   this.pts=[b,[b[0]+vx*W,b[1]+vy*W],[b[0]+ux*L+vx*H,b[1]+uy*L+vy*H],[b[0]+ux*L+vx*(H+W),b[1]+uy*L+vy*(H+W)]];this.mode='pt';setPrompt()},
+  point(w){if(this.mode==='dim'){if(!this.vals)return;if(!this.b){this.b=w;this.base=w;return}this.dimPts(w);return}if(this.pts.length<4){this.pts.push(w);this.base=w}},
+  make(st){const g=dyGeom(...this.pts,st);if(typeof g==='string'){msg(g);return}lastDyS=st;commit(g.ents,[],'곡관');msg('S곡관 완료 — '+g.info);endCmd()},
+  preview(c,w){let g=null;if(this.pts.length===3)g=dyGeom(...this.pts,w,lastDyS);else if(this.pts.length===4)g=dyGeom(...this.pts,lastDyS);if(g&&typeof g!=='string')ghost(c,g.ents,0,0);
+   if(this.pts.length&&this.pts.length<4){const a=this.pts[this.pts.length-1];c.save();c.strokeStyle='#ffd23f';c.setLineDash([4,4]);c.beginPath();c.moveTo(...W2S(...a));c.lineTo(...W2S(...w));c.stroke();c.restore()}}}},
  ERASE(){return needSel({afterSel(){this.done=true;const del=[...sel].map(id=>ents.get(id));sel.clear();commit([],del,'지우기');msg(`${del.length}개 지움`);endCmd()}})},
  COPY(){return needSel({afterSel(){this.items=[...sel].map(id=>ents.get(id)).filter(Boolean);this.ready=true;setPrompt()},prompt(){return !this.b?'기준점:':'붙일 위치 (Enter 끝):'},
   point(w){if(!this.ready)return;if(!this.b){this.b=w;this.base=w;return}const dx=w[0]-this.b[0],dy=w[1]-this.b[1];commit(this.items.map(e=>moved(e,dx,dy)),[],'복사')},enter(){sel.clear();endCmd()},
@@ -539,12 +568,12 @@ const CMDS={
  ZOOM(){zoomExt();return null},UNDO(){undo();return null},REDO(){redo();return null},
  LAYER(){openTab('lay');$('newLay').focus();return null},QTY(){openTab('qty');return null},
  OPEN(){$('file').click();return null},SAVE(){saveDXF();return null},
- LAYMCUR(){const pickL=e=>{curLayer=e.ly;layers.get(e.ly).on=true;renderLayers();saveSoon();msg(`현재 레이어: ${e.ly}`)};if(sel.size){const e=ents.get([...sel][0]);if(e)pickL(e);sel.clear();selInfo();return null}return{pick:true,prompt:'현재로 만들 레이어의 객체 클릭:',click(sp){const e=hitTest(sp,true);if(!e){msg('객체를 클릭하세요');return}pickL(e);endCmd()}}},
- LAYOFF(){return{pick:true,prompt:'끌 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;if(e.ly===curLayer){msg('현재 레이어는 끌 수 없어요. 다른 레이어를 현재로 바꾼 뒤 끄세요.');return}layers.get(e.ly).on=false;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`레이어 끔: ${e.ly}`)},enter(){endCmd()}}},
- LAYISO(){return needSel({afterSel(){this.done=true;const keep=new Set([...sel].map(id=>(ents.get(id)||{}).ly).filter(Boolean));layers.forEach((L,n)=>L.on=keep.has(n));const f=[...keep][0];if(f)curLayer=f;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`선택한 레이어만 보기: ${[...keep].join(', ')}  (LAYON으로 모두 켜기)`);endCmd()}})},
- LAYON(){layers.forEach(L=>L.on=true);layerVer++;cacheDirty();renderLayers();saveSoon();msg('모든 레이어를 켰어요');reqDraw();return null},
- LAYLCK(){return{pick:true,prompt:'잠글 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layers.get(e.ly).lock=true;sel.clear();renderLayers();saveSoon();msg(`레이어 잠금: ${e.ly}`)},enter(){endCmd()}}},
- LAYULK(){return{pick:true,prompt:'잠금 풀 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layers.get(e.ly).lock=false;renderLayers();saveSoon();msg(`잠금 해제: ${e.ly}`)},enter(){endCmd()}}},
+ LAYMCUR(){const pickL=e=>{layUndo('현재 레이어 '+e.ly);curLayer=e.ly;layers.get(e.ly).on=true;renderLayers();saveSoon();msg(`현재 레이어: ${e.ly}`)};if(sel.size){const e=ents.get([...sel][0]);if(e)pickL(e);sel.clear();selInfo();return null}return{pick:true,prompt:'현재로 만들 레이어의 객체 클릭:',click(sp){const e=hitTest(sp,true);if(!e){msg('객체를 클릭하세요');return}pickL(e);endCmd()}}},
+ LAYOFF(){return{pick:true,prompt:'끌 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;if(e.ly===curLayer){msg('현재 레이어는 끌 수 없어요. 다른 레이어를 현재로 바꾼 뒤 끄세요.');return}layUndo('레이어 끄기 '+e.ly);layers.get(e.ly).on=false;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`레이어 끔: ${e.ly}`)},enter(){endCmd()}}},
+ LAYISO(){return needSel({afterSel(){this.done=true;const keep=new Set([...sel].map(id=>(ents.get(id)||{}).ly).filter(Boolean));layUndo('레이어 분리');layers.forEach((L,n)=>L.on=keep.has(n));const f=[...keep][0];if(f)curLayer=f;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`선택한 레이어만 보기: ${[...keep].join(', ')}  (LAYON으로 모두 켜기)`);endCmd()}})},
+ LAYON(){layUndo('레이어 모두 켜기');layers.forEach(L=>L.on=true);layerVer++;cacheDirty();renderLayers();saveSoon();msg('모든 레이어를 켰어요');reqDraw();return null},
+ LAYLCK(){return{pick:true,prompt:'잠글 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layUndo('레이어 잠금 '+e.ly);layers.get(e.ly).lock=true;sel.clear();renderLayers();saveSoon();msg(`레이어 잠금: ${e.ly}`)},enter(){endCmd()}}},
+ LAYULK(){return{pick:true,prompt:'잠금 풀 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layUndo('잠금 해제 '+e.ly);layers.get(e.ly).lock=false;renderLayers();saveSoon();msg(`잠금 해제: ${e.ly}`)},enter(){endCmd()}}},
  OPTIONS(){openOpt('draft');return null},
  EXPLODE(){return needSel({afterSel(){this.done=true;const old=[...sel].map(id=>ents.get(id)).filter(e=>e&&!isLock(e)),add=[];const keep=e=>({ly:e.ly,...(e.col?{col:e.col}:{}),...(e.lt?{lt:e.lt}:{}),...(e.lw?{lw:e.lw}:{})});const L=(e,a,b,c,d)=>add.push({t:'line',x1:a,y1:b,x2:c,y2:d,...keep(e)});let n=0;
   for(const e of old){if(e.t==='pl'){const p=e.p;for(let i=2;i<p.length;i+=2)L(e,p[i-2],p[i-1],p[i],p[i+1]);if(e.cl&&p.length>4)L(e,p[p.length-2],p[p.length-1],p[0],p[1]);n++}
@@ -558,24 +587,24 @@ const CMDS={
  CLEANSCREEN(){document.body.classList.toggle('clean');setTimeout(resize,0);return null},
  CMDLINE(){$('cmd').hidden=!$('cmd').hidden;setTimeout(resize,0);return null},
  PNGOUT(){cv.toBlob(b=>{if(b)download((docName||'도면').replace(/\.dxf$/i,'')+'_화면.png',b);msg('현재 화면을 PNG 이미지로 저장했어요')});return null},
- ALIASEDIT(){openAlias();return null},HELP(){openTab('help');return null},OSNAP(){openOpt('draft');return null},
+ ALIASEDIT(){openAlias();return null},HELP(){openTab('help');return null},SIDEPANEL(){toggleSide();return null},RESUME(){resumePrev();return null},ABOUT(){$('about').hidden=false;return null},OSNAP(){openOpt('draft');return null},
  NEW(){return{prompt:'모든 객체를 지울까요? (Y 입력 후 Enter):',text(s){if(/^y$/i.test(s)){commit([],[...ents.values()],'새 도면');cacheDirty();staticDel.clear();idb.set('static',null).catch(()=>{});msg('새 도면');endCmd()}return true},enter(){endCmd()}}}
 };
-const CMD_INFO=[['LINE','선','line','Q,L'],['PLINE','폴리선','pline','PL'],['RECTANG','사각형','rect','REC'],['CIRCLE','원','circle','C'],['TEXT','글자','text','DT,MT'],['DUCT','덕트','duct','DU'],
+const CMD_INFO=[['LINE','선','line','Q,L'],['PLINE','폴리선','pline','PL'],['RECTANG','사각형','rect','REC'],['CIRCLE','원','circle','C'],['TEXT','글자','text','DT,MT'],['DUCT','덕트','duct','DU'],['DY','S곡관(고바이)','pline','DY'],
  ['DIMLINEAR','선형 치수','dim','QW,DLI,DIMLIN'],['DIMALIGNED','정렬 치수','dal','QE,DAL,DIMALI'],['DIST','거리 재기','dal','DI'],
  ['COPY','복사','copy','W,CO,CP'],['MOVE','이동','move','R,M'],['OFFSET','간격띄우기','offset','QQ,O'],['TRIM','자르기','trim','T,TR'],['EXTEND','연장','extend','EX'],['ERASE','지우기','erase','E'],['EXPLODE','분해','erase','X'],['MATCHPROP','속성 일치','copy','AA,MA,PAINTER'],
  ['UNDO','되돌리기','undo','U'],['REDO','다시 실행','redo',''],['ZOOM','전체 보기','zoom','Z,ZE'],['SELECTALL','모두 선택','rect',''],['CLEANSCREEN','화면 정리','zoom',''],['CMDLINE','명령행 켜기/끄기','zoom',''],
  ['LAYER','레이어 패널','layer','LA'],['LAYMCUR','객체 레이어를 현재로','laycur','LAYMCUR'],['LAYOFF','레이어 끄기','layoff','TYT'],['LAYISO','선택 레이어만 보기','layiso','LAYISO'],['LAYON','레이어 모두 켜기','layon','YTY'],['LAYLCK','레이어 잠금','laylck','TT'],['LAYULK','레이어 잠금 해제','layulk','TY'],
- ['OSNAP','객체 스냅 설정','zoom','OS,DS,SE'],['OPTIONS','옵션','zoom','OP,PREFERENCES'],['ALIASEDIT','단축키 설정','zoom',''],['QTY','덕트 물량','duct','QTY'],['HELP','명령어 도움말','zoom',''],
- ['NEW','새 도면','new',''],['OPEN','DXF 열기','open','DXFIN'],['SAVE','DXF 저장','save','DXF,DXFOUT'],['PNGOUT','화면 이미지 저장','save','']];
+ ['OSNAP','객체 스냅 설정','zoom','OS,DS,SE'],['OPTIONS','옵션','zoom','OP,PREFERENCES'],['ALIASEDIT','단축키 설정','zoom',''],['QTY','덕트 물량','duct','QTY'],['SIDEPANEL','오른쪽 창 숨기기/보이기','zoom',''],['HELP','명령어 도움말','zoom',''],['ABOUT','지운CAD 정보','zoom',''],
+ ['NEW','새 도면','new',''],['RESUME','이전 작업 열기','open',''],['OPEN','DXF 열기','open','DXFIN'],['SAVE','DXF 저장','save','DXF,DXFOUT'],['PNGOUT','화면 이미지 저장','save','']];
 const ALIAS={},CMDLIST=[];let USER_ALIAS={};try{USER_ALIAS=JSON.parse(localStorage.getItem('jwpcAlias')||'{}')}catch(e){}
 function aliasesOf(n){const d=CMD_INFO.find(c=>c[0]===n);const v=USER_ALIAS[n]!=null?USER_ALIAS[n]:(d?d[3]:'');return v.split(/[,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
-function rebuildAliases(){for(const k in ALIAS)delete ALIAS[k];for(const[n]of CMD_INFO){ALIAS[n]=n;for(const a of aliasesOf(n))ALIAS[a]=n}ALIAS.OPTIONS='OPTIONS';ALIAS.OSNAP='OSNAP';
- {CMDLIST.length=0;for(const[n,k,ic]of CMD_INFO){const al=aliasesOf(n);if(al.length)al.forEach(a=>CMDLIST.push([a,n,k,ic]));else CMDLIST.push([n,n,k,ic])}}try{buildMenus()}catch(e){}}
+function rebuildAliases(){for(const k in ALIAS)delete ALIAS[k];for(const[n]of CMD_INFO){ALIAS[n]=n;for(const a of aliasesOf(n))ALIAS[a]=n}ALIAS.OPTIONS='OPTIONS';for(const[n,k]of CMD_INFO){const h=k.replace(/\s+/g,'');if(h&&!ALIAS[h])ALIAS[h]=n}ALIAS.OSNAP='OSNAP';
+ {CMDLIST.length=0;for(const[n,k,ic]of CMD_INFO){const al=aliasesOf(n);if(al.length)al.forEach(a=>CMDLIST.push([a,n,k,ic]));else CMDLIST.push([n,n,k,ic])}for(const[n,k,ic]of CMD_INFO){const h=k.replace(/\s+/g,'');if(h)CMDLIST.push([h,n,k,ic])}}try{buildMenus()}catch(e){}}
 rebuildAliases();
-const KNAME={LINE:'선',PLINE:'폴리선',RECTANG:'사각형',CIRCLE:'원',DIMLINEAR:'치수',DIMALIGNED:'정렬 치수',TEXT:'글자',DUCT:'덕트',ERASE:'지우기',COPY:'복사',MOVE:'이동',OFFSET:'간격띄우기',TRIM:'자르기',EXTEND:'연장',NEW:'새 도면',LAYMCUR:'레이어 현재로',LAYOFF:'레이어 끄기',LAYISO:'레이어 분리',LAYON:'레이어 모두 켜기',LAYLCK:'레이어 잠금',LAYULK:'레이어 잠금 해제',OPTIONS:'옵션',OSNAP:'객체 스냅 설정',EXPLODE:'분해',DIST:'거리 재기',MATCHPROP:'속성 일치',SELECTALL:'모두 선택',CLEANSCREEN:'화면 정리',CMDLINE:'명령행',PNGOUT:'화면 이미지 저장',ALIASEDIT:'단축키 설정',HELP:'도움말',ZOOM:'전체 보기',UNDO:'되돌리기',REDO:'다시 실행',LAYER:'레이어',QTY:'덕트 물량',OPEN:'열기',SAVE:'DXF 저장'};
+const KNAME={LINE:'선',DY:'S곡관',PLINE:'폴리선',RECTANG:'사각형',CIRCLE:'원',DIMLINEAR:'치수',DIMALIGNED:'정렬 치수',TEXT:'글자',DUCT:'덕트',ERASE:'지우기',COPY:'복사',MOVE:'이동',OFFSET:'간격띄우기',TRIM:'자르기',EXTEND:'연장',NEW:'새 도면',LAYMCUR:'레이어 현재로',LAYOFF:'레이어 끄기',LAYISO:'레이어 분리',LAYON:'레이어 모두 켜기',LAYLCK:'레이어 잠금',LAYULK:'레이어 잠금 해제',OPTIONS:'옵션',OSNAP:'객체 스냅 설정',EXPLODE:'분해',DIST:'거리 재기',MATCHPROP:'속성 일치',SELECTALL:'모두 선택',CLEANSCREEN:'화면 정리',CMDLINE:'명령행',PNGOUT:'화면 이미지 저장',ALIASEDIT:'단축키 설정',HELP:'도움말',ZOOM:'전체 보기',UNDO:'되돌리기',REDO:'다시 실행',LAYER:'레이어',QTY:'덕트 물량',OPEN:'열기',SAVE:'DXF 저장'};
 function startCmd(name){const k=ALIAS[name.toUpperCase()];if(!k){msg(`알 수 없는 명령: ${name}  (도움말 탭 참고)`);return}cancelCmd(true);
- if(!['UNDO','REDO'].includes(k))lastCmd=k;if(CMDS[k]&&['ZOOM','UNDO','REDO','LAYON','OPTIONS','OSNAP','LAYER','QTY','OPEN','SAVE','SELECTALL','CLEANSCREEN','CMDLINE','PNGOUT','ALIASEDIT','HELP'].includes(k))msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
+ if(!['UNDO','REDO'].includes(k))lastCmd=k;if(CMDS[k]&&['ZOOM','UNDO','REDO','LAYON','OPTIONS','OSNAP','LAYER','QTY','OPEN','SAVE','SELECTALL','CLEANSCREEN','CMDLINE','PNGOUT','ALIASEDIT','HELP','ABOUT','SIDEPANEL','RESUME'].includes(k))msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
  cmd=o;cmd.name=k;lastCmd=k;msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);setPrompt();reqDraw()}
 function endCmd(){cmd=null;snap=null;curPt=null;setPrompt();selInfo();reqDraw()}
 function cancelCmd(silent){if(cmd&&!silent)msg('*취소*');cmd=null;win=null;snap=null;setPrompt();reqDraw()}
@@ -635,12 +664,12 @@ function doEnter(){const inp=$('cmdIn'),v=inp.value;inp.value='';acList=[];acIdx
  if(v.trim())startCmd(v.trim());else if(lastCmd)startCmd(lastCmd);else msg('반복할 이전 명령이 없어요')}
 const cmdIn=$('cmdIn');
 cmdIn.addEventListener('input',()=>onCmdInput());
-cmdIn.addEventListener('keydown',e=>{if(acList.length&&!cmd){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acIdx=(acIdx+(e.key==='ArrowDown'?1:-1)+acList.length)%acList.length;renderAc();return}if(e.key==='Tab'||(e.key==='Enter'&&acIdx>=0)){e.preventDefault();pickAc(acIdx<0?0:acIdx);return}}if(e.key==='Enter'||(e.key===' '&&!(cmd&&cmd.raw&&cmd.raw()))){e.preventDefault();doEnter();return}if(e.key==='Escape'){cmdIn.value='';acList=[];renderAc();sel.clear();win=null;selInfo();cancelCmd();return}});
+cmdIn.addEventListener('keydown',e=>{if(acList.length&&!cmd){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acIdx=(acIdx+(e.key==='ArrowDown'?1:-1)+acList.length)%acList.length;renderAc();return}if(e.key==='Tab'||(e.key==='Enter'&&acIdx>=0)){e.preventDefault();pickAc(acIdx<0?0:acIdx);return}}if(e.isComposing&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cmdIn.addEventListener('compositionend',()=>setTimeout(()=>{cmdIn.value=cmdIn.value.trim();doEnter()},0),{once:true});return}if(e.key==='Enter'||(e.key===' '&&!(cmd&&cmd.raw&&cmd.raw()))){e.preventDefault();doEnter();return}if(e.key==='Escape'){cmdIn.value='';acList=[];renderAc();sel.clear();win=null;selInfo();cancelCmd();return}});
 document.addEventListener('keydown',e=>{const t=e.target;const inField=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')&&t!==cmdIn;
  if(e.key==='F3'){e.preventDefault();osnap=!osnap;stat();msg('스냅 '+(osnap?'켜짐':'꺼짐'));return}if(e.key==='F8'){e.preventDefault();ortho=!ortho;stat();msg('직교 '+(ortho?'켜짐':'꺼짐'));return}if(e.key==='F12'){e.preventDefault();dynOn=!dynOn;stat();updDyn();msg('동적 입력 '+(dynOn?'켜짐':'꺼짐'));return}
  if(e.key===' '&&t&&(t.tagName==='BUTTON'||t.tagName==='SELECT')&&$('opt').hidden&&$('alias').hidden&&!t.closest('#layPop')){e.preventDefault();cmdIn.focus();doEnter();return}
  if(inField)return;if(!$('alias').hidden){if(e.key==='Escape')$('alias').hidden=true;return}if(e.key==='F1'){e.preventDefault();startCmd('HELP');return}if(!$('opt').hidden){if(e.key==='Escape')$('opt').hidden=true;return}
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();startCmd('SELECTALL');return}if((e.ctrlKey||e.metaKey)&&e.key==='0'){e.preventDefault();startCmd('CLEANSCREEN');return}if((e.ctrlKey||e.metaKey)&&e.key==='9'){e.preventDefault();startCmd('CMDLINE');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();startCmd('SELECTALL');return}if((e.ctrlKey||e.metaKey)&&e.key==='0'){e.preventDefault();startCmd('CLEANSCREEN');return}if((e.ctrlKey||e.metaKey)&&e.key==='9'){e.preventDefault();startCmd('CMDLINE');return}if((e.ctrlKey||e.metaKey)&&e.key==='3'){e.preventDefault();toggleSide();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveDXF();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'){e.preventDefault();$('file').click();return}
  if(e.key==='Delete'&&!cmd&&sel.size){const del=[...sel].map(id=>ents.get(id));sel.clear();commit([],del,'지우기');selInfo();return}
  if(t!==cmdIn&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
@@ -666,7 +695,7 @@ function renderLayers(){const cnt=new Map();for(const e of ents.values())cnt.set
  const list=[...layers.entries()].sort((a,b)=>a[0]==='0'?-1:b[0]==='0'?1:a[0].localeCompare(b[0],'ko'));
  $('layList').innerHTML=list.map(([n,L])=>`<tr data-l="${esc(n)}" class="${n===curLayer?'cur':''}"><td><button class="mini ${L.on?'':'off'}" data-a="on" title="보이기/숨기기">${L.on?'보임':'숨김'}</button></td><td><button class="mini ${L.lock?'lk':''}" data-a="lock" title="잠금">${L.lock?'잠김':'—'}</button></td><td><input type="color" value="${esc(L.color.length===7?L.color:'#ffffff')}" data-a="col" aria-label="색"></td><td class="ln" data-a="cur" title="클릭하면 현재 레이어">${esc(n)}</td><td class="num">${(cnt.get(n)||0).toLocaleString()}</td></tr>`).join('');
  $('curLay').innerHTML=list.map(([n])=>`<option ${n===curLayer?'selected':''}>${esc(n)}</option>`).join('')}
-$('layList').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const n=tr.dataset.l,L=layers.get(n),a=e.target.dataset.a;if(!L)return;
+$('layList').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const n=tr.dataset.l,L=layers.get(n),a=e.target.dataset.a;if(!L)return;if(['on','lock','cur'].includes(a))layUndo('레이어 '+n);
  if(a==='on'){L.on=!L.on;layerVer++;cacheDirty()}else if(a==='lock'){L.lock=!L.lock}else if(a==='cur'){curLayer=n}else return;renderLayers();saveSoon();reqDraw()});
 $('layList').addEventListener('input',e=>{if(e.target.dataset.a!=='col')return;const n=e.target.closest('tr').dataset.l;layers.get(n).color=e.target.value;layerVer++;cacheDirty();saveSoon();reqDraw()});
 $('curLay').onchange=e=>{curLayer=e.target.value;renderLayers();saveSoon()};
@@ -719,12 +748,12 @@ function buildDXF(){const o=[];const P=(...a)=>{for(const v of a)o.push(String(v
    for(let i=0;i+3<p.length;i+=2){const len=Math.hypot(p[i+2]-p[i],p[i+3]-p[i+1]);if(len<e.w)continue;let ang=Math.atan2(-(p[i+3]-p[i+1]),p[i+2]-p[i])/R;if(ang>90)ang-=180;if(ang<-90)ang+=180;text(e,(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2,Math.min(e.w*.3,300),`${e.w}x${e.h}`,ang,true)}break}}}
  P(0,'ENDSEC',0,'EOF');return o.join('\r\n')}
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-function saveDXF(){msg('DXF 만드는 중…');setTimeout(()=>{try{const t=buildDXF();const nm=(docName||'도면').replace(/\.dxf$/i,'')+'_지운CAD.dxf';download(nm,new Blob([t],{type:'application/dxf'}));msg(`저장: ${nm} (${(t.length/1048576).toFixed(1)}MB) — 스마트캐드·오토캐드에서 열 수 있어요`)}catch(e){msg('저장하지 못했어요: '+e.message)}},30)}
+function saveDXF(){msg('DXF 만드는 중…');setTimeout(()=>{try{const t=buildDXF();const nm=(docName||'도면').replace(/\.dxf$/i,'')+'_지운CAD.dxf';download(nm,new Blob([t],{type:'application/dxf'}));msg(`저장: ${nm} (${(t.length/1048576).toFixed(1)}MB) — DXF를 지원하는 캐드 프로그램에서 열 수 있어요`)}catch(e){msg('저장하지 못했어요: '+e.message)}},30)}
 $('bSave').onclick=saveDXF;
 
 /* ===== DXF 열기 ===== */
 let docName='';
-async function openDXF(f){if(!f)return;if(/\.dwg$/i.test(f.name)){msg('DWG는 열 수 없어요. 스마트캐드에서 DXF로 저장해 주세요.');return}
+async function openDXF(f){if(!f)return;if(/\.dwg$/i.test(f.name)){msg('DWG는 열 수 없어요. 쓰시는 캐드 프로그램에서 DXF로 저장해 주세요.');return}
  const mb=(f.size/1048576).toFixed(1);msg(`열기: ${f.name} (${mb}MB)`);$('busy').hidden=false;
  try{const res=await parseFile(f,p=>{$('busy').textContent=`도면 읽는 중… ${Math.round(p*100)}%`});
   const old=[...ents.values()].filter(e=>e.st);for(const e of old){ents.delete(e.id);idxDel(e)}staticDel.clear();
@@ -732,7 +761,7 @@ async function openDXF(f){if(!f)return;if(/\.dwg$/i.test(f.name)){msg('DWG는 �
   let si=0;for(const e of res.list){const L=layers.get(e.ly)||addLayer(e.ly,e.c);if(e.c!==L.color)e.col=e.c;delete e.c;e.id='s'+(si++);e.st=1;ents.set(e.id,e)}
   {const L=layers.get(curLayer);if(L&&!L.on)L.on=true}rebuildIndex();cacheDirty();layerVer++;undoS.length=0;redoS.length=0;docName=f.name;$('docName').textContent=f.name;zoomExt();renderLayers();renderQty();
   msg(`${res.list.length.toLocaleString()}개 요소, 레이어 ${Object.keys(res.lays).length}개를 불러왔어요`);
-  idb.set('static',{list:res.list,name:f.name}).catch(()=>msg('도면이 커서 자동 보관은 못 했어요. 다음에 다시 열어주세요.'));saveSoon()}
+  archivePrev().then(()=>idb.set('static',{list:res.list,name:f.name})).catch(()=>msg('도면이 커서 자동 보관은 못 했어요. 다음에 다시 열어주세요.'));saveSoon()}
  catch(e){msg('열지 못했어요: '+e.message)}finally{$('busy').hidden=true}}
 $('file').onchange=e=>{openDXF(e.target.files[0]);e.target.value=''};
 $('bOpen').onclick=()=>$('file').click();
@@ -743,9 +772,16 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=index
  return{get:k=>open().then(db=>new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})),
   set:(k,v)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}})();
 let svT=0;function saveSoon(){if(!OPT.autoSave){$('saved').textContent='자동 보관 꺼짐';return}clearTimeout(svT);svT=setTimeout(saveDoc,1500)}
-function saveDoc(){const user=[];for(const e of ents.values())if(!e.st){const c={...e};delete c.b;user.push(c)}
+function saveDoc(){if(!archived){archivePrev().then(saveDoc);return}const user=[];for(const e of ents.values())if(!e.st){const c={...e};delete c.b;user.push(c)}
  idb.set('doc',{user,layers:[...layers.entries()],cur:curLayer,del:[...staticDel],nextId,docName,lastDuct,lastOff,lastTextH,dimTH,props:curProps,lwOn,q:{tkL:[...document.querySelectorAll('.tkL')].map(i=>i.value),tkT:[...document.querySelectorAll('.tkT')].map(i=>i.value),std:$('qStd').value,ww:$('qWw').value,over:$('qOver').value,rw:$('qRw').value,rl:$('qRl').value}}).then(()=>{$('saved').textContent='자동 보관됨'}).catch(()=>{$('saved').textContent='자동 보관 실패'})}
 let vT=0;function saveView(){try{localStorage.setItem('jwpcView',JSON.stringify(view))}catch(e){}}function saveViewSoon(){clearTimeout(vT);vT=setTimeout(saveView,400)}
+let archived=false,archP=null;
+function archivePrev(){if(archived)return Promise.resolve();if(archP)return archP;
+ archP=(async()=>{try{const d=await idb.get('doc'),st=await idb.get('static');if(d||st){await idb.set('prevDoc',d||null);await idb.set('prevStatic',st||null)}await idb.set('doc',null);await idb.set('static',null)}catch(e){}archived=true})();return archP}
+async function resumePrev(){await archivePrev();const d=await idb.get('prevDoc'),st=await idb.get('prevStatic');if(!d&&!st){msg('열 수 있는 이전 작업이 없어요');return}
+ if(ents.size&&!confirm('지금 화면의 도면을 닫고 이전 작업을 열까요?'))return;
+ for(const e of [...ents.values()])idxDel(e);ents.clear();live.clear();staticDel.clear();undoS.length=0;redoS.length=0;
+ await idb.set('doc',d||null);await idb.set('static',st||null);await loadDoc();saveSoon()}
 async function loadDoc(){try{const st=await idb.get('static'),d=await idb.get('doc');let maxId=0;
   if(d){d.layers.forEach(([n,L])=>layers.set(n,L));curLayer=d.cur||'0';staticDel=new Set(d.del||[]);docName=d.docName||'';lastDuct=d.lastDuct||lastDuct;lastOff=d.lastOff||lastOff;lastTextH=d.lastTextH||lastTextH;if(d.props)curProps=d.props;if(d.lwOn)lwOn=true;dimTH=d.dimTH||dimTH;if(d.q){if(d.q.tkL)document.querySelectorAll('.tkL').forEach((i,j)=>{if(d.q.tkL[j]!=null)i.value=d.q.tkL[j]});if(d.q.tkT)document.querySelectorAll('.tkT').forEach((i,j)=>{if(d.q.tkT[j]!=null)i.value=d.q.tkT[j]});$('qStd').value=d.q.std;$('qWw').value=d.q.ww;$('qOver').value=d.q.over;$('qRw').value=d.q.rw;$('qRl').value=d.q.rl}}
   if(st&&st.list){let si=0;for(const e of st.list){const L=layers.get(e.ly)||addLayer(e.ly,e.c);if(e.c&&e.c!==L.color)e.col=e.c;delete e.c;e.id='s'+(si++);e.st=1;if(!staticDel.has(e.id))ents.set(e.id,e)}}
@@ -755,6 +791,32 @@ async function loadDoc(){try{const st=await idb.get('static'),d=await idb.get('d
   if(ents.size)msg(`이전 작업을 불러왔어요 (${ents.size.toLocaleString()}개 요소)`)}catch(e){msg('이전 작업을 불러오지 못했어요')}}
 $('bNew').onclick=()=>startCmd('NEW');
 
+function toggleSide(){const b=document.body.classList.toggle('noside');try{localStorage.setItem('jwpcSide',b?'0':'1')}catch(e){}}
+$('sideX').onclick=toggleSide;$('sideO').onclick=toggleSide;
+
+/* ===== S곡관(고바이) DY ===== */
+let lastDyS=100,lastDyV='1000,400,300';
+function dyGeom(p1,p2,p3,p4,st){
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],m1=mid(p1,p2),m2=mid(p3,p4);
+ const W=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);if(W<1)return '1번 덕트 끝선 두 점이 너무 가까워요';
+ let dx=-(p2[1]-p1[1])/W,dy=(p2[0]-p1[0])/W;if(dx*(m2[0]-m1[0])+dy*(m2[1]-m1[1])<0){dx=-dx;dy=-dy}
+ const W2=Math.hypot(p4[0]-p3[0],p4[1]-p3[1]);if(W2<1)return '2번 덕트 끝선 두 점이 너무 가까워요';
+ const cr=Math.abs(dx*(p4[0]-p3[0])+dy*(p4[1]-p3[1]))/W2;if(cr>0.035)return '두 덕트 끝선이 나란하지 않아요 (S곡관은 나란한 두 덕트를 이어요)';
+ const yx=-dy,yy=dx,loc=p=>[(p[0]-m1[0])*dx+(p[1]-m1[1])*dy,(p[0]-m1[0])*yx+(p[1]-m1[1])*yy],wld=(u,v)=>[m1[0]+u*dx+v*yx,m1[1]+u*dy+v*yy];
+ const c2=loc(m2),L=c2[0]-2*st,H=c2[1],hw=W/2;if(L<=1)return '직관부가 너무 길어요. 더 짧게 입력하세요';
+ const ang0=Math.atan2(dy,dx)*180/Math.PI,out=[];const ln=(a,b)=>out.push({t:'line',x1:a[0],y1:a[1],x2:b[0],y2:b[1]});
+ for(const o of [-hw,hw]){if(st>0.01){ln(wld(0,o),wld(st,o));ln(wld(st+L,H+o),wld(2*st+L,H+o))}}
+ if(Math.abs(H)<0.5){for(const o of [-hw,hw])ln(wld(st,o),wld(st+L,o))}
+ else{const sg=Math.sign(H),th=2*Math.atan(Math.abs(H)/L),R0=L/(2*Math.sin(th)),td=th*180/Math.PI;
+  if(R0<=hw)return `간격(${Math.round(L)})에 비해 오프셋이 커서 곡선이 접혀요. 직관부를 줄이거나 덕트 간격을 늘려주세요`;
+  const A1=wld(st,sg*R0),A2=wld(st+L,H-sg*R0);
+  for(const o of [-hw,hw]){const r1=R0-sg*o,r2=R0+sg*o;
+   if(sg>0){out.push({t:'arc',x1:A1[0],y1:A1[1],r:r1,a1:-90+ang0,a2:-90+td+ang0});out.push({t:'arc',x1:A2[0],y1:A2[1],r:r2,a1:90+ang0,a2:90+td+ang0})}
+   else{out.push({t:'arc',x1:A1[0],y1:A1[1],r:r1,a1:90-td+ang0,a2:90+ang0});out.push({t:'arc',x1:A2[0],y1:A2[1],r:r2,a1:-90-td+ang0,a2:-90+ang0})}}}
+ ln(p1,p2);ln(p3,p4);
+ for(const e of out)if(e.t==='arc'){const b1=e.a1;e.a1=-e.a2;e.a2=-b1}
+ return {ents:out,info:`장변 ${Math.round(W)} · 오프셋 ${Math.round(Math.abs(H))} · 곡선 구간 ${Math.round(L)}`+(Math.abs(H)>=0.5?` · 꺾임 ${(2*Math.atan(Math.abs(H)/L)*180/Math.PI).toFixed(1)}°`:'')};
+}
 /* ===== 커서 옆 동적 입력 + 명령 자동완성 ===== */
 let dynOn=true,acList=[],acIdx=-1;
 rebuildAliases();
@@ -777,25 +839,28 @@ $('pColPick').oninput=e=>{const v=e.target.value;if(![...$('pCol').options].some
 $('pLt').onchange=e=>{applyProp('lt',e.target.value);syncProps()};$('pLw').onchange=e=>{applyProp('lw',e.target.value);if(!lwOn&&e.target.value){lwOn=true;stat();msg('선굵기 표시를 켰어요 (상태줄의 선굵기 표시 버튼)')}syncProps()};
 $('pTh').onchange=e=>{lastTextH=+e.target.value||lastTextH;saveSoon()};$('pDim').onchange=e=>{dimTH=+e.target.value||dimTH;saveSoon()};
 /* 레이어 드롭다운 */
-function renderLayBtn(){const L=layers.get(curLayer)||{color:'#fff',on:true,lock:false};$('layBtn').innerHTML=`<span class="lico">${L.on?'●':'○'}</span><span class="lico">${L.lock?'🔒':'🔓'}</span><span class="sw" style="background:${esc(L.color)}"></span><span class="nm">${esc(curLayer)}</span><span>▾</span>`;
+function selLayers(){const set=new Set();let n=0;for(const id of sel){const e=ents.get(id);if(e)set.add(e.ly);if(set.size>1||++n>200000)break}return set}
+let lbKey='';function renderLayBtn(){let name=curLayer,multi=false,tag='';if(sel.size){const ls=selLayers();if(ls.size===1)name=[...ls][0];else if(ls.size>1)multi=true;tag='<span class="seltag">선택</span>'}
+ const L=layers.get(name)||{color:'#fff',on:true,lock:false};$('layBtn').classList.toggle('selmode',!!sel.size);$('layBtn').title=sel.size?'선택한 객체의 레이어 — 눌러서 고르면 그 레이어로 옮겨요':'현재 레이어 — 눌러서 바꾸기';
+ $('layBtn').innerHTML=multi?`${tag}<span class="nm">여러 레이어</span><span>▾</span>`:`${tag}<span class="lico">${L.on?'●':'○'}</span><span class="lico">${L.lock?'🔒':'🔓'}</span><span class="sw" style="background:${esc(L.color)}"></span><span class="nm">${esc(name)}</span><span>▾</span>`;lbKey=sel.size+'|'+curLayer;
  if(!$('layPop').hidden)renderLayPop()}
 function renderLayPop(){const list=[...layers.entries()].sort((a,b)=>a[0]==='0'?-1:b[0]==='0'?1:a[0].localeCompare(b[0],'ko'));
  $('layPop').innerHTML=list.map(([n,L])=>`<div class="lr${n===curLayer?' cur':''}" data-l="${esc(n)}"><button class="t ${L.on?'':'off'}" data-a="on" title="보이기/숨기기">${L.on?'●':'○'}</button><button class="t" data-a="lock" title="잠금">${L.lock?'🔒':'🔓'}</button><span class="sw" style="background:${esc(L.color)}"></span><button class="n" data-a="cur" title="현재 레이어로">${esc(n)}</button></div>`).join('')}
 $('layBtn').onclick=e=>{e.stopPropagation();const p=$('layPop');p.hidden=!p.hidden;if(!p.hidden)renderLayPop()};
-$('layPop').addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('.lr'),b=e.target.closest('[data-a]');if(!r||!b)return;const n=r.dataset.l,L=layers.get(n);
- if(b.dataset.a==='on'){if(n===curLayer&&L.on){msg('현재 레이어는 끌 수 없어요');return}L.on=!L.on;layerVer++;cacheDirty()}else if(b.dataset.a==='lock')L.lock=!L.lock;else{curLayer=n;L.on=true;$('layPop').hidden=true}
+$('layPop').addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('.lr'),b=e.target.closest('[data-a]');if(!r||!b)return;const n=r.dataset.l,L=layers.get(n);  if(b.dataset.a!=='on'&&b.dataset.a!=='lock'&&sel.size){const old=[...sel].map(id=>ents.get(id)).filter(e=>e&&e.ly!==n&&!isLock(e));if(old.length){const add=old.map(e=>{const c=clone(e);c.ly=n;return c});sel.clear();commit(add,old,'레이어 바꾸기');msg(`${add.length.toLocaleString()}개 객체를 ${n} 레이어로 옮겼어요`)}L.on=true;$('layPop').hidden=true;renderLayBtn();renderLayers();reqDraw();return}
+  if(b.dataset.a==='on'){if(n===curLayer&&L.on){msg('현재 레이어는 끌 수 없어요');return}layUndo('레이어 '+n);L.on=!L.on;layerVer++;cacheDirty()}else if(b.dataset.a==='lock'){layUndo('레이어 '+n);L.lock=!L.lock}else{layUndo('현재 레이어 '+n);curLayer=n;L.on=true;$('layPop').hidden=true}
  renderLayers();saveSoon();reqDraw()});
 document.addEventListener('click',()=>{$('layPop').hidden=true});
 /* ===== 메뉴 막대 ===== */
-const MENUS=[['파일(F)',[['NEW'],['OPEN','Ctrl+O'],'-',['SAVE','Ctrl+S'],['PNGOUT']]],
+const MENUS=[['파일(F)',[['NEW'],['OPEN','Ctrl+O'],['RESUME'],'-',['SAVE','Ctrl+S'],['PNGOUT']]],
  ['편집(E)',[['UNDO','Ctrl+Z'],['REDO','Ctrl+Y'],'-',['SELECTALL','Ctrl+A'],['ERASE','Del'],['COPY']]],
- ['뷰(V)',[['ZOOM'],'-',['CLEANSCREEN','Ctrl+0'],['CMDLINE','Ctrl+9']]],
- ['그리기(D)',[['LINE'],['PLINE'],['RECTANG'],['CIRCLE'],['TEXT'],'-',['DUCT']]],
+ ['뷰(V)',[['ZOOM'],'-',['CLEANSCREEN','Ctrl+0'],['CMDLINE','Ctrl+9'],['SIDEPANEL','Ctrl+3']]],
+ ['그리기(D)',[['LINE'],['PLINE'],['RECTANG'],['CIRCLE'],['TEXT'],'-',['DUCT'],['DY']]],
  ['치수(N)',[['DIMLINEAR'],['DIMALIGNED'],'-',['DIST']]],
  ['수정(M)',[['COPY'],['MOVE'],['OFFSET'],['TRIM'],['EXTEND'],['ERASE'],'-',['EXPLODE'],['MATCHPROP']]],
  ['레이어(L)',[['LAYER'],'-',['LAYMCUR'],['LAYOFF'],['LAYISO'],['LAYON'],['LAYLCK'],['LAYULK']]],
  ['도구(T)',[['QTY'],'-',['OSNAP'],['ALIASEDIT'],'-',['OPTIONS']]],
- ['도움말(H)',[['HELP','F1']]]];
+ ['도움말(H)',[['HELP','F1'],'-',['ABOUT']]]];
 let menuOpen=-1;
 function buildMenus(){if(!$('menu'))return;$('menu').innerHTML=MENUS.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('')}
 function showMenu(i){menuOpen=i;document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));const d=$('mdrop');if(i<0){d.hidden=true;return}
@@ -826,7 +891,7 @@ $('pgpIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  for(const[nm]of CMD_INFO){const al=aliasesOf(nm);USER_ALIAS[nm]=al.filter(a=>!Object.values(skip).flat().includes(a)||got[nm]&&got[nm].includes(a)).join(',')}
  try{localStorage.setItem('jwpcAlias',JSON.stringify(USER_ALIAS))}catch(_){}rebuildAliases();renderAlias();
  const miss=['MIRROR','ROTATE','SCALE','FILLET','JOIN','STRETCH','BREAK','DIMCONTINUE','AREA','HATCH','ARC','LAYFRZ','QLEADER'].filter(c=>skip[c]).map(c=>`${c}(${skip[c][0]})`);
- $('alMsg').style.color='#1b5e20';$('alMsg').textContent=`${f.name}에서 단축키 ${n}개를 읽어 지운CAD에 있는 명령 ${Object.keys(got).length}개에 적용했어요.`+(miss.length?` 아직 없는 명령: ${miss.join(', ')}`:'');msg('acad.pgp 단축키를 적용했어요')};
+ $('alMsg').style.color='#1b5e20';$('alMsg').textContent=`${f.name}에서 단축키 ${n}개를 읽어 지운CAD에 있는 명령 ${Object.keys(got).length}개에 적용했어요.`+(miss.length?` 아직 없는 명령: ${miss.join(', ')}`:'');msg('단축키 파일을 적용했어요')};
 $('alDef').onclick=()=>{USER_ALIAS={};ALIAS_EDIT=null;try{localStorage.removeItem('jwpcAlias')}catch(e){}rebuildAliases();renderAlias();$('alMsg').textContent='기본 단축키로 되돌렸어요'};
 /* ===== 옵션 창 ===== */
 let OPT_EDIT=null;
@@ -844,10 +909,10 @@ $('opt').addEventListener('mousedown',e=>{if(e.target.id==='opt'){$('opt').hidde
 ['props','bar','side'].forEach(id=>$(id).addEventListener('change',e=>{if(e.target.type!=='number'&&e.target.type!=='text')setTimeout(()=>cmdIn.focus(),0)}));
 ['bar','props'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#layBtn'))setTimeout(()=>cmdIn.focus(),0)}));
 {const _rl=renderLayers;renderLayers=function(){_rl();renderLayBtn()}}
-stat();renderLayers();renderQty();setPrompt();resize();loadDoc().then(()=>syncProps());syncProps();
-msg('지Woon\'s CAD 준비 완료 — 명령을 입력하세요 (L, PL, REC, C, DLI, T, DUCT, CO, M, O, TR, EX, E, Z, LA, QTY)');
+stat();renderLayers();renderQty();setPrompt();resize();zoomExt();syncProps();try{if(localStorage.getItem('jwpcSide')==='0')document.body.classList.add('noside')}catch(e){}
+msg('지Woon\'s CAD 준비 완료 — 새 도면이에요. 전에 하던 작업은 파일 → 이전 작업 열기');
 cmdIn.focus();
-window.JW={W2S,ents,view};
+window.JW={W2S,S2W,ents,view,sel,hitTest,dim:()=>[SW,SH]};
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
