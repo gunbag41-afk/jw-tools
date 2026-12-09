@@ -82,7 +82,7 @@ header small{color:var(--mute);margin-left:auto;font-size:13px}
 <div id="sheet">
  <div class="pane show" id="p-draw">
   <div class="row"><span id="tools" style="display:flex;gap:6px"></span><span id="optTxt" hidden><input id="tTxt" value="" placeholder="넣을 글자" aria-label="글자" style="width:130px"></span>
-   <button id="bUndo">↶</button><button id="bRedo">↷</button><button id="bPng">이미지</button><button id="bDxf">DXF</button><button id="danger">전체 지우기</button></div>
+   <button id="bUndo">↶</button><button id="bRedo">↷</button><button id="bPng">이미지</button><button id="bDxf">DXF</button><button id="bPin">사진 핀</button><button id="danger">전체 지우기</button></div>
   <span hidden><select id="grid"><option selected>100</option></select><button id="bSnap"></button><button id="bOrtho"></button><button id="bFit"></button><span id="optDuct"><input id="dW" value="400"><input id="dH" value="300"></span></span>
  </div>
  <div class="pane" id="p-open">
@@ -556,6 +556,13 @@ async function zipOne(name,blob){let crc=0xFFFFFFFF;for(let o=0;o<blob.size;o+=8
 $('bDxf').onclick=async()=>{const t=toDXF();if(dl)tryDownload('도면.zip',await zipOne('도면.dxf',new Blob([t])));else tryDownload('도면.dxf',new Blob([t]));
  modal(`<h2>DXF 저장</h2><p class="note"><b>도면.zip</b>으로 받아져요. 압축을 풀면 도면.dxf가 나와요. 파일이 안 받아지면 <b>복사</b>해서 메모장에 붙여넣고 <b>도면.dxf</b>로 저장하세요. DXF를 지원하는 캐드 프로그램에서 열립니다.</p><textarea id="dxfT" readonly></textarea><div class="row" style="margin-top:8px"><button id="dxfC">복사</button></div>`);
  $('dxfT').value=t;$('dxfC').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('dxfC').textContent='복사됨 ✓'}catch(e){$('dxfT').select();$('dxfC').textContent='글자를 길게 눌러 복사하세요'}}};
+
+$('bPin').onclick=async()=>{const ph=ents.filter(e=>e.t==='photo');if(!ph.length){modal('<h2>사진 핀</h2><p class="note">이 도면에 찍은 사진이 없어요. 도면에서 사진 위치를 눌러 먼저 찍어 주세요.</p>');return}
+ modal(`<h2>사진 핀 보내기</h2><p class="note" id="pinSt">사진 ${ph.length}장을 준비하는 중…</p>`);const pins=[];
+ for(let i=0;i<ph.length;i++){const e=ph[i];try{let b;try{b=await bakePhoto(e)}catch(_){b=await idb.get('ph:'+e.id)}if(!b)continue;const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});pins.push({x:e.x1,y:e.y1,cap:e.cap||'',ts:e.ts||0,img:url})}catch(_){}const st=document.getElementById('pinSt');if(st)st.textContent=`사진 ${i+1}/${ph.length} 준비 중…`}
+ const nm=(((recentList().find(x=>x.id===docId)||{}).name)||'도면').replace(/\.dxf$/i,'');const blob=new Blob([JSON.stringify({v:1,doc:((recentList().find(x=>x.id===docId)||{}).name)||'',pins})],{type:'application/json'});const fname=nm+'_사진핀.jwpin';
+ const st=document.getElementById('pinSt');if(st)st.innerHTML=`사진 ${pins.length}장을 <b>${fname}</b> 파일로 만들었어요.<br>카톡이나 지운SHARE로 PC에 보낸 뒤, PC 지운CAD에서 <b>파일 → 현장 사진 핀 불러오기</b>로 여세요.`;
+ const file=new File([blob],fname,{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:fname});return}}catch(_){}tryDownload(fname,blob)};
 
 /* ===== DXF 열기 (별도 작업자에서 읽어서 화면이 멈추지 않게) ===== */
 function setBg(res,name){bgs=res.list;LAYS=res.lays||{};bgName=name||'';buildIndex();bgV=null;bgChanged();renderLayers()}

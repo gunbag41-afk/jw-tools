@@ -1,6 +1,6 @@
 // 지Woon's 현장 도구 — 오프라인 모드
 // 인터넷이 될 때 앱 파일을 휴대폰에 저장해 두고, 신호가 없으면 저장본으로 열어요.
-const VER = 'jw-v7';
+const VER = 'jw-v17';
 const SHELL = ['./', 'index.html', 'cad.html', 'share.html', 'pc.html',
   'cad.webmanifest', 'share.webmanifest', 'pc.webmanifest',
   'icon-cad-192.png', 'icon-cad-512.png', 'icon-share-192.png', 'icon-share-512.png'];
