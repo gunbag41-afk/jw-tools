@@ -18,7 +18,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;display:grid;grid-template-rows:auto auto auto 1fr auto auto;overflow:hidden}
+body.clean #bar,body.clean #props,body.clean #side{display:none!important}body.clean #main{grid-template-columns:minmax(0,1fr)}
 button,input,select{font:inherit;color:inherit}
 button{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:#3c6ea8}
@@ -35,18 +36,51 @@ input,select{background:#0b2340;border:1px solid var(--line);border-radius:6px;p
 #bar .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
 #bar button small{color:var(--mute);font:11px "IBM Plex Mono",monospace;margin-left:4px}
 #bar button.on small{color:#4a3a00}
+.ib{width:34px;height:32px;padding:0;display:inline-grid;place-items:center;color:#d6e4f7}
+.ib:hover{background:#163a63;color:#fff}.ib.on{background:var(--acc);color:#1a1300}
+#props{display:flex;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--line);background:#0b1e36;flex-wrap:wrap}
+#props select{height:30px;max-width:150px}
+.pl{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:12px}.pl input{width:64px;height:28px;text-align:right}
+#layWrap{position:relative}
+#layBtn{height:30px;min-width:230px;display:flex;align-items:center;gap:6px;text-align:left}
+#layBtn .sw,#layPop .sw{width:12px;height:12px;border-radius:2px;flex:none;border:1px solid #0006}
+#layBtn .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#layPop{position:absolute;top:34px;left:0;z-index:30;width:320px;max-height:60vh;overflow:auto;background:#0b1e36;border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 10px 30px #000a}
+#layPop .lr{display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:4px}
+#layPop .lr:hover{background:#163a63}#layPop .lr.cur{outline:1px solid var(--acc)}
+#layPop .t{width:26px;height:24px;padding:0;font-size:13px;border:0;background:none}
+#layPop .t.off{opacity:.35}
+#layPop .n{flex:1;border:0;background:none;text-align:left;padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lico{font-size:12px}
+#dyn{position:absolute;z-index:20;pointer-events:none;font:13px "IBM Plex Mono","IBM Plex Sans KR",monospace}
+#dynP{background:rgba(6,20,40,.92);color:var(--acc);border:1px solid var(--line);border-radius:4px 4px 0 0;padding:2px 6px;white-space:nowrap}
+#dynP:empty{display:none}
+#dynV{background:#fff;color:#0a1f38;min-width:70px;padding:2px 6px;border:1px solid #6b8fbf;white-space:pre}
+#dynV::after{content:'';display:inline-block;width:1px;height:13px;background:#0a1f38;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#dynList{pointer-events:auto;margin-top:2px;background:#2b3645;border:1px solid #556377;min-width:260px;max-height:260px;overflow:auto}
+#dynList:empty{display:none}
+#dynList div{display:flex;align-items:center;gap:8px;padding:3px 8px;color:#e6edf5;cursor:pointer;white-space:nowrap}
+#dynList div.on,#dynList div:hover{background:#3d4b60}
+#dynList svg{color:#ffcf6a;flex:none}#dynList small{color:#9fb0c4;margin-left:auto;padding-left:12px}
+#menu{display:flex;gap:0;background:#06142a;border-bottom:1px solid var(--line);padding:0 4px;height:28px;align-items:stretch}
+#menu button{background:none;border:0;border-radius:0;padding:0 11px;color:#d6e4f7;font-size:13.5px}
+#menu button:hover,#menu button.on{background:#1b3c66;color:#fff}
+#mdrop{position:fixed;z-index:50;min-width:260px;background:#f5f7fa;color:#1b2430;border:1px solid #b9c3cf;box-shadow:0 10px 30px #0008;padding:4px 0;border-radius:4px}
+#mdrop .mi{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:0;text-align:left;padding:5px 14px 5px 10px;color:#1b2430;font-size:14px}
+#mdrop .mi:hover{background:#dbe6f5}#mdrop .mi svg{color:#2563b8;flex:none}#mdrop .mi .ic{width:20px;flex:none;display:grid;place-items:center}
+#mdrop .mi kbd{margin-left:auto;padding-left:24px;font:12px "IBM Plex Mono",monospace;color:#5b6878}
+#mdrop hr{border:0;border-top:1px solid #d5dbe3;margin:4px 8px}
 #docName{margin-left:auto;color:var(--mute);font-size:13px;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
+<div id="menu" role="menubar"></div><div id="mdrop" hidden role="menu"></div>
 <div id="bar">
  <span class="brand">지Woon's CAD</span>
- <button id="bNew">새 도면</button><button id="bOpen">열기<small>Ctrl+O</small></button><button id="bSave">DXF 저장<small>Ctrl+S</small></button>
- <span class="sep"></span>
- <button data-cmd="L">선<small>L</small></button><button data-cmd="PL">폴리선<small>PL</small></button><button data-cmd="REC">사각형<small>REC</small></button><button data-cmd="C">원<small>C</small></button><button data-cmd="DLI">치수<small>DLI</small></button><button data-cmd="T">글자<small>T</small></button><button data-cmd="DUCT">덕트<small>DUCT</small></button>
- <span class="sep"></span>
- <button data-cmd="CO">복사<small>CO</small></button><button data-cmd="M">이동<small>M</small></button><button data-cmd="O">간격<small>O</small></button><button data-cmd="TR">자르기<small>TR</small></button><button data-cmd="EX">연장<small>EX</small></button><button data-cmd="E">지우기<small>E</small></button>
- <span class="sep"></span>
- <button data-cmd="U">↶<small>Ctrl+Z</small></button><button data-cmd="REDO">↷<small>Ctrl+Y</small></button><button data-cmd="Z">전체보기<small>Z</small></button>
+ <button class="ib" id="bNew" title="새 도면" aria-label="새 도면"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4"/></svg></button><button class="ib" id="bOpen" title="열기 (Ctrl+O)" aria-label="열기 (Ctrl+O)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h6l2 2h8v9H2z"/></svg></button><button class="ib" id="bSave" title="DXF 저장 (Ctrl+S)" aria-label="DXF 저장 (Ctrl+S)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h11l3 3v11H3z"/><path d="M6 3v5h7V3M6 17v-5h8v5"/></svg></button><span class="sep"></span><button class="ib" data-cmd="L" title="선 (L)" aria-label="선 (L)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4"/><rect x="2.5" y="14.5" width="3" height="3"/><rect x="14.5" y="2.5" width="3" height="3"/></svg></button><button class="ib" data-cmd="PL" title="폴리선 (PL)" aria-label="폴리선 (PL)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l5-9 5 6 6-10"/></svg></button><button class="ib" data-cmd="REC" title="사각형 (REC)" aria-label="사각형 (REC)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10"/></svg></button><button class="ib" data-cmd="C" title="원 (C)" aria-label="원 (C)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r=".8" fill="currentColor"/></svg></button><button class="ib" data-cmd="T" title="글자 (T)" aria-label="글자 (T)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l5-12 5 12M7 11h6"/></svg></button><button class="ib" data-cmd="DUCT" title="덕트 (DUCT)" aria-label="덕트 (DUCT)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10v11M2 12h5v6"/><path d="M2 9.5h7.5v8.5" stroke-dasharray="2 2"/></svg></button><span class="sep"></span><button class="ib" data-cmd="DLI" title="선형 치수 (DLI)" aria-label="선형 치수 (DLI)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v10M17 5v10M3 10h14"/><path d="M3 10l3-2v4zM17 10l-3-2v4z" fill="currentColor"/></svg></button><button class="ib" data-cmd="DAL" title="정렬 치수 (DAL)" aria-label="정렬 치수 (DAL)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15L15 3M5 17L17 5"/><path d="M4 16l2-4 2 2z" fill="currentColor"/></svg></button><span class="sep"></span><button class="ib" data-cmd="CO" title="복사 (CO)" aria-label="복사 (CO)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9"/><rect x="8" y="8" width="9" height="9"/></svg></button><button class="ib" data-cmd="M" title="이동 (M)" aria-label="이동 (M)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M2 10h16M10 2l-2.5 3M10 2l2.5 3M10 18l-2.5-3M10 18l2.5-3M2 10l3-2.5M2 10l3 2.5M18 10l-3-2.5M18 10l-3 2.5"/></svg></button><button class="ib" data-cmd="O" title="간격띄우기 (O)" aria-label="간격띄우기 (O)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15C5 7 10 4 17 4M3 18C6 10 11 8 17 8"/></svg></button><button class="ib" data-cmd="TR" title="자르기 (TR)" aria-label="자르기 (TR)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M2 10h6"/><path d="M12 10h6" stroke-dasharray="2 2"/><path d="M4 4l3 3M7 4L4 7"/></svg></button><button class="ib" data-cmd="EX" title="연장 (EX)" aria-label="연장 (EX)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2v16M2 10h9"/><path d="M11 10h5" stroke-dasharray="2 2"/><path d="M16 10l-3-2.5M16 10l-3 2.5"/></svg></button><button class="ib" data-cmd="E" title="지우기 (E)" aria-label="지우기 (E)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l7-9 6 5-6 7H7z"/><path d="M8 9l5 4M3 18h14"/></svg></button><span class="sep"></span><button class="ib" data-cmd="U" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기 (Ctrl+Z)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5L3 9l4 4"/><path d="M3 9h9a5 5 0 010 10H8"/></svg></button><button class="ib" data-cmd="REDO" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행 (Ctrl+Y)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l4 4-4 4"/><path d="M17 9H8a5 5 0 000 10h4"/></svg></button><button class="ib" data-cmd="Z" title="전체 보기 (Z)" aria-label="전체 보기 (Z)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l6 6M5.5 8h5M8 5.5v5"/></svg></button><span class="sep"></span><button class="ib" data-cmd="OP" title="옵션 (OP)" aria-label="옵션"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.8"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
  <span id="docName">새 도면</span>
+</div>
+<div id="props">
+ <button class="ib" data-cmd="LA" title="레이어 패널 (LA)" aria-label="레이어 패널 (LA)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z"/><path d="M2 11l8 4 8-4M2 14.5l8 4 8-4"/></svg></button><div id="layWrap"><button id="layBtn" title="현재 레이어 — 눌러서 바꾸기"></button><div id="layPop" hidden></div></div><select id="pCol" title="색상 (새로 그리는 객체 / 선택한 객체)"><option value="">ByLayer</option><option value="#ff0000">■ 빨강</option><option value="#ffff00">■ 노랑</option><option value="#00ff00">■ 초록</option><option value="#00ffff">■ 하늘</option><option value="#0000ff">■ 파랑</option><option value="#ff00ff">■ 자홍</option><option value="#ffffff">■ 흰색</option><option value="#808080">■ 회색</option><option value="pick">색 고르기…</option></select><input id="pColPick" type="color" hidden><select id="pLt" title="선 종류"><option value="">ByLayer — 실선</option><option value="CONTINUOUS">실선</option><option value="DASHED">파선 - - -</option><option value="CENTER">일점쇄선 —·—</option><option value="HIDDEN">숨은선 ‑ ‑ ‑</option></select><select id="pLw" title="선 굵기"><option value="">ByLayer — 기본</option><option value="0.13">0.13 mm</option><option value="0.25">0.25 mm</option><option value="0.35">0.35 mm</option><option value="0.5">0.50 mm</option><option value="0.7">0.70 mm</option><option value="1">1.00 mm</option></select><span class="sep"></span><label class="pl" title="글자 높이(mm)">글자<input id="pTh" type="number" min="1"></label><label class="pl" title="치수 글자 크기(mm)">치수<input id="pDim" type="number" min="1"></label><span class="sep"></span><button class="ib" data-cmd="LAYMCUR" title="객체의 레이어를 현재로 (LAYMCUR)" aria-label="객체의 레이어를 현재로 (LAYMCUR)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z"/><path d="M5 15l3 3 7-7"/></svg></button><button class="ib" data-cmd="LAYOFF" title="클릭한 객체의 레이어 끄기 (LAYOFF)" aria-label="클릭한 객체의 레이어 끄기 (LAYOFF)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z"/><circle cx="14" cy="15" r="3"/><path d="M12 17l4-4"/></svg></button><button class="ib" data-cmd="LAYISO" title="선택한 레이어만 보기 (LAYISO)" aria-label="선택한 레이어만 보기 (LAYISO)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z"/><path d="M10 13v6M7 16h6"/></svg></button><button class="ib" data-cmd="LAYON" title="모든 레이어 켜기 (LAYON)" aria-label="모든 레이어 켜기 (LAYON)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l8 4-8 4-8-4z"/><circle cx="10" cy="15.5" r="3" fill="currentColor"/></svg></button><button class="ib" data-cmd="LAYLCK" title="클릭한 객체의 레이어 잠금 (LAYLCK)" aria-label="클릭한 객체의 레이어 잠금 (LAYLCK)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l7 3.5-7 3.5-7-3.5z"/><rect x="6" y="12" width="8" height="6"/><path d="M8 12v-2a2 2 0 014 0v2"/></svg></button><button class="ib" data-cmd="LAYULK" title="클릭한 객체의 레이어 잠금 해제 (LAYULK)" aria-label="클릭한 객체의 레이어 잠금 해제 (LAYULK)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l7 3.5-7 3.5-7-3.5z"/><rect x="6" y="12" width="8" height="6"/><path d="M8 12v-2a2 2 0 014 0"/></svg></button>
 </div>
 
 <style>
@@ -78,7 +112,7 @@ tr.tot td{color:var(--acc);font-weight:700}
 .note{color:var(--mute);font-size:12px}
 </style>
 <div id="main">
- <div id="stage"><canvas id="cv"></canvas><div id="busy" hidden>도면 읽는 중…</div></div>
+ <div id="stage"><canvas id="cv"></canvas><div id="dyn" hidden><div id="dynP"></div><div id="dynV"></div><div id="dynList"></div></div><div id="busy" hidden>도면 읽는 중…</div></div>
  <aside id="side">
   <div class="tabs"><button data-t="lay" class="on">레이어</button><button data-t="qty">덕트 물량</button><button data-t="help">명령어</button></div>
   <div class="tab" id="t-lay">
@@ -118,10 +152,13 @@ tr.tot td{color:var(--acc);font-weight:700}
     <dt>CO / M / E</dt><dd>복사 / 이동 / 지우기 — 먼저 선택하거나, 명령 후 선택하고 Enter</dd>
     <dt>O</dt><dd>간격띄우기 — 거리, 객체, 방향 순서</dd>
     <dt>TR / EX</dt><dd>자르기 / 연장 — 잘라낼 부분이나 늘릴 끝을 클릭</dd>
+    <dt>X / DI / MA</dt><dd>분해(폴리선·덕트·치수를 선으로) / 거리 재기 / 속성 일치</dd>
+    <dt>OP / OS</dt><dd>옵션 / 객체 스냅 설정</dd>
+    <dt>단축키 설정</dt><dd>도구 메뉴 → 단축키 설정. 명령마다 원하는 단축키를 정할 수 있어요</dd>
     <dt>Z</dt><dd>전체 보기</dd>
     <dt>LA / QTY</dt><dd>레이어 / 덕트 물량 패널</dd>
     <dt>좌표 입력</dt><dd>100,200 절대 · @100,0 상대 · @1435&lt;90 거리와 각도 · 숫자만 쓰면 마우스 방향으로 그 길이</dd>
-    <dt>단축키</dt><dd>Enter·스페이스·오른쪽 클릭 = 확정/반복, Esc 취소, F3 스냅, F8 직교, 휠 확대, 휠 누르고 끌기 = 이동, Delete 선택 지우기</dd>
+    <dt>단축키</dt><dd>Enter·스페이스·오른쪽 클릭 = 확정/반복, Esc 취소, F3 스냅, F8 직교, 휠 확대, 휠 누르고 끌기 = 이동, Delete 선택 지우기, Ctrl+A 모두 선택, Ctrl+0 화면 정리, Ctrl+9 명령행, F1 도움말, F12 동적 입력</dd>
    </dl>
   </div>
  </aside>
@@ -139,8 +176,73 @@ tr.tot td{color:var(--acc);font-weight:700}
 #saved{margin-left:auto}
 </style>
 <div id="cmd"><div id="hist"></div><div id="cmdRow"><span id="prompt">명령:</span><input id="cmdIn" autocomplete="off" spellcheck="false" aria-label="명령 입력"></div></div>
-<div id="status"><span id="coord">0, 0</span><button id="bSnap">스냅 F3</button><button id="bOrtho">직교 F8</button><span id="selInfo"></span><span id="saved"></span></div>
+<div id="status"><span id="coord">0, 0</span><button id="bSnap">스냅 F3</button><button id="bOrtho">직교 F8</button><button id="bDyn" class="on">동적 입력 F12</button><button id="bLw">선굵기 표시</button><span id="selInfo"></span><span id="saved"></span></div>
 <input id="file" type="file" accept=".dxf,.DXF,.dwg,.DWG" hidden>
+<style>
+#opt{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:grid;place-items:center}
+#optBox{width:min(860px,96vw);max-height:92vh;overflow:auto;background:#f3f5f8;color:#1b2430;border-radius:8px;box-shadow:0 20px 60px #000a;font:14px/1.45 "IBM Plex Sans KR",sans-serif}
+#optBox .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #d5dbe3;font-weight:700}
+#optBox .hd button{background:none;border:0;color:#1b2430;font-size:20px;padding:0 6px}
+#optTabs{display:flex;gap:2px;padding:8px 14px 0;border-bottom:1px solid #c8d0da}
+#optTabs button{background:#e4e9ef;border:1px solid #c8d0da;border-bottom:0;border-radius:4px 4px 0 0;color:#1b2430;padding:5px 12px}
+#optTabs button.on{background:#fff;font-weight:700;color:#1b2430}
+.opane{background:#fff;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.opane fieldset{border:1px solid #cfd6df;border-radius:4px;padding:8px 12px 10px;margin:0}
+.opane legend{padding:0 4px;color:#33404f}
+.opane label{display:flex;align-items:center;gap:8px;margin:5px 0;color:#1b2430}
+.opane input[type=checkbox]{width:16px;height:16px;accent-color:#1f6fd1}
+.opane input[type=range]{flex:1;accent-color:#1f6fd1}
+.opane input[type=color]{width:44px;height:26px;border:1px solid #c8d0da;background:#fff;padding:1px}
+.opane input[type=number],.opane select{background:#fff;color:#1b2430;border:1px solid #c8d0da;width:90px}
+.pv{width:88px;height:74px;background:#20262e;display:grid;place-items:center;flex:none;position:relative;overflow:hidden}
+.pv i{display:block;border:2px solid #2bd12b}
+.pv b{position:absolute;inset:0}.pv b::before,.pv b::after{content:'';position:absolute;background:#fff}.pv b::before{left:0;right:0;top:50%;height:1px}.pv b::after{top:0;bottom:0;left:50%;width:1px}
+.pv em{display:block;border:1px dashed #fff;position:relative;z-index:1}
+.row2{display:flex;align-items:center;gap:12px}
+.oft{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #d5dbe3}
+.oft button{background:#fff;color:#1b2430;border:1px solid #b9c3cf;min-width:96px;min-height:32px}
+.oft button.pri{border-color:#1f6fd1;outline:1px solid #1f6fd1}
+.onote{color:#5b6878;font-size:12px;margin:4px 0 0}
+</style>
+
+<div id="alias" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:61;display:grid;place-items:center"><div id="aliasBox" role="dialog" aria-label="단축키 설정" style="width:min(720px,96vw);max-height:90vh;display:flex;flex-direction:column;background:#f3f5f8;color:#1b2430;border-radius:8px;box-shadow:0 20px 60px #000a">
+ <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #d5dbe3"><b>단축키 설정</b><button id="alX" style="background:none;border:0;color:#1b2430;font-size:20px">✕</button></div>
+ <p style="margin:8px 14px;color:#5b6878;font-size:13px">오토캐드 acad.pgp처럼 명령마다 단축키를 정해요. 여러 개는 쉼표로 구분(예: <b>CO, CP</b>). 비워두면 전체 명령 이름으로만 실행돼요.</p>
+ <div style="padding:0 14px"><input id="alQ" placeholder="찾기 (예: 복사, MOVE)" style="width:100%;background:#fff;color:#1b2430;border:1px solid #c8d0da"></div>
+ <div style="overflow:auto;padding:8px 14px;flex:1"><table style="font-size:14px"><thead><tr><th style="color:#5b6878">기능</th><th style="color:#5b6878">명령</th><th style="color:#5b6878">단축키</th></tr></thead><tbody id="alBody"></tbody></table></div>
+ <p id="alMsg" style="margin:0 14px;color:#b3261e;font-size:13px;min-height:1.2em"></p>
+ <div style="display:flex;gap:8px;padding:10px 14px;border-top:1px solid #d5dbe3"><button id="alDef" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">기본값으로</button><button id="alPgp" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf">acad.pgp 불러오기</button><input id="pgpIn" type="file" accept=".pgp,.txt" hidden><span style="flex:1"></span><button id="alOk" style="background:#1f6fd1;color:#fff;border:1px solid #1f6fd1;min-width:90px">저장</button><button id="alCancel" style="background:#fff;color:#1b2430;border:1px solid #b9c3cf;min-width:90px">취소</button></div>
+</div></div>
+<style>#alBody td{padding:3px 6px;border-bottom:1px solid #e1e6ec;color:#1b2430}#alBody input{width:100%;background:#fff;color:#1b2430;border:1px solid #c8d0da;font:13px "IBM Plex Mono",monospace;text-transform:uppercase}#alBody tr.dup input{border-color:#b3261e;background:#fdecea}</style>
+<div id="opt" hidden><div id="optBox" role="dialog" aria-label="옵션">
+ <div class="hd"><span>옵션</span><button id="optX" aria-label="닫기">✕</button></div>
+ <div id="optTabs"><button data-o="draft" class="on">제도</button><button data-o="disp">화면표시</button><button data-o="selp">선택</button><button data-o="user">사용자 기본 설정</button></div>
+ <div class="opane" id="o-draft">
+  <fieldset><legend>AutoSnap 설정</legend>
+   <label><input type="checkbox" data-k="marker">표식기(M)</label>
+   <label><input type="checkbox" data-k="magnet">마그넷(G) — 십자선이 스냅 점에 달라붙기</label>
+   <label><input type="checkbox" data-k="snapTip">AutoSnap 툴팁 표시(T) — 끝점·중간점 글자</label>
+   <label>표식기 색상 <input type="color" data-k="markerColor"></label></fieldset>
+  <fieldset><legend>객체 스냅 종류 (F3으로 전체 켜기/끄기)</legend>
+   <label><input type="checkbox" data-k="osEnd">□ 끝점</label><label><input type="checkbox" data-k="osMid">△ 중간점</label><label><input type="checkbox" data-k="osCen">○ 중심</label><label><input type="checkbox" data-k="osInt">✕ 교차점</label><label><input type="checkbox" data-k="osNear">⧖ 근처점</label></fieldset>
+  <fieldset><legend>AutoSnap 표식기 크기(S)</legend><div class="row2"><div class="pv"><i id="pvMk"></i></div><input type="range" min="3" max="20" data-k="markerSize"></div></fieldset>
+  <fieldset><legend>조준창 크기(Z) — 스냅이 잡히는 범위</legend><div class="row2"><div class="pv"><b></b><em id="pvAp"></em></div><input type="range" min="4" max="40" data-k="aperture"></div></fieldset>
+ </div>
+ <div class="opane" id="o-disp" hidden>
+  <fieldset><legend>색상</legend><label>도면 배경색 <input type="color" data-k="bg"></label><label>십자선 색 <input type="color" data-k="crossColor"></label><label>선택 강조 색 <input type="color" data-k="selColor"></label></fieldset>
+  <fieldset><legend>십자선 크기</legend><div class="row2"><input type="range" min="2" max="100" data-k="crossPct"><span id="crossV"></span></div><p class="onote">100이면 화면 끝까지 이어져요.</p></fieldset>
+ </div>
+ <div class="opane" id="o-selp" hidden>
+  <fieldset><legend>선택 상자 크기(P)</legend><div class="row2"><div class="pv"><b></b><em id="pvPb"></em></div><input type="range" min="2" max="20" data-k="pickbox"></div><p class="onote">객체를 클릭해서 선택할 때 잡히는 범위예요.</p></fieldset>
+ </div>
+ <div class="opane" id="o-user" hidden>
+  <fieldset><legend>마우스</legend><label><input type="checkbox" data-k="rightEnter">오른쪽 클릭 = Enter (명령 반복·확정)</label>
+   <label>휠 한 칸 확대 배율 <select data-k="wheel"><option value="1.1">1.1배 (부드럽게)</option><option value="1.2">1.2배</option><option value="1.35">1.35배</option><option value="1.5">1.5배 (빠르게)</option></select></label></fieldset>
+  <fieldset><legend>보관</legend><label><input type="checkbox" data-k="autoSave">작업 내용 자동 보관</label><p class="onote">끄면 프로그램을 닫았을 때 작업이 남지 않아요. DXF 저장은 그대로 돼요.</p></fieldset>
+ </div>
+ <div class="oft"><button id="optDef">기본값으로</button><span style="flex:1"></span><button id="optOk" class="pri">확인</button><button id="optCancel">취소</button><button id="optApply">적용(A)</button></div>
+</div></div>
+
 <script>
 {
 function core(){
@@ -224,10 +326,15 @@ function parseFile(f,onProg){return new Promise((resolve,reject)=>{let w=null;
 
 
 /* ===== 기본 ===== */
+const SPECIAL_T=new Set(['text','dim','duct']);
+const ICO={"new": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 2h7l4 4v12H5z\"/><path d=\"M12 2v4h4\"/></svg>", "open": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6h6l2 2h8v9H2z\"/></svg>", "save": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3h11l3 3v11H3z\"/><path d=\"M6 3v5h7V3M6 17v-5h8v5\"/></svg>", "line": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16L16 4\"/><rect x=\"2.5\" y=\"14.5\" width=\"3\" height=\"3\"/><rect x=\"14.5\" y=\"2.5\" width=\"3\" height=\"3\"/></svg>", "pline": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 16l5-9 5 6 6-10\"/></svg>", "rect": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"10\"/></svg>", "circle": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><circle cx=\"10\" cy=\"10\" r=\".8\" fill=\"currentColor\"/></svg>", "dim": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5v10M17 5v10M3 10h14\"/><path d=\"M3 10l3-2v4zM17 10l-3-2v4z\" fill=\"currentColor\"/></svg>", "dal": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 15L15 3M5 17L17 5\"/><path d=\"M4 16l2-4 2 2z\" fill=\"currentColor\"/></svg>", "text": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 16l5-12 5 12M7 11h6\"/></svg>", "duct": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 7h10v11M2 12h5v6\"/><path d=\"M2 9.5h7.5v8.5\" stroke-dasharray=\"2 2\"/></svg>", "copy": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"9\" height=\"9\"/><rect x=\"8\" y=\"8\" width=\"9\" height=\"9\"/></svg>", "move": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2v16M2 10h16M10 2l-2.5 3M10 2l2.5 3M10 18l-2.5-3M10 18l2.5-3M2 10l3-2.5M2 10l3 2.5M18 10l-3-2.5M18 10l-3 2.5\"/></svg>", "offset": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 15C5 7 10 4 17 4M3 18C6 10 11 8 17 8\"/></svg>", "trim": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2v16M2 10h6\"/><path d=\"M12 10h6\" stroke-dasharray=\"2 2\"/><path d=\"M4 4l3 3M7 4L4 7\"/></svg>", "extend": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 2v16M2 10h9\"/><path d=\"M11 10h5\" stroke-dasharray=\"2 2\"/><path d=\"M16 10l-3-2.5M16 10l-3 2.5\"/></svg>", "erase": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14l7-9 6 5-6 7H7z\"/><path d=\"M8 9l5 4M3 18h14\"/></svg>", "undo": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 5L3 9l4 4\"/><path d=\"M3 9h9a5 5 0 010 10H8\"/></svg>", "redo": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 5l4 4-4 4\"/><path d=\"M17 9H8a5 5 0 000 10h4\"/></svg>", "zoom": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.5\"/><path d=\"M12 12l6 6M5.5 8h5M8 5.5v5\"/></svg>", "layer": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3l8 4-8 4-8-4z\"/><path d=\"M2 11l8 4 8-4M2 14.5l8 4 8-4\"/></svg>", "laycur": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3l8 4-8 4-8-4z\"/><path d=\"M5 15l3 3 7-7\"/></svg>", "layoff": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3l8 4-8 4-8-4z\"/><circle cx=\"14\" cy=\"15\" r=\"3\"/><path d=\"M12 17l4-4\"/></svg>", "layiso": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3l8 4-8 4-8-4z\"/><path d=\"M10 13v6M7 16h6\"/></svg>", "layon": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3l8 4-8 4-8-4z\"/><circle cx=\"10\" cy=\"15.5\" r=\"3\" fill=\"currentColor\"/></svg>", "laylck": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2l7 3.5-7 3.5-7-3.5z\"/><rect x=\"6\" y=\"12\" width=\"8\" height=\"6\"/><path d=\"M8 12v-2a2 2 0 014 0v2\"/></svg>", "layulk": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 2l7 3.5-7 3.5-7-3.5z\"/><rect x=\"6\" y=\"12\" width=\"8\" height=\"6\"/><path d=\"M8 12v-2a2 2 0 014 0\"/></svg>"};
+
 const $=id=>document.getElementById(id);
 const R=Math.PI/180;
 const cv=$('cv'),cx=cv.getContext('2d');
-const BG='#0b1a2e';
+const OPT_DEF={marker:true,magnet:true,snapTip:true,markerSize:7,markerColor:'#ffd23f',aperture:14,osEnd:true,osMid:true,osCen:true,osInt:true,osNear:true,bg:'#0b1a2e',crossPct:6,crossColor:'#ffffff',pickbox:6,selColor:'#ffd23f',rightEnter:true,wheel:1.2,autoSave:true};
+let OPT={...OPT_DEF};try{Object.assign(OPT,JSON.parse(localStorage.getItem('jwpcOpts')||'{}'))}catch(e){}
+let BG=OPT.bg;
 let DPR=1,SW=0,SH=0;
 const view={s:.05,ox:400,oy:300};
 const W2S=(x,y)=>[x*view.s+view.ox,y*view.s+view.oy];
@@ -270,7 +377,8 @@ function query(x0,y0,x1,y1,fn){const i0=Math.floor(x0/CS),i1=Math.floor(x1/CS),j
 
 /* ===== 실행취소 ===== */
 const undoS=[],redoS=[];
-function commit(add,del,label){del=del.filter(Boolean);for(const e of del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of add){if(!e.id)e.id=nextId++;if(!e.ly)e.ly=curLayer;ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}
+const CREATE=new Set(['선','폴리선','사각형','원','치수','글자','덕트']);let curProps={col:'',lt:'',lw:''};
+function commit(add,del,label){del=del.filter(Boolean);if(CREATE.has(label))for(const e of add){if(curProps.col&&!e.col)e.col=curProps.col;if(curProps.lt&&!SPECIAL_T.has(e.t))e.lt=curProps.lt;if(curProps.lw&&!SPECIAL_T.has(e.t))e.lw=+curProps.lw}for(const e of del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of add){if(!e.id)e.id=nextId++;if(!e.ly)e.ly=curLayer;ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}
  undoS.push({add,del,label});if(undoS.length>200)undoS.shift();redoS.length=0;changed(del.some(e=>e.st))}
 function undo(){const o=undoS.pop();if(!o){msg('되돌릴 작업이 없어요');return}for(const e of o.add){ents.delete(e.id);live.delete(e.id);idxDel(e)}for(const e of o.del){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e);if(e.st)staticDel.delete(e.id)}redoS.push(o);sel.clear();changed(true);msg('되돌림: '+(o.label||''))}
 function redo(){const o=redoS.pop();if(!o)return;for(const e of o.del){ents.delete(e.id);live.delete(e.id);idxDel(e);if(e.st)staticDel.add(e.id)}for(const e of o.add){ents.set(e.id,e);if(!e.st)live.add(e.id);idxAdd(e)}undoS.push(o);sel.clear();changed(true);msg('다시: '+(o.label||''))}
@@ -298,9 +406,11 @@ function drawSpecial(c,e,s,ox,oy,col,hi){
   const p=e.p;for(let i=0;i+3<p.length;i+=2){const dx=p[i+2]-p[i],dy=p[i+3]-p[i+1],len=Math.hypot(dx,dy);const fs=Math.min(e.w*.3,300)*s;if(fs<5||len*s<fs*6)continue;let ang=Math.atan2(dy,dx);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;
    c.save();c.translate((p[i]+p[i+2])/2*s+ox,(p[i+1]+p[i+3])/2*s+oy);c.rotate(ang);c.font=`600 ${fs}px "IBM Plex Sans KR",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(`${e.w}×${e.h}  L=${Math.round(len)}`,0,0);c.restore()}}}
 const SPECIAL=new Set(['text','dim','duct']);
+const DASH={DASHED:[10,6],CENTER:[16,4,3,4],HIDDEN:[5,4]};let lwOn=false;
+function drawStyled(c,e,s,ox,oy,colOver){c.save();c.strokeStyle=colOver||colOf(e);c.lineWidth=lwOn&&e.lw?Math.max(1,Math.round(e.lw*4)):1;const d=DASH[e.lt];if(d)c.setLineDash(d);c.beginPath();pathE(c,e,s,ox,oy);c.stroke();c.restore()}
 function drawSet(c,list,s,ox,oy,wx0,wy0,wx1,wy1,state){const lod=.6/s;let col=null;c.lineWidth=1;c.beginPath();const sp=state?state.sp:[];let i=state?state.i:0;const t0=performance.now();
  for(;i<list.length;i++){const e=list[i];if(!isVis(e))continue;const q=e.b;if(q[2]<wx0||q[0]>wx1||q[3]<wy0||q[1]>wy1)continue;
-  if(SPECIAL.has(e.t)){sp.push(e);continue}if(q[2]-q[0]<lod&&q[3]-q[1]<lod)continue;const k=colOf(e);if(k!==col){c.stroke();c.strokeStyle=col=k;c.beginPath()}pathE(c,e,s,ox,oy);
+  if(SPECIAL.has(e.t)){sp.push(e);continue}if(q[2]-q[0]<lod&&q[3]-q[1]<lod)continue;if(e.lt||e.lw){c.stroke();drawStyled(c,e,s,ox,oy);col=null;c.beginPath();continue}const k=colOf(e);if(k!==col){c.stroke();c.strokeStyle=col=k;c.beginPath()}pathE(c,e,s,ox,oy);
   if(state&&(i&2047)===0&&performance.now()-t0>14){c.stroke();state.i=i+1;state.sp=sp;return false}}
  c.stroke();for(const e of sp)drawSpecial(c,e,s,ox,oy,colOf(e));return true}
 
@@ -321,17 +431,17 @@ function draw(fromCache){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle=BG;cx.fil
  if(!fromCache)scheduleCache();
  const[wx0,wy0]=S2W(0,0),[wx1,wy1]=S2W(SW,SH);const lv=[];for(const id of live){const e=ents.get(id);if(e)lv.push(e)}drawSet(cx,lv,view.s,view.ox,view.oy,wx0,wy0,wx1,wy1,null);
  // 선택 강조
- if(sel.size){cx.setLineDash([6,4]);cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.beginPath();let n=0;for(const id of sel){const e=ents.get(id);if(!e)continue;if(++n>20000)break;if(SPECIAL.has(e.t)){cx.stroke();drawSpecial(cx,e,view.s,view.ox,view.oy,'#ffd23f',true);cx.setLineDash([6,4]);cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.beginPath()}else pathE(cx,e,view.s,view.ox,view.oy)}cx.stroke();cx.setLineDash([])}
+ if(sel.size){cx.setLineDash([6,4]);cx.strokeStyle=OPT.selColor;cx.lineWidth=2;cx.beginPath();let n=0;for(const id of sel){const e=ents.get(id);if(!e)continue;if(++n>20000)break;if(SPECIAL.has(e.t)){cx.stroke();drawSpecial(cx,e,view.s,view.ox,view.oy,'#ffd23f',true);cx.setLineDash([6,4]);cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.beginPath()}else pathE(cx,e,view.s,view.ox,view.oy)}cx.stroke();cx.setLineDash([])}
  // 명령 미리보기
  if(cmd&&cmd.preview&&mouseW){cx.save();cx.strokeStyle='#ffd23f';cx.fillStyle='#ffd23f';cx.lineWidth=1.4;cmd.preview(cx,curPt||mouseW);cx.restore()}
  // 창 선택
  if(win&&mouseS){const x=Math.min(win[0],mouseS[0]),y=Math.min(win[1],mouseS[1]),w=Math.abs(mouseS[0]-win[0]),h=Math.abs(mouseS[1]-win[1]);const cross=mouseS[0]<win[0];cx.fillStyle=cross?'rgba(80,220,120,.12)':'rgba(80,150,255,.12)';cx.fillRect(x,y,w,h);cx.strokeStyle=cross?'#50dc78':'#5096ff';cx.setLineDash(cross?[6,4]:[]);cx.strokeRect(x+.5,y+.5,w,h);cx.setLineDash([])}
  // 스냅 표시
- if(snap){const[a,b]=W2S(snap.p[0],snap.p[1]);cx.strokeStyle='#ffd23f';cx.lineWidth=2;cx.beginPath();const r=7;
+ if(snap&&OPT.marker){const[a,b]=W2S(snap.p[0],snap.p[1]);cx.strokeStyle=OPT.markerColor;cx.lineWidth=2;cx.beginPath();const r=OPT.markerSize;
   if(snap.k==='end')cx.rect(a-r,b-r,r*2,r*2);else if(snap.k==='mid'){cx.moveTo(a,b-r);cx.lineTo(a+r,b+r);cx.lineTo(a-r,b+r);cx.closePath()}else if(snap.k==='cen')cx.arc(a,b,r,0,7);else if(snap.k==='int'){cx.moveTo(a-r,b-r);cx.lineTo(a+r,b+r);cx.moveTo(a+r,b-r);cx.lineTo(a-r,b+r)}else{cx.moveTo(a-r,b-r);cx.lineTo(a+r,b-r);cx.lineTo(a-r,b+r);cx.lineTo(a+r,b+r);cx.closePath()}cx.stroke();
-  cx.font='12px "IBM Plex Sans KR",sans-serif';cx.fillStyle='#ffd23f';cx.fillText({end:'끝점',mid:'중간점',cen:'중심',int:'교차점',near:'근처점'}[snap.k],a+10,b-10)}
+  if(OPT.snapTip){cx.font='12px "IBM Plex Sans KR",sans-serif';cx.fillStyle=OPT.markerColor;cx.fillText({end:'끝점',mid:'중간점',cen:'중심',int:'교차점',near:'근처점'}[snap.k],a+r+4,b-r-4)}}
  // 십자선
- if(mouseS){const[a,b]=mouseS;cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1;cx.beginPath();cx.moveTo(a-40,b+.5);cx.lineTo(a+40,b+.5);cx.moveTo(a+.5,b-40);cx.lineTo(a+.5,b+40);cx.stroke();if(!cmd||cmd.selecting||cmd.pick){cx.strokeRect(a-5.5,b-5.5,11,11)}}
+ if(mouseS){let[a,b]=mouseS;if(OPT.magnet&&snap){[a,b]=W2S(snap.p[0],snap.p[1])}a=Math.round(a);b=Math.round(b);const h=OPT.crossPct>=100?Math.max(SW,SH)*2:Math.max(SW,SH)*OPT.crossPct/200;cx.strokeStyle=OPT.crossColor;cx.globalAlpha=.8;cx.lineWidth=1;cx.beginPath();cx.moveTo(a-h,b+.5);cx.lineTo(a+h,b+.5);cx.moveTo(a+.5,b-h);cx.lineTo(a+.5,b+h);cx.stroke();const pb=OPT.pickbox;if(!cmd||cmd.selecting||cmd.pick){cx.strokeRect(a-pb+.5,b-pb+.5,pb*2,pb*2)}else{const ap=OPT.aperture;cx.setLineDash([2,2]);cx.globalAlpha=.35;cx.strokeRect(a-ap+.5,b-ap+.5,ap*2,ap*2);cx.setLineDash([])}cx.globalAlpha=1}
 }
 
 /* ===== 스냅 ===== */
@@ -339,7 +449,7 @@ let osnap=true,ortho=false,snap=null;
 function segsOf(e,fn){switch(e.t){case'line':fn(e.x1,e.y1,e.x2,e.y2);break;case'pl':case'duct':{const p=e.p;for(let i=2;i<p.length;i+=2)fn(p[i-2],p[i-1],p[i],p[i+1]);if(e.cl&&p.length>4)fn(p[p.length-2],p[p.length-1],p[0],p[1]);if(e.t==='duct'){const[L,Rr]=ductSides(e);for(const q of[L,Rr])for(let i=2;i<q.length;i+=2)fn(q[i-2],q[i-1],q[i],q[i+1])}break}
  case'dim':{const g=dimGeom(e);fn(g.a[0],g.a[1],g.b[0],g.b[1]);break}}}
 function arcHas(e,x,y){if(e.t==='circle')return true;let a=Math.atan2(-(y-e.y1),x-e.x1)/R;const a1=((e.a1%360)+360)%360;let a2=((e.a2%360)+360)%360;a=((a%360)+360)%360;if(a2<a1)a2+=360;if(a<a1)a+=360;return a<=a2+1e-6}
-function findSnap(sp,skip){const w=S2W(...sp),tol=14/view.s;let best=null,bd=tol;const consider=(x,y,k,pri)=>{const d=Math.hypot(x-w[0],y-w[1])-(pri||0)*tol*.3;if(d<bd){bd=d;best={p:[x,y],k}}};
+function findSnap(sp,skip){const w=S2W(...sp),tol=OPT.aperture/view.s;let best=null,bd=tol;const OK={end:OPT.osEnd,mid:OPT.osMid,cen:OPT.osCen,int:OPT.osInt,near:OPT.osNear};const consider=(x,y,k,pri)=>{if(!OK[k])return;const d=Math.hypot(x-w[0],y-w[1])-(pri||0)*tol*.3;if(d<bd){bd=d;best={p:[x,y],k}}};
  const segs=[],circs=[];
  query(w[0]-tol,w[1]-tol,w[0]+tol,w[1]+tol,e=>{if(!isVis(e)||e===skip)return;
   if(e.t==='circle'||e.t==='arc'){const d=Math.abs(Math.hypot(w[0]-e.x1,w[1]-e.y1)-e.r);if(d<tol||Math.hypot(w[0]-e.x1,w[1]-e.y1)<tol){consider(e.x1,e.y1,'cen',1);circs.push(e);if(e.t==='arc'){consider(e.x1+e.r*Math.cos(e.a1*R),e.y1-e.r*Math.sin(e.a1*R),'end',1);consider(e.x1+e.r*Math.cos(e.a2*R),e.y1-e.r*Math.sin(e.a2*R),'end',1)}}return}
@@ -367,8 +477,8 @@ function parsePt(str,base,cur){str=str.trim().replace(/\s+/g,'');let m;
 
 /* ===== 선택 ===== */
 const sel=new Set();
-function hitTest(sp){const w=S2W(...sp),tol=6/view.s;let best=null,bd=tol;
- query(w[0]-tol,w[1]-tol,w[0]+tol,w[1]+tol,e=>{if(!isVis(e)||isLock(e))return;let d=1/0;
+function hitTest(sp,anyLock){const w=S2W(...sp),tol=OPT.pickbox/view.s;let best=null,bd=tol;
+ query(w[0]-tol,w[1]-tol,w[0]+tol,w[1]+tol,e=>{if(!isVis(e)||(!anyLock&&isLock(e)))return;let d=1/0;
   if(e.t==='circle'||e.t==='arc'){const r=Math.hypot(w[0]-e.x1,w[1]-e.y1);if(arcHas(e,w[0],w[1]))d=Math.abs(r-e.r)}
   else if(e.t==='text'){const q=e.b;if(w[0]>=e.x1-tol&&w[0]<=e.x1+e.s.length*e.h*.75&&w[1]<=e.y1+tol&&w[1]>=e.y1-e.h)d=0}
   else if(e.t==='duct'){segsOf(e,(a,b,c,dd)=>{d=Math.min(d,distSeg(w[0],w[1],a,b,c,dd))})}
@@ -381,7 +491,7 @@ function selInfo(){$('selInfo').textContent=sel.size?`선택 ${sel.size.toLocale
 /* ===== 명령어 ===== */
 let cmd=null,lastCmd='',lastDuct='600x400',lastOff=100,lastTextH=300,dimTH=250;
 const hist=$('hist');function msg(t){const d=document.createElement('div');d.textContent=t;hist.appendChild(d);while(hist.childNodes.length>60)hist.firstChild.remove();hist.scrollTop=1e9}
-function setPrompt(){$('prompt').textContent=cmd?(cmd.selecting?'객체 선택 (끝나면 Enter):':typeof cmd.prompt==='function'?cmd.prompt():cmd.prompt):'명령:'}
+function setPrompt(){$('prompt').textContent=cmd?(cmd.selecting?'객체 선택 (끝나면 Enter):':typeof cmd.prompt==='function'?cmd.prompt():cmd.prompt):'명령:';if(typeof updDyn==='function')updDyn()}
 const clone=e=>{const c=JSON.parse(JSON.stringify(e));delete c.id;delete c.st;delete c.b;return c};
 function moved(e,dx,dy){const c=clone(e);if('x1'in c){c.x1+=dx;c.y1+=dy}if('x2'in c){c.x2+=dx;c.y2+=dy}if('px'in c){c.px+=dx;c.py+=dy}if(c.p)c.p=c.p.map((v,i)=>v+(i%2?dy:dx));return c}
 function needSel(o){if(sel.size){o.afterSel();return o}o.selecting=true;return o}
@@ -429,14 +539,43 @@ const CMDS={
  ZOOM(){zoomExt();return null},UNDO(){undo();return null},REDO(){redo();return null},
  LAYER(){openTab('lay');$('newLay').focus();return null},QTY(){openTab('qty');return null},
  OPEN(){$('file').click();return null},SAVE(){saveDXF();return null},
+ LAYMCUR(){const pickL=e=>{curLayer=e.ly;layers.get(e.ly).on=true;renderLayers();saveSoon();msg(`현재 레이어: ${e.ly}`)};if(sel.size){const e=ents.get([...sel][0]);if(e)pickL(e);sel.clear();selInfo();return null}return{pick:true,prompt:'현재로 만들 레이어의 객체 클릭:',click(sp){const e=hitTest(sp,true);if(!e){msg('객체를 클릭하세요');return}pickL(e);endCmd()}}},
+ LAYOFF(){return{pick:true,prompt:'끌 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;if(e.ly===curLayer){msg('현재 레이어는 끌 수 없어요. 다른 레이어를 현재로 바꾼 뒤 끄세요.');return}layers.get(e.ly).on=false;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`레이어 끔: ${e.ly}`)},enter(){endCmd()}}},
+ LAYISO(){return needSel({afterSel(){this.done=true;const keep=new Set([...sel].map(id=>(ents.get(id)||{}).ly).filter(Boolean));layers.forEach((L,n)=>L.on=keep.has(n));const f=[...keep][0];if(f)curLayer=f;layerVer++;cacheDirty();sel.clear();renderLayers();saveSoon();msg(`선택한 레이어만 보기: ${[...keep].join(', ')}  (LAYON으로 모두 켜기)`);endCmd()}})},
+ LAYON(){layers.forEach(L=>L.on=true);layerVer++;cacheDirty();renderLayers();saveSoon();msg('모든 레이어를 켰어요');reqDraw();return null},
+ LAYLCK(){return{pick:true,prompt:'잠글 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layers.get(e.ly).lock=true;sel.clear();renderLayers();saveSoon();msg(`레이어 잠금: ${e.ly}`)},enter(){endCmd()}}},
+ LAYULK(){return{pick:true,prompt:'잠금 풀 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layers.get(e.ly).lock=false;renderLayers();saveSoon();msg(`잠금 해제: ${e.ly}`)},enter(){endCmd()}}},
+ OPTIONS(){openOpt('draft');return null},
+ EXPLODE(){return needSel({afterSel(){this.done=true;const old=[...sel].map(id=>ents.get(id)).filter(e=>e&&!isLock(e)),add=[];const keep=e=>({ly:e.ly,...(e.col?{col:e.col}:{}),...(e.lt?{lt:e.lt}:{}),...(e.lw?{lw:e.lw}:{})});const L=(e,a,b,c,d)=>add.push({t:'line',x1:a,y1:b,x2:c,y2:d,...keep(e)});let n=0;
+  for(const e of old){if(e.t==='pl'){const p=e.p;for(let i=2;i<p.length;i+=2)L(e,p[i-2],p[i-1],p[i],p[i+1]);if(e.cl&&p.length>4)L(e,p[p.length-2],p[p.length-1],p[0],p[1]);n++}
+   else if(e.t==='duct'){const[A,B]=ductSides(e);for(const q of[A,B])for(let i=2;i<q.length;i+=2)L(e,q[i-2],q[i-1],q[i],q[i+1]);const m=A.length;L(e,A[0],A[1],B[0],B[1]);L(e,A[m-2],A[m-1],B[m-2],B[m-1]);n++}
+   else if(e.t==='dim'){const g=dimGeom(e);L(e,e.x1,e.y1,g.a[0],g.a[1]);L(e,e.x2,e.y2,g.b[0],g.b[1]);L(e,g.a[0],g.a[1],g.b[0],g.b[1]);add.push({t:'text',x1:(g.a[0]+g.b[0])/2,y1:(g.a[1]+g.b[1])/2-e.th*.3,h:e.th,s:String(Math.round(g.v)),rot:0,...keep(e)});n++}}
+  const del=old.filter(e=>['pl','duct','dim'].includes(e.t));sel.clear();if(del.length)commit(add,del,'분해');msg(n?`${n}개 객체를 분해했어요 (덕트는 물량 계산에서 빠져요)`:'분해할 수 있는 객체가 없어요 (폴리선·덕트·치수만 분해돼요)');endCmd()}})},
+ DIST(){return{prompt(){return this.a?'두 번째 점:':'첫 번째 점:'},point(w){if(!this.a){this.a=w;this.base=w;return}const dx=w[0]-this.a[0],dy=-(w[1]-this.a[1]),d=Math.hypot(dx,dy);msg(`거리 = ${fmt(d)}   가로 = ${fmt(dx)}   세로 = ${fmt(dy)}   각도 = ${fmt(angOf(this.a,w))}°`);endCmd()},
+  preview(c,w){if(!this.a)return;const[a,b]=W2S(...this.a),[d,e]=W2S(...w);c.setLineDash([6,4]);c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke();c.setLineDash([]);tip(c,d,e,`${fmt(Math.hypot(w[0]-this.a[0],w[1]-this.a[1]))}`)}}},
+ MATCHPROP(){return{pick:true,src:null,prompt(){return this.src?'적용할 객체 클릭 (Enter 끝):':'원본 객체 클릭:'},click(sp){const e=hitTest(sp);if(!e)return;if(!this.src){this.src=e;sel.clear();sel.add(e.id);return}const c=clone(e);c.ly=this.src.ly;delete c.col;delete c.lt;delete c.lw;if(this.src.col)c.col=this.src.col;if(this.src.lt)c.lt=this.src.lt;if(this.src.lw)c.lw=this.src.lw;commit([c],[e],'속성 일치')},enter(){sel.clear();endCmd()}}},
+ SELECTALL(){sel.clear();for(const e of ents.values())if(isVis(e)&&!isLock(e))sel.add(e.id);selInfo();reqDraw();msg(`모두 선택: ${sel.size.toLocaleString()}개`);return null},
+ CLEANSCREEN(){document.body.classList.toggle('clean');setTimeout(resize,0);return null},
+ CMDLINE(){$('cmd').hidden=!$('cmd').hidden;setTimeout(resize,0);return null},
+ PNGOUT(){cv.toBlob(b=>{if(b)download((docName||'도면').replace(/\.dxf$/i,'')+'_화면.png',b);msg('현재 화면을 PNG 이미지로 저장했어요')});return null},
+ ALIASEDIT(){openAlias();return null},HELP(){openTab('help');return null},OSNAP(){openOpt('draft');return null},
  NEW(){return{prompt:'모든 객체를 지울까요? (Y 입력 후 Enter):',text(s){if(/^y$/i.test(s)){commit([],[...ents.values()],'새 도면');cacheDirty();staticDel.clear();idb.set('static',null).catch(()=>{});msg('새 도면');endCmd()}return true},enter(){endCmd()}}}
 };
-const ALIAS={L:'LINE',LINE:'LINE',PL:'PLINE',PLINE:'PLINE',REC:'RECTANG',RECTANG:'RECTANG',C:'CIRCLE',CIRCLE:'CIRCLE',DLI:'DIMLINEAR',DIM:'DIMLINEAR',DAL:'DIMALIGNED',T:'TEXT',DT:'TEXT',TEXT:'TEXT',DUCT:'DUCT',D:'DUCT',
- E:'ERASE',ERASE:'ERASE',CO:'COPY',CP:'COPY',COPY:'COPY',M:'MOVE',MOVE:'MOVE',O:'OFFSET',OFFSET:'OFFSET',TR:'TRIM',TRIM:'TRIM',EX:'EXTEND',EXTEND:'EXTEND',
- Z:'ZOOM',ZE:'ZOOM',ZOOM:'ZOOM',U:'UNDO',UNDO:'UNDO',REDO:'REDO',LA:'LAYER',LAYER:'LAYER',QTY:'QTY',OPEN:'OPEN',SAVE:'SAVE',DXF:'SAVE',DXFOUT:'SAVE',NEW:'NEW'};
-const KNAME={LINE:'선',PLINE:'폴리선',RECTANG:'사각형',CIRCLE:'원',DIMLINEAR:'치수',DIMALIGNED:'정렬 치수',TEXT:'글자',DUCT:'덕트',ERASE:'지우기',COPY:'복사',MOVE:'이동',OFFSET:'간격띄우기',TRIM:'자르기',EXTEND:'연장',NEW:'새 도면'};
+const CMD_INFO=[['LINE','선','line','Q,L'],['PLINE','폴리선','pline','PL'],['RECTANG','사각형','rect','REC'],['CIRCLE','원','circle','C'],['TEXT','글자','text','DT,MT'],['DUCT','덕트','duct','DU'],
+ ['DIMLINEAR','선형 치수','dim','QW,DLI,DIMLIN'],['DIMALIGNED','정렬 치수','dal','QE,DAL,DIMALI'],['DIST','거리 재기','dal','DI'],
+ ['COPY','복사','copy','W,CO,CP'],['MOVE','이동','move','R,M'],['OFFSET','간격띄우기','offset','QQ,O'],['TRIM','자르기','trim','T,TR'],['EXTEND','연장','extend','EX'],['ERASE','지우기','erase','E'],['EXPLODE','분해','erase','X'],['MATCHPROP','속성 일치','copy','AA,MA,PAINTER'],
+ ['UNDO','되돌리기','undo','U'],['REDO','다시 실행','redo',''],['ZOOM','전체 보기','zoom','Z,ZE'],['SELECTALL','모두 선택','rect',''],['CLEANSCREEN','화면 정리','zoom',''],['CMDLINE','명령행 켜기/끄기','zoom',''],
+ ['LAYER','레이어 패널','layer','LA'],['LAYMCUR','객체 레이어를 현재로','laycur','LAYMCUR'],['LAYOFF','레이어 끄기','layoff','TYT'],['LAYISO','선택 레이어만 보기','layiso','LAYISO'],['LAYON','레이어 모두 켜기','layon','YTY'],['LAYLCK','레이어 잠금','laylck','TT'],['LAYULK','레이어 잠금 해제','layulk','TY'],
+ ['OSNAP','객체 스냅 설정','zoom','OS,DS,SE'],['OPTIONS','옵션','zoom','OP,PREFERENCES'],['ALIASEDIT','단축키 설정','zoom',''],['QTY','덕트 물량','duct','QTY'],['HELP','명령어 도움말','zoom',''],
+ ['NEW','새 도면','new',''],['OPEN','DXF 열기','open','DXFIN'],['SAVE','DXF 저장','save','DXF,DXFOUT'],['PNGOUT','화면 이미지 저장','save','']];
+const ALIAS={},CMDLIST=[];let USER_ALIAS={};try{USER_ALIAS=JSON.parse(localStorage.getItem('jwpcAlias')||'{}')}catch(e){}
+function aliasesOf(n){const d=CMD_INFO.find(c=>c[0]===n);const v=USER_ALIAS[n]!=null?USER_ALIAS[n]:(d?d[3]:'');return v.split(/[,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
+function rebuildAliases(){for(const k in ALIAS)delete ALIAS[k];for(const[n]of CMD_INFO){ALIAS[n]=n;for(const a of aliasesOf(n))ALIAS[a]=n}ALIAS.OPTIONS='OPTIONS';ALIAS.OSNAP='OSNAP';
+ {CMDLIST.length=0;for(const[n,k,ic]of CMD_INFO){const al=aliasesOf(n);if(al.length)al.forEach(a=>CMDLIST.push([a,n,k,ic]));else CMDLIST.push([n,n,k,ic])}}try{buildMenus()}catch(e){}}
+rebuildAliases();
+const KNAME={LINE:'선',PLINE:'폴리선',RECTANG:'사각형',CIRCLE:'원',DIMLINEAR:'치수',DIMALIGNED:'정렬 치수',TEXT:'글자',DUCT:'덕트',ERASE:'지우기',COPY:'복사',MOVE:'이동',OFFSET:'간격띄우기',TRIM:'자르기',EXTEND:'연장',NEW:'새 도면',LAYMCUR:'레이어 현재로',LAYOFF:'레이어 끄기',LAYISO:'레이어 분리',LAYON:'레이어 모두 켜기',LAYLCK:'레이어 잠금',LAYULK:'레이어 잠금 해제',OPTIONS:'옵션',OSNAP:'객체 스냅 설정',EXPLODE:'분해',DIST:'거리 재기',MATCHPROP:'속성 일치',SELECTALL:'모두 선택',CLEANSCREEN:'화면 정리',CMDLINE:'명령행',PNGOUT:'화면 이미지 저장',ALIASEDIT:'단축키 설정',HELP:'도움말',ZOOM:'전체 보기',UNDO:'되돌리기',REDO:'다시 실행',LAYER:'레이어',QTY:'덕트 물량',OPEN:'열기',SAVE:'DXF 저장'};
 function startCmd(name){const k=ALIAS[name.toUpperCase()];if(!k){msg(`알 수 없는 명령: ${name}  (도움말 탭 참고)`);return}cancelCmd(true);
- const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
+ if(!['UNDO','REDO'].includes(k))lastCmd=k;if(CMDS[k]&&['ZOOM','UNDO','REDO','LAYON','OPTIONS','OSNAP','LAYER','QTY','OPEN','SAVE','SELECTALL','CLEANSCREEN','CMDLINE','PNGOUT','ALIASEDIT','HELP'].includes(k))msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
  cmd=o;cmd.name=k;lastCmd=k;msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);setPrompt();reqDraw()}
 function endCmd(){cmd=null;snap=null;curPt=null;setPrompt();selInfo();reqDraw()}
 function cancelCmd(silent){if(cmd&&!silent)msg('*취소*');cmd=null;win=null;snap=null;setPrompt();reqDraw()}
@@ -479,34 +618,36 @@ function extendAt(sp){const e=hitTest(sp);if(!e||e.t!=='line'){msg('선(LINE)만
 let panning=null,downS=null;
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('mousedown',e=>{const sp=[e.offsetX,e.offsetY];e.preventDefault();if(e.button===1||(e.button===0&&spaceDown)){panning={sp,ox:view.ox,oy:view.oy};e.preventDefault();return}
- if(e.button===2){doEnter();return}if(e.button!==0)return;$('cmdIn').focus();downS=sp;
+ if(e.button===2){if(OPT.rightEnter)doEnter();return}if(e.button!==0)return;$('cmdIn').focus();downS=sp;
  if(cmd&&!cmd.selecting){if(cmd.pick&&cmd.click){cmd.click(sp);setPrompt();reqDraw();return}if(cmd.click&&!cmd.point){cmd.click(sp);setPrompt();reqDraw();return}if(cmd.point){if(cmd.ready===false)return;cmd.point(pointAt(sp));if(cmd)setPrompt();reqDraw();return}return}
  const h=win?null:hitTest(sp);if(h){if(e.shiftKey)sel.delete(h.id);else sel.add(h.id);selInfo();reqDraw();return}
  if(!win){win=sp}else{winSelect(win,sp);win=null;selInfo();reqDraw()}});
 cv.addEventListener('mouseup',e=>{if(panning){panning=null;saveView();reqDraw();return}const sp=[e.offsetX,e.offsetY];if(win&&downS&&Math.hypot(sp[0]-downS[0],sp[1]-downS[1])>6){winSelect(win,sp);win=null;selInfo();reqDraw()}downS=null});
 cv.addEventListener('mousemove',e=>{const sp=[e.offsetX,e.offsetY];mouseS=sp;if(panning){view.ox=panning.ox+sp[0]-panning.sp[0];view.oy=panning.oy+sp[1]-panning.sp[1];reqDraw();return}
- mouseW=S2W(...sp);curPt=cmd&&!cmd.selecting&&!cmd.pick&&cmd.point?pointAt(sp):(snap=null,mouseW);const w=curPt;$('coord').textContent=`${fmt(w[0])}, ${fmt(-w[1])}`;reqDraw()});
+ updDyn();mouseW=S2W(...sp);curPt=cmd&&!cmd.selecting&&!cmd.pick&&cmd.point?pointAt(sp):(snap=null,mouseW);const w=curPt;$('coord').textContent=`${fmt(w[0])}, ${fmt(-w[1])}`;reqDraw()});
 cv.addEventListener('mouseleave',()=>{mouseS=null;reqDraw()});
-cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.2:1/1.2,sp=[e.offsetX,e.offsetY],w=S2W(...sp);view.s=Math.min(Math.max(view.s*k,1e-6),100);view.ox=sp[0]-w[0]*view.s;view.oy=sp[1]-w[1]*view.s;reqDraw();saveViewSoon()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?OPT.wheel:1/OPT.wheel,sp=[e.offsetX,e.offsetY],w=S2W(...sp);view.s=Math.min(Math.max(view.s*k,1e-6),100);view.ox=sp[0]-w[0]*view.s;view.oy=sp[1]-w[1]*view.s;reqDraw();saveViewSoon()},{passive:false});
 let spaceDown=false;
-function doEnter(){const inp=$('cmdIn'),v=inp.value;inp.value='';
+function doEnter(){const inp=$('cmdIn'),v=inp.value;inp.value='';acList=[];acIdx=-1;renderAc();
  if(cmd){if(cmd.selecting){if(v.trim()){msg(v)}cmd.selecting=false;if(cmd.afterSel)cmd.afterSel();setPrompt();reqDraw();return}
   if(v.trim()){msg(`${$('prompt').textContent} ${v}`);if(cmd.point&&!(cmd.raw&&cmd.raw())){const p=parsePt(v,cmd.base,curPt);if(p){cmd.point(p);if(cmd)setPrompt();reqDraw();return}}if(cmd.text&&cmd.text(v)){if(cmd)setPrompt();reqDraw();return}msg('입력을 이해하지 못했어요');return}
   if(cmd.enter)cmd.enter();else endCmd();if(cmd)setPrompt();reqDraw();return}
- if(v.trim())startCmd(v.trim());else if(lastCmd)startCmd(lastCmd)}
+ if(v.trim())startCmd(v.trim());else if(lastCmd)startCmd(lastCmd);else msg('반복할 이전 명령이 없어요')}
 const cmdIn=$('cmdIn');
-cmdIn.addEventListener('keydown',e=>{if(e.key==='Enter'||(e.key===' '&&!(cmd&&cmd.raw&&cmd.raw()))){e.preventDefault();doEnter();return}if(e.key==='Escape'){cmdIn.value='';sel.clear();win=null;selInfo();cancelCmd();return}});
+cmdIn.addEventListener('input',()=>onCmdInput());
+cmdIn.addEventListener('keydown',e=>{if(acList.length&&!cmd){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acIdx=(acIdx+(e.key==='ArrowDown'?1:-1)+acList.length)%acList.length;renderAc();return}if(e.key==='Tab'||(e.key==='Enter'&&acIdx>=0)){e.preventDefault();pickAc(acIdx<0?0:acIdx);return}}if(e.key==='Enter'||(e.key===' '&&!(cmd&&cmd.raw&&cmd.raw()))){e.preventDefault();doEnter();return}if(e.key==='Escape'){cmdIn.value='';acList=[];renderAc();sel.clear();win=null;selInfo();cancelCmd();return}});
 document.addEventListener('keydown',e=>{const t=e.target;const inField=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')&&t!==cmdIn;
- if(e.key==='F3'){e.preventDefault();osnap=!osnap;stat();msg('스냅 '+(osnap?'켜짐':'꺼짐'));return}if(e.key==='F8'){e.preventDefault();ortho=!ortho;stat();msg('직교 '+(ortho?'켜짐':'꺼짐'));return}
- if(inField)return;
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
+ if(e.key==='F3'){e.preventDefault();osnap=!osnap;stat();msg('스냅 '+(osnap?'켜짐':'꺼짐'));return}if(e.key==='F8'){e.preventDefault();ortho=!ortho;stat();msg('직교 '+(ortho?'켜짐':'꺼짐'));return}if(e.key==='F12'){e.preventDefault();dynOn=!dynOn;stat();updDyn();msg('동적 입력 '+(dynOn?'켜짐':'꺼짐'));return}
+ if(e.key===' '&&t&&(t.tagName==='BUTTON'||t.tagName==='SELECT')&&$('opt').hidden&&$('alias').hidden&&!t.closest('#layPop')){e.preventDefault();cmdIn.focus();doEnter();return}
+ if(inField)return;if(!$('alias').hidden){if(e.key==='Escape')$('alias').hidden=true;return}if(e.key==='F1'){e.preventDefault();startCmd('HELP');return}if(!$('opt').hidden){if(e.key==='Escape')$('opt').hidden=true;return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();startCmd('SELECTALL');return}if((e.ctrlKey||e.metaKey)&&e.key==='0'){e.preventDefault();startCmd('CLEANSCREEN');return}if((e.ctrlKey||e.metaKey)&&e.key==='9'){e.preventDefault();startCmd('CMDLINE');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveDXF();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'){e.preventDefault();$('file').click();return}
  if(e.key==='Delete'&&!cmd&&sel.size){const del=[...sel].map(id=>ents.get(id));sel.clear();commit([],del,'지우기');selInfo();return}
  if(t!==cmdIn&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   if(e.key==='Enter'||e.key===' '&&!(cmd&&cmd.raw&&cmd.raw())){e.preventDefault();cmdIn.focus();doEnter();return}
-  if(e.key==='Escape'){e.preventDefault();cmdIn.value='';sel.clear();win=null;selInfo();cancelCmd();cmdIn.focus();return}
-  if(e.key==='Backspace'){e.preventDefault();cmdIn.value=cmdIn.value.slice(0,-1);cmdIn.focus();return}
-  if(e.key.length===1&&!e.isComposing){e.preventDefault();cmdIn.value+=e.key;cmdIn.focus();return}
+  if(e.key==='Escape'){e.preventDefault();cmdIn.value='';acList=[];renderAc();sel.clear();win=null;selInfo();cancelCmd();cmdIn.focus();return}
+  if(e.key==='Backspace'){e.preventDefault();cmdIn.value=cmdIn.value.slice(0,-1);cmdIn.focus();onCmdInput();return}
+  if(e.key.length===1&&!e.isComposing){e.preventDefault();cmdIn.value+=e.key;cmdIn.focus();onCmdInput();return}
   if(e.isComposing||e.key==='Process'){cmdIn.focus()}}});
 document.addEventListener('keyup',e=>{if(e.key===' ')spaceDown=false});
 
@@ -516,8 +657,8 @@ new ResizeObserver(resize).observe($('stage'));
 function zoomExt(){let a=1/0,b=1/0,c=-1/0,d=-1/0;const xs=[],ys=[];for(const e of ents.values()){if(!isVis(e))continue;const q=e.b;xs.push(q[0],q[2]);ys.push(q[1],q[3])}
  if(xs.length>400){xs.sort((m,n)=>m-n);ys.sort((m,n)=>m-n);const lo=Math.floor(xs.length*.003),hi=Math.ceil(xs.length*.997)-1;a=xs[lo];c=xs[hi];b=ys[lo];d=ys[hi];const px=(c-a)*.03,py=(d-b)*.03;a-=px;c+=px;b-=py;d+=py}else{for(let i=0;i<xs.length;i+=2){a=Math.min(a,xs[i]);c=Math.max(c,xs[i+1]);b=Math.min(b,ys[i]);d=Math.max(d,ys[i+1])}}if(!isFinite(a)){view.s=.05;view.ox=SW/2;view.oy=SH/2;reqDraw();return}
  const bw=Math.max(c-a,1),bh=Math.max(d-b,1);view.s=Math.min((SW-60)/bw,(SH-60)/bh);view.ox=(SW-bw*view.s)/2-a*view.s;view.oy=(SH-bh*view.s)/2-b*view.s;reqDraw();saveView()}
-function stat(){$('bSnap').classList.toggle('on',osnap);$('bOrtho').classList.toggle('on',ortho)}
-$('bSnap').onclick=()=>{osnap=!osnap;stat()};$('bOrtho').onclick=()=>{ortho=!ortho;stat()};
+function stat(){$('bSnap').classList.toggle('on',osnap);$('bOrtho').classList.toggle('on',ortho);$('bDyn').classList.toggle('on',dynOn);$('bLw').classList.toggle('on',lwOn)}
+$('bSnap').onclick=()=>{osnap=!osnap;stat()};$('bDyn').onclick=()=>{dynOn=!dynOn;stat();updDyn()};$('bLw').onclick=()=>{lwOn=!lwOn;stat();cacheDirty();reqDraw()};$('bOrtho').onclick=()=>{ortho=!ortho;stat()};
 document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{startCmd(b.dataset.cmd);cmdIn.focus()}));
 
 /* ===== 레이어 ===== */
@@ -560,10 +701,10 @@ function toACI(hex){let best=7,bd=1e9;const r=parseInt(hex.slice(1,3),16),g=pars
 const dxfStr=s=>String(s).replace(/[^\x20-\x7e]/g,ch=>'\\U+'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
 function buildDXF(){const o=[];const P=(...a)=>{for(const v of a)o.push(String(v))};const f=n=>(Math.round(n*1000)/1000).toString();
  P(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,0,'ENDSEC');
- P(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,1,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,'0.0',0,'ENDTAB',0,'TABLE',2,'LAYER',70,layers.size);
+ P(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,4,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,'0.0',0,'LTYPE',2,'DASHED',70,0,3,'Dashed __ __ __',72,65,73,2,40,'600.0',49,'400.0',49,'-200.0',0,'LTYPE',2,'CENTER',70,0,3,'Center ____ _ ____',72,65,73,4,40,'1200.0',49,'800.0',49,'-150.0',49,'100.0',49,'-150.0',0,'LTYPE',2,'HIDDEN',70,0,3,'Hidden _ _ _',72,65,73,2,40,'300.0',49,'200.0',49,'-100.0',0,'ENDTAB',0,'TABLE',2,'LAYER',70,layers.size);
  for(const[n,L]of layers)P(0,'LAYER',2,dxfStr(n),70,L.lock?4:0,62,(L.on?1:-1)*toACI(L.color),6,'CONTINUOUS');P(0,'ENDTAB',0,'ENDSEC');
  P(0,'SECTION',2,'ENTITIES');
- const head=(t,e)=>{P(0,t,8,dxfStr(e.ly||'0'));if(e.col)P(62,toACI(e.col))};
+ const head=(t,e)=>{P(0,t,8,dxfStr(e.ly||'0'));if(e.lt)P(6,e.lt);if(e.col)P(62,toACI(e.col))};
  const line=(e,a,b,c,d)=>{head('LINE',e);P(10,f(a),20,f(-b),30,0,11,f(c),21,f(-d),31,0)};
  const poly=(e,p,cl)=>{head('POLYLINE',e);P(66,1,10,0,20,0,30,0,70,cl?1:0);for(let i=0;i<p.length;i+=2){P(0,'VERTEX',8,dxfStr(e.ly||'0'),10,f(p[i]),20,f(-p[i+1]),30,0)}P(0,'SEQEND',8,dxfStr(e.ly||'0'))};
  const text=(e,x,y,h,s,rot,cen)=>{head('TEXT',e);P(10,f(x),20,f(-y),30,0,40,f(h),1,dxfStr(s));if(rot)P(50,f(rot));if(cen)P(72,1,11,f(x),21,f(-y),31,0)};
@@ -601,12 +742,12 @@ $('stage').addEventListener('dragover',e=>{e.preventDefault()});$('stage').addEv
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('jwpc',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  return{get:k=>open().then(db=>new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})),
   set:(k,v)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}})();
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(saveDoc,1500)}
+let svT=0;function saveSoon(){if(!OPT.autoSave){$('saved').textContent='자동 보관 꺼짐';return}clearTimeout(svT);svT=setTimeout(saveDoc,1500)}
 function saveDoc(){const user=[];for(const e of ents.values())if(!e.st){const c={...e};delete c.b;user.push(c)}
- idb.set('doc',{user,layers:[...layers.entries()],cur:curLayer,del:[...staticDel],nextId,docName,lastDuct,lastOff,lastTextH,dimTH,q:{tkL:[...document.querySelectorAll('.tkL')].map(i=>i.value),tkT:[...document.querySelectorAll('.tkT')].map(i=>i.value),std:$('qStd').value,ww:$('qWw').value,over:$('qOver').value,rw:$('qRw').value,rl:$('qRl').value}}).then(()=>{$('saved').textContent='자동 보관됨'}).catch(()=>{$('saved').textContent='자동 보관 실패'})}
+ idb.set('doc',{user,layers:[...layers.entries()],cur:curLayer,del:[...staticDel],nextId,docName,lastDuct,lastOff,lastTextH,dimTH,props:curProps,lwOn,q:{tkL:[...document.querySelectorAll('.tkL')].map(i=>i.value),tkT:[...document.querySelectorAll('.tkT')].map(i=>i.value),std:$('qStd').value,ww:$('qWw').value,over:$('qOver').value,rw:$('qRw').value,rl:$('qRl').value}}).then(()=>{$('saved').textContent='자동 보관됨'}).catch(()=>{$('saved').textContent='자동 보관 실패'})}
 let vT=0;function saveView(){try{localStorage.setItem('jwpcView',JSON.stringify(view))}catch(e){}}function saveViewSoon(){clearTimeout(vT);vT=setTimeout(saveView,400)}
 async function loadDoc(){try{const st=await idb.get('static'),d=await idb.get('doc');let maxId=0;
-  if(d){d.layers.forEach(([n,L])=>layers.set(n,L));curLayer=d.cur||'0';staticDel=new Set(d.del||[]);docName=d.docName||'';lastDuct=d.lastDuct||lastDuct;lastOff=d.lastOff||lastOff;lastTextH=d.lastTextH||lastTextH;dimTH=d.dimTH||dimTH;if(d.q){if(d.q.tkL)document.querySelectorAll('.tkL').forEach((i,j)=>{if(d.q.tkL[j]!=null)i.value=d.q.tkL[j]});if(d.q.tkT)document.querySelectorAll('.tkT').forEach((i,j)=>{if(d.q.tkT[j]!=null)i.value=d.q.tkT[j]});$('qStd').value=d.q.std;$('qWw').value=d.q.ww;$('qOver').value=d.q.over;$('qRw').value=d.q.rw;$('qRl').value=d.q.rl}}
+  if(d){d.layers.forEach(([n,L])=>layers.set(n,L));curLayer=d.cur||'0';staticDel=new Set(d.del||[]);docName=d.docName||'';lastDuct=d.lastDuct||lastDuct;lastOff=d.lastOff||lastOff;lastTextH=d.lastTextH||lastTextH;if(d.props)curProps=d.props;if(d.lwOn)lwOn=true;dimTH=d.dimTH||dimTH;if(d.q){if(d.q.tkL)document.querySelectorAll('.tkL').forEach((i,j)=>{if(d.q.tkL[j]!=null)i.value=d.q.tkL[j]});if(d.q.tkT)document.querySelectorAll('.tkT').forEach((i,j)=>{if(d.q.tkT[j]!=null)i.value=d.q.tkT[j]});$('qStd').value=d.q.std;$('qWw').value=d.q.ww;$('qOver').value=d.q.over;$('qRw').value=d.q.rw;$('qRl').value=d.q.rl}}
   if(st&&st.list){let si=0;for(const e of st.list){const L=layers.get(e.ly)||addLayer(e.ly,e.c);if(e.c&&e.c!==L.color)e.col=e.c;delete e.c;e.id='s'+(si++);e.st=1;if(!staticDel.has(e.id))ents.set(e.id,e)}}
   if(d)for(const e of d.user){ents.set(e.id,e);live.add(e.id);if(e.id>maxId)maxId=e.id}nextId=Math.max(maxId+1,d?d.nextId:1);
   rebuildIndex();cacheDirty();$('docName').textContent=docName||'새 도면';renderLayers();renderQty();
@@ -614,7 +755,96 @@ async function loadDoc(){try{const st=await idb.get('static'),d=await idb.get('d
   if(ents.size)msg(`이전 작업을 불러왔어요 (${ents.size.toLocaleString()}개 요소)`)}catch(e){msg('이전 작업을 불러오지 못했어요')}}
 $('bNew').onclick=()=>startCmd('NEW');
 
-stat();renderLayers();renderQty();setPrompt();resize();loadDoc();
+/* ===== 커서 옆 동적 입력 + 명령 자동완성 ===== */
+let dynOn=true,acList=[],acIdx=-1;
+rebuildAliases();
+function onCmdInput(){const q=cmdIn.value.trim().toUpperCase();acIdx=-1;
+ if(!q||cmd){acList=[]}else{const hit=[];for(const c of CMDLIST){const[a,n,k]=c;let sc=-1;if(a===q)sc=0;else if(a.startsWith(q))sc=1;else if(n.startsWith(q))sc=2;else if(k.includes(cmdIn.value.trim()))sc=3;if(sc>=0)hit.push([sc,c])}hit.sort((x,y)=>x[0]-y[0]||x[1][0].length-y[1][0].length);acList=hit.slice(0,9).map(h=>h[1])}
+ renderAc();updDyn()}
+function renderAc(){$('dynList').innerHTML=acList.map((c,i)=>`<div data-i="${i}" class="${i===acIdx?'on':''}">${ICO[c[3]]||''}<span>${c[0]===c[1]?c[1]:`${c[0]} (${c[1]})`}</span><small>${esc(c[2])}</small></div>`).join('')}
+function pickAc(i){const c=acList[i];if(!c)return;cmdIn.value='';acList=[];renderAc();startCmd(c[0]);updDyn();cmdIn.focus()}
+$('dynList').addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(!d)return;e.preventDefault();pickAc(+d.dataset.i)});
+function updDyn(){const box=$('dyn');const show=dynOn&&mouseS&&(cmdIn.value||cmd);if(!show){box.hidden=true;return}box.hidden=false;
+ $('dynP').textContent=cmd?$('prompt').textContent:'';$('dynV').textContent=cmdIn.value;
+ const x=Math.min(mouseS[0]+22,SW-box.offsetWidth-6),y=mouseS[1]+22+box.offsetHeight>SH?mouseS[1]-box.offsetHeight-14:mouseS[1]+22;box.style.left=Math.max(4,x)+'px';box.style.top=Math.max(4,y)+'px'}
+
+/* ===== 속성 도구막대 ===== */
+function applyProp(key,val){if(sel.size){const old=[...sel].map(id=>ents.get(id)).filter(e=>e&&!isLock(e));const add=old.map(e=>{const c=clone(e);c.ly=e.ly;if(e.col)c.col=e.col;if(e.lt)c.lt=e.lt;if(e.lw)c.lw=e.lw;if(val===''||val==null)delete c[key];else c[key]=key==='lw'?+val:val;return c});sel.clear();commit(add,old,'속성 변경');selInfo();msg(`선택한 ${add.length}개 객체의 ${key==='col'?'색상':key==='lt'?'선 종류':'선 굵기'}를 바꿨어요`);syncProps();return}
+ curProps[key]=val||'';saveSoon();msg(`앞으로 그리는 객체의 ${key==='col'?'색상':key==='lt'?'선 종류':'선 굵기'}: ${val||'ByLayer'}`)}
+function syncProps(){$('pCol').value=[...$('pCol').options].some(o=>o.value===curProps.col)?curProps.col:'';$('pLt').value=curProps.lt||'';$('pLw').value=curProps.lw||'';$('pTh').value=lastTextH;$('pDim').value=dimTH}
+$('pCol').onchange=e=>{if(e.target.value==='pick'){$('pColPick').click();syncProps();return}applyProp('col',e.target.value);if(!sel.size)syncProps()};
+$('pColPick').oninput=e=>{const v=e.target.value;if(![...$('pCol').options].some(o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent='■ '+v;$('pCol').insertBefore(o,$('pCol').lastElementChild)}applyProp('col',v);syncProps()};
+$('pLt').onchange=e=>{applyProp('lt',e.target.value);syncProps()};$('pLw').onchange=e=>{applyProp('lw',e.target.value);if(!lwOn&&e.target.value){lwOn=true;stat();msg('선굵기 표시를 켰어요 (상태줄의 선굵기 표시 버튼)')}syncProps()};
+$('pTh').onchange=e=>{lastTextH=+e.target.value||lastTextH;saveSoon()};$('pDim').onchange=e=>{dimTH=+e.target.value||dimTH;saveSoon()};
+/* 레이어 드롭다운 */
+function renderLayBtn(){const L=layers.get(curLayer)||{color:'#fff',on:true,lock:false};$('layBtn').innerHTML=`<span class="lico">${L.on?'●':'○'}</span><span class="lico">${L.lock?'🔒':'🔓'}</span><span class="sw" style="background:${esc(L.color)}"></span><span class="nm">${esc(curLayer)}</span><span>▾</span>`;
+ if(!$('layPop').hidden)renderLayPop()}
+function renderLayPop(){const list=[...layers.entries()].sort((a,b)=>a[0]==='0'?-1:b[0]==='0'?1:a[0].localeCompare(b[0],'ko'));
+ $('layPop').innerHTML=list.map(([n,L])=>`<div class="lr${n===curLayer?' cur':''}" data-l="${esc(n)}"><button class="t ${L.on?'':'off'}" data-a="on" title="보이기/숨기기">${L.on?'●':'○'}</button><button class="t" data-a="lock" title="잠금">${L.lock?'🔒':'🔓'}</button><span class="sw" style="background:${esc(L.color)}"></span><button class="n" data-a="cur" title="현재 레이어로">${esc(n)}</button></div>`).join('')}
+$('layBtn').onclick=e=>{e.stopPropagation();const p=$('layPop');p.hidden=!p.hidden;if(!p.hidden)renderLayPop()};
+$('layPop').addEventListener('click',e=>{e.stopPropagation();const r=e.target.closest('.lr'),b=e.target.closest('[data-a]');if(!r||!b)return;const n=r.dataset.l,L=layers.get(n);
+ if(b.dataset.a==='on'){if(n===curLayer&&L.on){msg('현재 레이어는 끌 수 없어요');return}L.on=!L.on;layerVer++;cacheDirty()}else if(b.dataset.a==='lock')L.lock=!L.lock;else{curLayer=n;L.on=true;$('layPop').hidden=true}
+ renderLayers();saveSoon();reqDraw()});
+document.addEventListener('click',()=>{$('layPop').hidden=true});
+/* ===== 메뉴 막대 ===== */
+const MENUS=[['파일(F)',[['NEW'],['OPEN','Ctrl+O'],'-',['SAVE','Ctrl+S'],['PNGOUT']]],
+ ['편집(E)',[['UNDO','Ctrl+Z'],['REDO','Ctrl+Y'],'-',['SELECTALL','Ctrl+A'],['ERASE','Del'],['COPY']]],
+ ['뷰(V)',[['ZOOM'],'-',['CLEANSCREEN','Ctrl+0'],['CMDLINE','Ctrl+9']]],
+ ['그리기(D)',[['LINE'],['PLINE'],['RECTANG'],['CIRCLE'],['TEXT'],'-',['DUCT']]],
+ ['치수(N)',[['DIMLINEAR'],['DIMALIGNED'],'-',['DIST']]],
+ ['수정(M)',[['COPY'],['MOVE'],['OFFSET'],['TRIM'],['EXTEND'],['ERASE'],'-',['EXPLODE'],['MATCHPROP']]],
+ ['레이어(L)',[['LAYER'],'-',['LAYMCUR'],['LAYOFF'],['LAYISO'],['LAYON'],['LAYLCK'],['LAYULK']]],
+ ['도구(T)',[['QTY'],'-',['OSNAP'],['ALIASEDIT'],'-',['OPTIONS']]],
+ ['도움말(H)',[['HELP','F1']]]];
+let menuOpen=-1;
+function buildMenus(){if(!$('menu'))return;$('menu').innerHTML=MENUS.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('')}
+function showMenu(i){menuOpen=i;document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));const d=$('mdrop');if(i<0){d.hidden=true;return}
+ const items=MENUS[i][1];d.innerHTML=items.map(it=>{if(it==='-')return'<hr>';const[n,key]=it,info=CMD_INFO.find(c=>c[0]===n)||[n,n,'',''];const al=aliasesOf(n);const sc=key||(al[0]||'');return`<button class="mi" data-c="${n}"><span class="ic">${ICO[info[2]]||''}</span><span>${esc(info[1])}</span><kbd>${esc(sc)}</kbd></button>`}).join('');
+ const r=document.querySelector(`#menu button[data-m="${i}"]`).getBoundingClientRect();d.style.left=r.left+'px';d.style.top=r.bottom+'px';d.hidden=false}
+$('menu').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.m;showMenu(menuOpen===i?-1:i)});
+$('menu').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&menuOpen>=0&&+b.dataset.m!==menuOpen)showMenu(+b.dataset.m)});
+$('mdrop').addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();const b=e.target.closest('.mi');if(!b)return;showMenu(-1);startCmd(b.dataset.c);cmdIn.focus()});
+document.addEventListener('mousedown',()=>{if(menuOpen>=0)showMenu(-1)});
+buildMenus();
+/* ===== 단축키 설정 ===== */
+function openAlias(){$('alQ').value='';renderAlias();$('alMsg').textContent='';$('alMsg').style.color='#b3261e';$('alias').hidden=false;setTimeout(()=>$('alQ').focus(),0)}
+function renderAlias(){const q=$('alQ').value.trim().toUpperCase();$('alBody').innerHTML=CMD_INFO.filter(c=>!q||c[0].includes(q)||c[1].includes($('alQ').value.trim())).map(c=>`<tr data-n="${c[0]}"><td>${esc(c[1])}</td><td style="font-family:'IBM Plex Mono',monospace">${c[0]}</td><td><input value="${esc(aliasesOf(c[0]).join(', '))}" aria-label="${esc(c[1])} 단축키"></td></tr>`).join('')}
+$('alQ').addEventListener('input',()=>{collectAlias(true);renderAlias()});
+let ALIAS_EDIT=null;
+function collectAlias(keepOnly){if(!ALIAS_EDIT)ALIAS_EDIT={};document.querySelectorAll('#alBody tr').forEach(tr=>{ALIAS_EDIT[tr.dataset.n]=tr.querySelector('input').value})}
+function aliasConflicts(map){const seen={},dup=[];for(const[n]of CMD_INFO){const v=(map[n]!=null?map[n]:aliasesOf(n).join(',')).split(/[,\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);for(const a of v){if(seen[a]&&seen[a]!==n)dup.push(a);seen[a]=n;const other=CMD_INFO.find(c=>c[0]===a);if(other&&other[0]!==n)dup.push(a)}}return[...new Set(dup)]}
+$('alOk').onclick=()=>{collectAlias();const dup=aliasConflicts(ALIAS_EDIT);if(dup.length){$('alMsg').textContent='같은 단축키가 두 명령에 쓰였어요: '+dup.join(', ');document.querySelectorAll('#alBody tr').forEach(tr=>{const v=tr.querySelector('input').value.toUpperCase().split(/[,\s]+/);tr.classList.toggle('dup',v.some(x=>dup.includes(x)))});return}
+ for(const n in ALIAS_EDIT){USER_ALIAS[n]=ALIAS_EDIT[n].toUpperCase().split(/[,\s]+/).filter(Boolean).join(',')}try{localStorage.setItem('jwpcAlias',JSON.stringify(USER_ALIAS))}catch(e){}ALIAS_EDIT=null;rebuildAliases();$('alias').hidden=true;msg('단축키를 저장했어요');cmdIn.focus()};
+$('alCancel').onclick=$('alX').onclick=()=>{ALIAS_EDIT=null;$('alias').hidden=true;cmdIn.focus()};
+const PGP_MAP={LINE:'LINE',PLINE:'PLINE',RECTANG:'RECTANG',RECTANGLE:'RECTANG',CIRCLE:'CIRCLE',TEXT:'TEXT',DTEXT:'TEXT',MTEXT:'TEXT',DIMLINEAR:'DIMLINEAR',DIMALIGNED:'DIMALIGNED',DIST:'DIST',COPY:'COPY',MOVE:'MOVE',OFFSET:'OFFSET',TRIM:'TRIM',EXTEND:'EXTEND',ERASE:'ERASE',EXPLODE:'EXPLODE',MATCHPROP:'MATCHPROP',ZOOM:'ZOOM',LAYER:'LAYER',LAYOFF:'LAYOFF',LAYON:'LAYON',LAYLCK:'LAYLCK',LAYULK:'LAYULK',OPTIONS:'OPTIONS',OSNAP:'OSNAP',DSETTINGS:'OSNAP',SAVEAS:'SAVE',OPEN:'OPEN',UNDO:'UNDO',REDO:'REDO',NEW:'NEW'};
+$('alPgp').onclick=()=>$('pgpIn').click();
+$('pgpIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const buf=await f.arrayBuffer();let txt;try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(_){txt=new TextDecoder('euc-kr').decode(buf)}
+ const got={},skip={};let n=0;for(const line of txt.split(/\r?\n/)){const m=line.match(/^\s*([^;,\s][^,]*?)\s*,\s*\*\s*([-\w]+)\s*$/);if(!m)continue;const a=m[1].trim().toUpperCase(),c=m[2].toUpperCase();n++;
+  for(const k in got)got[k]=got[k].filter(x=>x!==a);const t=PGP_MAP[c];if(t){if(a!==t)(got[t]=got[t]||[]).push(a)}else{(skip[c]=skip[c]||[]).push(a)}}
+ const used=new Set(Object.values(got).flat());
+ for(const[nm]of CMD_INFO){if(got[nm])USER_ALIAS[nm]=[...new Set(got[nm])].join(',');else{const keep=aliasesOf(nm).filter(a=>!used.has(a)&&!skip[a]);USER_ALIAS[nm]=keep.join(',')}}
+ for(const[nm]of CMD_INFO){const al=aliasesOf(nm);USER_ALIAS[nm]=al.filter(a=>!Object.values(skip).flat().includes(a)||got[nm]&&got[nm].includes(a)).join(',')}
+ try{localStorage.setItem('jwpcAlias',JSON.stringify(USER_ALIAS))}catch(_){}rebuildAliases();renderAlias();
+ const miss=['MIRROR','ROTATE','SCALE','FILLET','JOIN','STRETCH','BREAK','DIMCONTINUE','AREA','HATCH','ARC','LAYFRZ','QLEADER'].filter(c=>skip[c]).map(c=>`${c}(${skip[c][0]})`);
+ $('alMsg').style.color='#1b5e20';$('alMsg').textContent=`${f.name}에서 단축키 ${n}개를 읽어 지운CAD에 있는 명령 ${Object.keys(got).length}개에 적용했어요.`+(miss.length?` 아직 없는 명령: ${miss.join(', ')}`:'');msg('acad.pgp 단축키를 적용했어요')};
+$('alDef').onclick=()=>{USER_ALIAS={};ALIAS_EDIT=null;try{localStorage.removeItem('jwpcAlias')}catch(e){}rebuildAliases();renderAlias();$('alMsg').textContent='기본 단축키로 되돌렸어요'};
+/* ===== 옵션 창 ===== */
+let OPT_EDIT=null;
+function openOpt(tab){OPT_EDIT={...OPT};fillOpt();optTab(tab||'draft');$('opt').hidden=false}
+function optTab(t){document.querySelectorAll('#optTabs button').forEach(b=>b.classList.toggle('on',b.dataset.o===t));document.querySelectorAll('.opane').forEach(p=>p.hidden=p.id!=='o-'+t)}
+function fillOpt(){document.querySelectorAll('#optBox [data-k]').forEach(i=>{const v=OPT_EDIT[i.dataset.k];if(i.type==='checkbox')i.checked=!!v;else i.value=v});optPrev()}
+function optPrev(){const m=OPT_EDIT.markerSize*2;$('pvMk').style.cssText=`width:${m}px;height:${m}px;border-color:${OPT_EDIT.markerColor}`;const a=OPT_EDIT.aperture*2;$('pvAp').style.cssText=`width:${a}px;height:${a}px`;const p=OPT_EDIT.pickbox*2;$('pvPb').style.cssText=`width:${p}px;height:${p}px;border-style:solid`;$('crossV').textContent=OPT_EDIT.crossPct>=100?'화면 전체':OPT_EDIT.crossPct+'%'}
+$('optBox').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=e.target;OPT_EDIT[k]=i.type==='checkbox'?i.checked:(i.type==='range'||i.tagName==='SELECT'||i.type==='number')?+i.value:i.value;optPrev()});
+$('optTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)optTab(b.dataset.o)});
+function applyOpt(){OPT={...OPT_EDIT};BG=OPT.bg;try{localStorage.setItem('jwpcOpts',JSON.stringify(OPT))}catch(e){}cacheDirty();reqDraw();msg('옵션을 적용했어요')}
+$('optApply').onclick=applyOpt;$('optOk').onclick=()=>{applyOpt();$('opt').hidden=true;cmdIn.focus()};
+$('optCancel').onclick=$('optX').onclick=()=>{$('opt').hidden=true;cmdIn.focus()};
+$('optDef').onclick=()=>{OPT_EDIT={...OPT_DEF};fillOpt()};
+$('opt').addEventListener('mousedown',e=>{if(e.target.id==='opt'){$('opt').hidden=true}});
+['props','bar','side'].forEach(id=>$(id).addEventListener('change',e=>{if(e.target.type!=='number'&&e.target.type!=='text')setTimeout(()=>cmdIn.focus(),0)}));
+['bar','props'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#layBtn'))setTimeout(()=>cmdIn.focus(),0)}));
+{const _rl=renderLayers;renderLayers=function(){_rl();renderLayBtn()}}
+stat();renderLayers();renderQty();setPrompt();resize();loadDoc().then(()=>syncProps());syncProps();
 msg('지Woon\'s CAD 준비 완료 — 명령을 입력하세요 (L, PL, REC, C, DLI, T, DUCT, CO, M, O, TR, EX, E, Z, LA, QTY)');
 cmdIn.focus();
 window.JW={W2S,ents,view};
