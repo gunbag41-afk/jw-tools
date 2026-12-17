@@ -272,6 +272,7 @@ function core(){
     const src=fit.length>=4?fit:ctl,p=[];for(let i=0;i<src.length;i+=2){const q=tf(src[i],src[i+1]);p.push(q[0],q[1])}if(p.length>=4)out.push({t:'pl',p,cl:0});break}
    case'TEXT':case'MTEXT':{let s=G(1)||'';const g=r.g;let pre='';for(let i=0;i<g.length;i+=2)if(g[i]===3)pre+=g[i+1];s=pre+s;
     if(r.type==='MTEXT')s=s.replace(/\\P/g,' ').replace(/\\[A-Za-z][^;\\]*;/g,'').replace(/[{}]/g,'');
+    s=s.replace(/%%%/g,'\u0001').replace(/%%[dD]/g,'°').replace(/%%[cC]/g,'Ø').replace(/%%[pP]/g,'±').replace(/%%[uUoOkK]/g,'').replace(/%%(\d{3})/g,(m,n)=>String.fromCharCode(+n)).replace(/\u0001/g,'%').replace(/\\~/g,' ');
     let ha='',va='',pos=[N(10),N(20)];if(r.type==='TEXT'){const h7=N(72),v7=N(73);if((h7||v7)&&G(11)!==undefined&&h7!==3&&h7!==5){pos=[N(11),N(21)];ha=h7===1||h7===4?'c':h7===2?'r':'';va=h7===4?'m':v7===3?'t':v7===2?'m':v7===1?'b':''}}else{const ap=N(71)||1;ha=[0,'',  'c','r','','c','r','','c','r'][ap]||'';va=ap<=3?'t':ap<=6?'m':'b'}
     const a=tf(pos[0],pos[1]);s=s.trim();let rot=N(50);if(r.type==='MTEXT'&&G(11)!==undefined&&G(50)===undefined)rot=Math.atan2(N(21),N(11))/R;
     if(s){const o={t:'text',x1:a[0],y1:a[1],h:(N(40)||100)*tf.k,s,rot:rot+tf.rot};if(ha)o.ha=ha;if(va)o.va=va;out.push(o)}break}
