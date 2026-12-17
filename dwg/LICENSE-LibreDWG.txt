@@ -1,0 +1,8 @@
+이 폴더(dwg)의 DWG 읽기 기능은 LibreDWG를 사용합니다.
+
+- LibreDWG : GNU General Public License v3.0 (GPL-3.0)
+  소스 : https://github.com/LibreDWG/libredwg
+- 웹어셈블리 바인딩 : @mlightcad/libredwg-web 0.9.11 (GPL-3.0)
+  소스 : https://github.com/mlightcad/libredwg-web
+
+GPL-3.0 전문 : https://www.gnu.org/licenses/gpl-3.0.html
