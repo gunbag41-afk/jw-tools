@@ -274,6 +274,7 @@ tr.tot td{color:var(--acc);font-weight:700}
 <div id="prp" hidden><div id="prpBox" role="dialog" aria-label="속성"><div class="lmH"><b>속성</b><span style="flex:1"></span><button id="prpX">✕</button></div><div id="prpBody"></div><div class="prF"><button id="prpOk" class="pri">적용</button><button id="prpNo">취소</button></div></div></div>
 <div id="ord" hidden><div class="lmH" id="ordHead"><b>📐 도면 → 발주서 (직관)</b><span class="sp" style="flex:1"></span><button id="ordX" title="닫기">✕</button></div>
  <div class="lmT"><label>직관 길이 <select id="ordStd"><option value="1435">1435</option><option value="1440">1440</option><option value="c">직접</option></select></label><input id="ordStdC" type="number" value="1435" style="width:70px" hidden><label title="이보다 짧은 단관은 ⚠ 표시">짧은 단관 경고 <input id="ordMin" type="number" value="200" style="width:60px"></label></div>
+ <div class="lmT"><label title="덕트 선이 그려진 레이어 하나만 골라서 찾기. 사이즈 글자는 다른 레이어에 있어도 찾아요.">덕트 레이어 <select id="ordLy" style="max-width:250px"><option value="">자동 (켜진 레이어, 건축·기둥·그릴 제외)</option></select></label></div>
  <div class="lmT"><button id="ordFind" class="pri">① 덕트 찾기</button><button id="ordPut">② 도면에 치수 넣기</button><button id="ordCopy">③ 발주서 메이커로 복사</button></div>
  <div class="lmT" style="font-size:12px"><label><input type="checkbox" id="ordCirc" checked> 조각마다 동그라미</label><label>치수 띄우기 <input id="ordOff" type="number" value="250" style="width:60px">mm</label><button id="ordBox">영역 지정</button><button id="ordAll">전체</button><button id="ordClr" title="JW_발주 레이어에 넣은 것 지우기">넣은 치수 지우기</button></div>
  <div class="note" id="ordInfo" style="padding:6px 14px"></div>
@@ -411,6 +412,7 @@ function core(){
   case'fill':{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const p of e.rs)for(let i=0;i<p.length;i+=2){if(p[i]<a)a=p[i];if(p[i]>c)c=p[i];if(p[i+1]<b)b=p[i+1];if(p[i+1]>d)d=p[i+1]}return[a,b,c,d]}}return[0,0,0,0]}
  function conv(list,tf,out,depth,blocks,inh,inLy,LAY){
   for(let k=0;k<list.length;k++){const r=list[k];const G=gget(r),N=n=>+(G(n)||0);
+   if(G(60)!==undefined&&+G(60)===1)continue;
    let ly=(G(8)||'0').trim();
    let cl;{const la=LAY[ly],tc=G(420);if(tc!==undefined)cl=hexTC(tc);else{const c=G(62)!==undefined?parseInt(G(62),10):256;
     if(c===0)cl=inh;else if(c>0&&c<256)cl=ACI[c]||'#ffffff';else if(ly==='0'&&inh)cl=inh;else cl=la?la.col:'#ffffff'}}
@@ -628,7 +630,7 @@ const sel=new Set();
 function hitTest(sp,anyLock){const w=S2W(...sp),tol=OPT.pickbox/view.s;let best=null,bd=tol;
  query(w[0]-tol,w[1]-tol,w[0]+tol,w[1]+tol,e=>{if(!isVis(e)||(!anyLock&&isLock(e)))return;let d=1/0;
   if(e.t==='circle'||e.t==='arc'){const r=Math.hypot(w[0]-e.x1,w[1]-e.y1);if(arcHas(e,w[0],w[1]))d=Math.abs(r-e.r)}
-  else if(e.t==='text'){const tw=e.s.length*e.h*.75,x0=e.ha==='c'?e.x1-tw/2:e.ha==='r'?e.x1-tw:e.x1,y0=e.va==='t'?e.y1:e.va==='m'?e.y1-e.h/2:e.y1-e.h;if(w[0]>=x0-tol&&w[0]<=x0+tw+tol&&w[1]>=y0-tol&&w[1]<=y0+e.h+tol)d=0}
+  else if(e.t==='text'){let tw=0;for(const ch of String(e.s))tw+=ch.charCodeAt(0)>0x2e80?e.h:e.h*.62;r=(e.rot||0)*R,dx=w[0]-e.x1,dy=w[1]-e.y1,lx=dx*Math.cos(r)-dy*Math.sin(r),ly=-dx*Math.sin(r)-dy*Math.cos(r),x0=e.ha==='c'?-tw/2:e.ha==='r'?-tw:0,y0=e.va==='t'?-e.h:e.va==='m'?-e.h/2:0;if(lx>=x0-tol&&lx<=x0+tw+tol&&ly>=y0-tol&&ly<=y0+e.h+tol)d=tol*.2*Math.min(1,Math.hypot((lx-x0-tw/2)/(tw/2+tol),(ly-y0-e.h/2)/(e.h/2+tol)))}
   else if(e.t==='fill'){let ins=false;for(const p of e.rs){const n=p.length/2;for(let i=0,j=n-1;i<n;j=i++){const ax=p[i*2],ay=p[i*2+1],bx=p[j*2],by=p[j*2+1];if((ay>w[1])!==(by>w[1])&&w[0]<(bx-ax)*(w[1]-ay)/(by-ay)+ax)ins=!ins}}if(ins)d=tol*.5;else segsOf(e,(a,b,c,dd)=>{d=Math.min(d,distSeg(w[0],w[1],a,b,c,dd))})}
   else if(e.t==='point'){d=Math.hypot(w[0]-e.x1,w[1]-e.y1)}
   else if(e.t==='duct'){segsOf(e,(a,b,c,dd)=>{d=Math.min(d,distSeg(w[0],w[1],a,b,c,dd))})}
@@ -877,7 +879,8 @@ renderMQ();
 /* ===== 도면 → 발주서 (직관 자동) ===== */
 var ORD={runs:[],on:false,sel:-1};
 const ORD_SZ=/(\d{2,4})\s*[xX×*]\s*(\d{2,4})/;
-function ordSegs(x0,y0,x1,y1){const out=[];query(x0,y0,x1,y1,e=>{if(!isVis(e)||/^JW_발주/.test(e.ly))return;if(e.t==='line'){out.push({a:[e.x1,e.y1],b:[e.x2,e.y2],ly:e.ly,id:e.id})}else if(e.t==='pl'){const p=e.p,n=p.length/2,k=e.cl?n:n-1;for(let i=0;i<k;i++){const j=(i+1)%n;out.push({a:[p[i*2],p[i*2+1]],b:[p[j*2],p[j*2+1]],ly:e.ly,id:e.id+':'+i})}}});
+const ORD_XR=/\$0\$|^XR-|COL(UMN)?$|기둥|건축|GRILLE|그릴/i;
+function ordSegs(x0,y0,x1,y1){const out=[],LY=ORD.ly;query(x0,y0,x1,y1,e=>{if(LY?e.ly!==LY:(!isVis(e)||/^JW_발주/.test(e.ly)||ORD_XR.test(e.ly)))return;if(e.t==='line'){out.push({a:[e.x1,e.y1],b:[e.x2,e.y2],ly:e.ly,id:e.id})}else if(e.t==='pl'){const p=e.p,n=p.length/2,k=e.cl?n:n-1;for(let i=0;i<k;i++){const j=(i+1)%n;out.push({a:[p[i*2],p[i*2+1]],b:[p[j*2],p[j*2+1]],ly:e.ly,id:e.id+':'+i})}}});
  for(const s of out){const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],L=Math.hypot(dx,dy);s.L=L;s.u=L?[dx/L,dy/L]:[1,0]}return out.filter(s=>s.L>1)}
 const ordPar=(u,v,t)=>Math.abs(u[0]*v[1]-u[1]*v[0])<t;
 // 옆선 하나를 같은 줄로 이어 붙여서 [시작,끝] 구하기 (tol = 허용 틈)
@@ -896,7 +899,7 @@ function ordIn(r){const B=ORD.box;if(!B)return true;const m=ordPt(r,(r.t0+r.t1)/
 function ordStd(){const v=$('ordStd').value;return v==='c'?(+$('ordStdC').value||1435):+v}
 function ordCut(L,std){L=Math.round(L/5)*5;let n=Math.floor((L+2)/std),r=L-n*std;if(r<3)r=0;return{L,n,r}}
 function ordFind(){const t0=performance.now();const labels=[];
- for(const e of ents.values()){if(e.t!=='text'||!isVis(e)||/^JW_발주/.test(e.ly))continue;const s=String(e.s).replace(/\s+/g,' ');const m=s.match(ORD_SZ);if(!m||/[ØΦφ]/.test(s))continue;const w=+m[1],h=+m[2];if(w<80||w>6000||h<50||h>4000)continue;
+ for(const e of ents.values()){if(e.t!=='text'||(!ORD.ly&&!isVis(e))||/^JW_발주/.test(e.ly))continue;const s=String(e.s).replace(/\s+/g,' ');const m=s.match(ORD_SZ);if(!m||/[ØΦφ]/.test(s))continue;const w=+m[1],h=+m[2];if(w<80||w>6000||h<50||h>4000)continue;
   const r=(e.rot||0)*R,L=s.length*e.h*.3,dir=[Math.cos(r),-Math.sin(r)];let c=[e.x1+dir[0]*L-Math.sin(r)*e.h*.5,e.y1+dir[1]*L-Math.cos(r)*e.h*.5];if(e.ha==='c')c=[e.x1-Math.sin(r)*e.h*.5,e.y1-Math.cos(r)*e.h*.5];labels.push({c,w,h,ly:e.ly,tid:e.id,s,dir,th:Math.max(450,e.h*3)})}
  const runs=[],side=new Map();let fail=0;
  for(const lb of labels){let pr=null,W=lb.w;for(const[ww,lf,o]of[[lb.w,new Set([lb.ly])],[lb.w,null],[lb.h,new Set([lb.ly])],[lb.h,null],[lb.w,new Set([lb.ly]),1],[lb.w,null,1]]){pr=ordPair(lb.c,ww,lf,o?lb.dir:null,lb.th);if(pr){W=ww;lb.out=!!o;break}}
@@ -937,13 +940,15 @@ function ordCommit(){const std=ordStd(),add=[],circ=$('ordCirc').checked,off=+$(
  commit(add,old,'발주 치수');if(typeof renderLayers==='function')try{renderLayers()}catch(_){}
  msg(`도면에 발주 치수 ${add.filter(e=>e.t==='dim').length}개를 넣었어요 (레이어 JW_발주 · JW_발주치수, Ctrl+Z로 되돌리기)`)}
 function ordText(){return ordRows().map(x=>`${x.w} ${x.h} ${x.len} ${x.q}`).join('\n')}
-function openORD(){$('ord').hidden=false;ORD.on=true;ordRender()}
+function ordLyFill(){const cnt=new Map();for(const e of ents.values()){if(e.t==='line'||e.t==='pl')cnt.set(e.ly,(cnt.get(e.ly)||0)+1)}const sel=$('ordLy'),cur=sel.value;sel.innerHTML='<option value="">자동 (켜진 레이어, 건축·기둥·그릴 제외)</option>'+[...cnt].filter(([l])=>!/^JW_발주/.test(l)).sort((a,b)=>a[0].localeCompare(b[0])).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');sel.value=cur}
+function openORD(){$('ord').hidden=false;ORD.on=true;ordLyFill();ordRender()}
 
 $('ordOpen').onclick=openORD;
 $('ordBox').onclick=()=>{startCmd('ORDBOX')};$('ordAll').onclick=()=>{ORD.box=null;ordRender()};
 $('ordX').onclick=()=>{$('ord').hidden=true;ORD.on=false;reqDraw()};
 $('ordStd').onchange=()=>{$('ordStdC').hidden=$('ordStd').value!=='c';ordRender()};$('ordStdC').oninput=ordRender;$('ordMin').oninput=ordRender;
-$('ordFind').onclick=()=>{$('ordInfo').textContent='찾는 중…';setTimeout(()=>{try{ordFind();ORD.sel=-1;ordRender();msg(`덕트 ${ORD.runs.length}개를 찾았어요`)}catch(e){$('ordInfo').textContent='찾지 못했어요: '+e.message}},30)};
+$('ordLy').onchange=()=>{ORD.ly=$('ordLy').value||null;ORD.runs=[];ordRender()};
+$('ordFind').onclick=()=>{ORD.ly=$('ordLy').value||null;$('ordInfo').textContent='찾는 중…';setTimeout(()=>{try{ordFind();ORD.sel=-1;ordRender();msg(`덕트 ${ORD.runs.length}개를 찾았어요`)}catch(e){$('ordInfo').textContent='찾지 못했어요: '+e.message}},30)};
 $('ordPut').onclick=()=>{if(!ORD.runs.length){msg('먼저 ① 덕트 찾기를 눌러주세요');return}ordCommit();reqDraw()};
 $('ordClr').onclick=()=>{const old=[...ents.values()].filter(e=>/^JW_발주/.test(e.ly));if(!old.length){msg('지울 발주 치수가 없어요');return}commit([],old,'발주 치수 지우기');msg(`발주 치수 ${old.length}개를 지웠어요`);reqDraw()};
 $('ordCopy').onclick=async()=>{const t=ordText();if(!t){msg('발주할 덕트가 없어요');return}try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}msg('복사했어요 → 발주서 메이커 [2. 직관] → "여러 줄 한꺼번에 붙여넣기"에 붙여넣고 [붙여넣은 내용 넣기]');alert('복사했어요!\n\n발주서 메이커 → [2. 직관] 탭 → "여러 줄 한꺼번에 붙여넣기" 칸에 붙여넣고\n[붙여넣은 내용 넣기]를 누르세요.\n\n('+ordRows().length+'줄 · 폭 높이 길이 수량)')};
@@ -1770,7 +1775,7 @@ $('opt').addEventListener('mousedown',e=>{if(e.target.id==='opt'){$('opt').hidde
 stat();renderLayers();renderQty();setPrompt();resize();zoomExt();syncProps();try{if(localStorage.getItem('jwpcSide')==='0')document.body.classList.add('noside')}catch(e){}
 msg('지Woon\'s CAD 준비 완료 — 새 도면이에요. 전에 하던 작업은 파일 → 이전 작업 열기');
 cmdIn.focus();
-window.JW={ORD:()=>ORD,ordFind,S2W,ents,view,sel,hitTest,dim:()=>[SW,SH],PK:()=>PK};
+window.JW={ORD:()=>ORD,ordFind,W2S,S2W,ents,view,sel,hitTest,dim:()=>[SW,SH],PK:()=>PK};
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>

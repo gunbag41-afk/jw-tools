@@ -249,6 +249,7 @@ function core(){
   case'fill':{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const p of e.rs)for(let i=0;i<p.length;i+=2){if(p[i]<a)a=p[i];if(p[i]>c)c=p[i];if(p[i+1]<b)b=p[i+1];if(p[i+1]>d)d=p[i+1]}return[a,b,c,d]}}return[0,0,0,0]}
  function conv(list,tf,out,depth,blocks,inh,inLy,LAY){
   for(let k=0;k<list.length;k++){const r=list[k];const G=gget(r),N=n=>+(G(n)||0);
+   if(G(60)!==undefined&&+G(60)===1)continue;
    let ly=(G(8)||'0').trim();
    let cl;{const la=LAY[ly],tc=G(420);if(tc!==undefined)cl=hexTC(tc);else{const c=G(62)!==undefined?parseInt(G(62),10):256;
     if(c===0)cl=inh;else if(c>0&&c<256)cl=ACI[c]||'#ffffff';else if(ly==='0'&&inh)cl=inh;else cl=la?la.col:'#ffffff'}}
