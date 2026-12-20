@@ -964,14 +964,22 @@ const jwcadImport=(D)=>{try{if(!D||!Array.isArray(D.st))return;const nb=(D.bd||[
  const has=(S.st||[]).length||(S.bd||[]).length;let mode='add';
  if(has){if(confirm(`지운CAD에서 직관 ${ns}줄 · 곡관 ${nb}개가 왔어요.\n\n지금 입력된 직관 ${S.st.length}줄 · 곡관 ${S.bd.length}개가 있어요.\n\n[확인] = 뒤에 이어서 추가\n[취소] = 지우고 바꾸기 선택`))mode='add';else if(confirm('지금 입력된 내용을 지우고 지운CAD 내용으로 바꿀까요?\n\n[취소]를 누르면 가져오지 않아요'))mode='rep';else{toast('가져오지 않았어요');return}}
  snap();if(mode==='rep'){S.st=[];S.bd=[]}
- D.st.forEach(r=>addSt(r.a,r.b,r.len,r.qty,'외','외'));
- D.bd.forEach(p=>{let q={...p};Object.keys(q).forEach(k=>{if(q[k]===''||q[k]==null)delete q[k]});if(q.type==='tee'&&q.side==='왼쪽')q=convTee(q);if(q.type==='reducer'&&q.ecc==='왼쪽 맞춤')q=convRed(q);q.qty=num(q.qty)||1;S.bd.push(q)});
+ D.st.forEach(r=>addSt(r.a,r.b,r.len,r.qty,fv(r.fa),fv(r.fb)));
+ const imgs=[];D.bd.forEach((p,i)=>{let q={...p};if(q._img){const id='j'+Date.now().toString(36)+'_'+i;imgs.push([id,q._img]);q.jwimg=id}delete q._img;Object.keys(q).forEach(k=>{if(q[k]===''||q[k]==null)delete q[k]});if(q.type==='tee'&&q.side==='왼쪽')q=convTee(q);if(q.type==='reducer'&&q.ecc==='왼쪽 맞춤')q=convRed(q);q.qty=num(q.qty)||1;S.bd.push(q)});
  if(D.zone&&!S.info.zone){S.info.zone=D.zone;try{fillInfo()}catch(e){}}
- persist();renderSt();try{renderCards()}catch(e){}toast(`지운CAD에서 직관 ${ns}줄 · 곡관 ${nb}개를 넣었어요`);
+ persist();jwImgPut(imgs).then(()=>{try{renderCards()}catch(e){}});renderSt();try{renderCards()}catch(e){}toast(`지운CAD에서 직관 ${ns}줄 · 곡관 ${nb}개를 넣었어요`);
  setTimeout(()=>alert(`지운CAD에서 가져왔어요!\n\n직관 ${ns}줄 · 곡관 ${nb}개\n\n[2. 직관]과 [3. 곡관] 탭에서 확인하세요.\n(T분기·고바이 숫자는 꼭 한 번 확인해 주세요)`),300)}catch(e){alert('지운CAD 내용을 넣지 못했어요: '+e.message)}};
+const JIDB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{try{const r=indexedDB.open('jwcad-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}};
+const jwImgPut=async L=>{if(!L.length)return;try{const d=await JIDB.open();await new Promise(ok=>{const t=d.transaction('i','readwrite');L.forEach(([k,v])=>t.objectStore('i').put(v,k));t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+const jwImgGet=async k=>{try{const d=await JIDB.open();return await new Promise(ok=>{const r=d.transaction('i').objectStore('i').get(k);r.onsuccess=()=>ok(r.result||'');r.onerror=()=>ok('')})}catch(e){return''}};
+const jwCardFill=()=>{const box=$('#cards');if(!box)return;box.querySelectorAll('.cd').forEach((cd,i)=>{const p=S.bd[i];if(!p||cd.dataset.jw==='1')return;cd.dataset.jw='1';if(!p.jwimg&&!p.jwpos)return;const w=document.createElement('div');w.className='jwbox';w.style.cssText='margin:6px 0 2px';
+  if(p.jwimg){const im=document.createElement('img');im.alt='도면 그림';im.title='누르면 크게 보여요';im.style.cssText='width:100%;max-height:170px;object-fit:contain;background:#0b1a2e;border-radius:6px;cursor:zoom-in;display:block';jwImgGet(p.jwimg).then(u=>{if(u)im.src=u;else im.remove()});im.onclick=()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:9999;cursor:zoom-out';const b=new Image();b.src=im.src;b.style.cssText='max-width:94vw;max-height:90vh;image-rendering:auto;width:min(94vw,1080px)';o.appendChild(b);o.onclick=()=>o.remove();document.body.appendChild(o)};w.appendChild(im)}
+  if(p.jwpos){const bt=document.createElement('button');bt.type='button';bt.textContent='📍 도면에서 보기';bt.style.cssText='margin-top:4px';bt.onclick=()=>{const o=window.opener;if(o&&!o.closed){try{o.postMessage({jwgo:p.jwpos},'*');o.focus();toast('지운CAD에서 그 자리를 보여줘요')}catch(e){toast('지운CAD 창을 찾지 못했어요')}}else toast('지운CAD에서 [④ 메이커로 보내기]로 연 창에서만 돼요')};w.appendChild(bt)}
+  const t=cd.querySelector('.t');cd.insertBefore(w,t||null)})};
+try{new MutationObserver(()=>jwCardFill()).observe($('#cards'),{childList:true});setTimeout(jwCardFill,500)}catch(e){}
 window.addEventListener('message',e=>{const d=e.data;if(d&&d.jwcad&&!window._jwcadGot){window._jwcadGot=1;jwcadImport(d.jwcad)}});
 const jwcadCheck=()=>{if(!/jwcad/.test(location.hash))return;window._jwcadGot=0;let D=null;try{const x=JSON.parse(localStorage.getItem('jwcad-send')||'null');if(x&&Date.now()-x.at<10*60*1000)D=x.data;localStorage.removeItem('jwcad-send')}catch(e){}
- if(D){window._jwcadGot=1;jwcadImport(D)}else if(window.opener){try{window.opener.postMessage('jwcad-ready','*')}catch(e){}}
+ const fb=()=>{if(!window._jwcadGot&&D){window._jwcadGot=1;jwcadImport(D)}};if(window.opener){try{window.opener.postMessage('jwcad-ready','*')}catch(e){}setTimeout(fb,1500)}else fb()
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
 window.addEventListener('load',()=>setTimeout(jwcadCheck,400));window.addEventListener('hashchange',()=>setTimeout(jwcadCheck,100));
 
