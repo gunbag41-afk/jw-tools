@@ -39,7 +39,7 @@ input,select{background:#0b2340;border:1px solid var(--line);border-radius:6px;p
 #prp{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:grid;place-items:center}#prp[hidden]{display:none}#prpBox{width:min(440px,94vw);background:#0b1e36;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px #000a}#prpBody{padding:10px 16px;display:grid;gap:10px}#prpBody label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:14px}#prpBody select,#prpBody input{background:#06142a;border:1px solid var(--line);border-radius:6px;padding:6px}.pi{margin:0;color:var(--mute);font-size:13px;line-height:1.6}.prF{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--line)}.prF .pri{background:var(--acc);color:#0a1f38;font-weight:700;border:0}
 #v3d{position:absolute;inset:0;z-index:8;background:#0b1a2e;outline:0}#v3d[hidden]{display:none}#v3dCv{position:absolute;inset:0}#v3dCv canvas{display:block}#v3dBar{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(6,20,42,.85);border:1px solid var(--line);border-radius:8px;padding:6px 10px}#v3dBar b{color:var(--acc);margin-right:6px}#v3dBar label{display:flex;gap:4px;align-items:center;font-size:13px;margin-left:6px}#v3dMsg{position:absolute;left:12px;bottom:10px;color:var(--mute);font-size:12.5px;background:rgba(6,20,42,.8);padding:4px 8px;border-radius:6px}#v3dHelp{position:absolute;right:12px;bottom:10px;color:var(--mute);font-size:12px}#v3dTip{position:absolute;background:rgba(6,20,42,.95);border:1px solid var(--acc);color:var(--acc);font-size:12.5px;padding:3px 8px;border-radius:5px;pointer-events:none;white-space:nowrap}
 
-#ord{position:fixed;right:12px;top:120px;width:410px;max-height:calc(100vh - 170px);display:flex;flex-direction:column;background:#0b1e36;border:1px solid var(--acc);border-radius:10px;box-shadow:0 12px 40px #000a;z-index:55}#ord[hidden]{display:none}#ord .ordBody{overflow:auto;padding:4px 14px 10px;flex:1}#ord table{width:100%;border-collapse:collapse;font-size:13px}#ord th,#ord td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left}#ord .num{text-align:right}#ord tr[data-i]{cursor:pointer}#ord tr.on{background:#1d3a5e}#ord tr.off{opacity:.45}#ord .warn{color:#ff9100;font-weight:700}#ord .tot td{font-weight:700}#ord button{padding:4px 8px}#ord .empty{color:#8aa;text-align:center}
+#ord .ordTeeT input{background:#06142a;border:1px solid var(--line);border-radius:4px;padding:1px 3px;font-size:12px}#ord .ordTeeT th{font-size:11px;white-space:nowrap}#ord .ordW{margin:0;padding:0 0 0 4px;list-style:none;font-size:12.5px}#ord .ordW li{padding:3px 2px;border-bottom:1px solid var(--line);cursor:pointer}#ord .ordW li.warn{color:#ff8a80}.ordPreG{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 16px}.ordPreG label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}.ordPreG input,.ordPreG select{background:#06142a;border:1px solid var(--line);border-radius:5px;padding:5px 6px;font-size:14px;color:#fff;width:100%;box-sizing:border-box}.ordPreG span{display:flex;gap:4px}#bAng.on{color:#ffd600}#ord{position:fixed;right:12px;top:120px;width:410px;max-height:calc(100vh - 170px);display:flex;flex-direction:column;background:#0b1e36;border:1px solid var(--acc);border-radius:10px;box-shadow:0 12px 40px #000a;z-index:55}#ord[hidden]{display:none}#ord .ordBody{overflow-y:auto;overflow-x:hidden;padding:4px 14px 10px;flex:1}#ord table{table-layout:auto}#ord td,#ord th{white-space:normal;word-break:keep-all}#ordGrip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:ew-resize;z-index:2}#ordGrip:hover,#ordGrip.on{background:linear-gradient(90deg,transparent 3px,var(--acc) 3px,var(--acc) 6px,transparent 6px)}#ord table{width:100%;border-collapse:collapse;font-size:13px}#ord th,#ord td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left}#ord .num{text-align:right}#ord tr[data-i]{cursor:pointer}#ord tr.on{background:#1d3a5e}#ord tr.off{opacity:.45}#ord .warn{color:#ff9100;font-weight:700}#ord .tot td{font-weight:700}#ord button{padding:4px 8px}#ord .empty{color:#8aa;text-align:center}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:grid;place-items:center}.dlg[hidden]{display:none}.dlgBox{display:flex;flex-direction:column;background:#0b1e36;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px #000a;max-height:95vh}
 #qsForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:6px 0}#qsForm fieldset{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:0}#qsForm legend{color:var(--acc);font-size:13px}#qsForm label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin:3px 0}#qsForm input:not([type=checkbox]),#qsForm select{width:96px;background:#06142a;border:1px solid var(--line);border-radius:5px;padding:3px 5px}#qsBox summary{cursor:pointer;color:var(--mute);font-size:13px}
 .qman{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px}.qman input{background:#06142a;border:1px solid var(--line);border-radius:5px;padding:4px 6px}.mqi{display:flex;gap:8px;align-items:center;font-size:13px;padding:2px 0}.mqi span:first-child{flex:1}.mqi button{padding:0 6px}
@@ -98,7 +98,7 @@ input,select{background:#0b2340;border:1px solid var(--line);border-radius:6px;p
 </style>
 <div id="menu" role="menubar"></div><div id="mdrop" hidden role="menu"></div>
 <div id="bar">
- <span class="brand">지Woon's CAD <small style="font-size:11px;color:var(--mute);font-weight:400">v2.3 · 12/17</small></span>
+ <span class="brand">지Woon's CAD <small style="font-size:11px;color:var(--mute);font-weight:400">v2.6 · 12/20</small></span>
  <button class="ib" id="bNew" title="새 도면" aria-label="새 도면"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4"/></svg></button><button class="ib" id="bOpen" title="열기 (Ctrl+O)" aria-label="열기 (Ctrl+O)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h6l2 2h8v9H2z"/></svg></button><button class="ib" id="bSave" title="DXF 저장 (Ctrl+S)" aria-label="DXF 저장 (Ctrl+S)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h11l3 3v11H3z"/><path d="M6 3v5h7V3M6 17v-5h8v5"/></svg></button><span class="sep"></span><button class="ib" data-cmd="L" title="선 (L)" aria-label="선 (L)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4"/><rect x="2.5" y="14.5" width="3" height="3"/><rect x="14.5" y="2.5" width="3" height="3"/></svg></button><button class="ib" data-cmd="PL" title="폴리선 (PL)" aria-label="폴리선 (PL)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l5-9 5 6 6-10"/></svg></button><button class="ib" data-cmd="REC" title="사각형 (REC)" aria-label="사각형 (REC)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="10"/></svg></button><button class="ib" data-cmd="C" title="원 (C)" aria-label="원 (C)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r=".8" fill="currentColor"/></svg></button><button class="ib" data-cmd="T" title="글자 (T)" aria-label="글자 (T)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l5-12 5 12M7 11h6"/></svg></button><button class="ib" data-cmd="DUCT" title="덕트 (DUCT)" aria-label="덕트 (DUCT)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10v11M2 12h5v6"/><path d="M2 9.5h7.5v8.5" stroke-dasharray="2 2"/></svg></button><span class="sep"></span><button class="ib" data-cmd="DLI" title="선형 치수 (DLI)" aria-label="선형 치수 (DLI)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v10M17 5v10M3 10h14"/><path d="M3 10l3-2v4zM17 10l-3-2v4z" fill="currentColor"/></svg></button><button class="ib" data-cmd="DAL" title="정렬 치수 (DAL)" aria-label="정렬 치수 (DAL)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15L15 3M5 17L17 5"/><path d="M4 16l2-4 2 2z" fill="currentColor"/></svg></button><span class="sep"></span><button class="ib" data-cmd="CO" title="복사 (CO)" aria-label="복사 (CO)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9"/><rect x="8" y="8" width="9" height="9"/></svg></button><button class="ib" data-cmd="M" title="이동 (M)" aria-label="이동 (M)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M2 10h16M10 2l-2.5 3M10 2l2.5 3M10 18l-2.5-3M10 18l2.5-3M2 10l3-2.5M2 10l3 2.5M18 10l-3-2.5M18 10l-3 2.5"/></svg></button><button class="ib" data-cmd="O" title="간격띄우기 (O)" aria-label="간격띄우기 (O)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15C5 7 10 4 17 4M3 18C6 10 11 8 17 8"/></svg></button><button class="ib" data-cmd="TR" title="자르기 (TR)" aria-label="자르기 (TR)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v16M2 10h6"/><path d="M12 10h6" stroke-dasharray="2 2"/><path d="M4 4l3 3M7 4L4 7"/></svg></button><button class="ib" data-cmd="EX" title="연장 (EX)" aria-label="연장 (EX)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2v16M2 10h9"/><path d="M11 10h5" stroke-dasharray="2 2"/><path d="M16 10l-3-2.5M16 10l-3 2.5"/></svg></button><button class="ib" data-cmd="E" title="지우기 (E)" aria-label="지우기 (E)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l7-9 6 5-6 7H7z"/><path d="M8 9l5 4M3 18h14"/></svg></button><span class="sep"></span><button class="ib" data-cmd="U" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기 (Ctrl+Z)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5L3 9l4 4"/><path d="M3 9h9a5 5 0 010 10H8"/></svg></button><button class="ib" data-cmd="REDO" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행 (Ctrl+Y)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l4 4-4 4"/><path d="M17 9H8a5 5 0 000 10h4"/></svg></button><button class="ib" data-cmd="Z" title="전체 보기 (Z)" aria-label="전체 보기 (Z)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l6 6M5.5 8h5M8 5.5v5"/></svg></button><span class="sep"></span><button class="ib" data-cmd="OP" title="옵션 (OP)" aria-label="옵션"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.8"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
  <span id="docName">새 도면</span>
 </div>
@@ -226,7 +226,7 @@ tr.tot td{color:var(--acc);font-weight:700}
 #saved{margin-left:auto}
 </style>
 <div id="cmd"><div id="hist"></div><div id="cmdRow"><span id="prompt">명령:</span><input id="cmdIn" autocomplete="off" spellcheck="false" aria-label="명령 입력"></div></div>
-<div id="status"><span id="coord">0, 0</span><button id="bSnap">스냅 F3</button><button id="bOrtho">직교 F8</button><button id="bGrid">모눈 F7</button><button id="bGSnap">모눈스냅 F9</button><button id="bDyn" class="on">동적 입력 F12</button><button id="bLw">선굵기 표시</button><span id="selInfo"></span><span id="saved"></span></div>
+<div id="status"><span id="coord">0, 0</span><button id="bSnap">스냅 F3</button><button id="bOrtho">직교 F8</button><button id="bAng" title="십자선·직교 방향 돌리기 (SNAPANG) — 눌러서 각도 입력">각도 0°</button><button id="bGrid">모눈 F7</button><button id="bGSnap">모눈스냅 F9</button><button id="bDyn" class="on">동적 입력 F12</button><button id="bLw">선굵기 표시</button><span id="selInfo"></span><span id="saved"></span></div>
 <input id="file" type="file" accept=".dxf,.DXF,.dwg,.DWG" hidden>
 <style>
 #opt{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:grid;place-items:center}
@@ -257,7 +257,7 @@ tr.tot td{color:var(--acc);font-weight:700}
 
 <div id="about" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:62;display:grid;place-items:center" onclick="if(event.target===this)this.hidden=true"><div role="dialog" aria-label="지운CAD 정보" style="width:min(420px,92vw);background:#fff;color:#1b2430;border-radius:10px;padding:22px;font-size:14px;line-height:1.6">
 <div style="font-size:22px;font-weight:700;color:#0a1f38">지Woon's CAD <span style="color:#c99a00">PC</span></div>
-<div style="color:#5b6878">덕트·설비 현장 실무용 2D 도면 프로그램 · 버전 2.3 (2026-12-17)</div>
+<div style="color:#5b6878">덕트·설비 현장 실무용 2D 도면 프로그램 · 버전 2.6 (2026-12-20)</div>
 <p style="margin:14px 0 6px">© 2026 박지운 (JW툴툴박스). 모든 권리 보유.</p>
 <p style="margin:0 0 6px;color:#5b6878;font-size:12.5px">이 프로그램의 코드, 화면, 아이콘은 지운CAD에서 직접 만든 것입니다. 다른 회사 프로그램의 코드나 자료를 쓰지 않았습니다.</p>
 <p style="margin:0 0 6px;color:#5b6878;font-size:12.5px">DXF 파일 형식과 .pgp 단축키 파일을 읽고 쓸 수 있으며, 다른 캐드 회사와 제휴하거나 승인받은 제품이 아닙니다. 각 상표는 해당 회사의 소유입니다.</p>
@@ -272,15 +272,36 @@ tr.tot td{color:var(--acc);font-weight:700}
  <div class="lmF">이름을 두 번 누르면 현재 레이어가 돼요 · 바꾼 내용은 U로 되돌릴 수 있어요</div>
 </div></div>
 <div id="prp" hidden><div id="prpBox" role="dialog" aria-label="속성"><div class="lmH"><b>속성</b><span style="flex:1"></span><button id="prpX">✕</button></div><div id="prpBody"></div><div class="prF"><button id="prpOk" class="pri">적용</button><button id="prpNo">취소</button></div></div></div>
-<div id="ord" hidden><div class="lmH" id="ordHead"><b>📐 도면 → 발주서 (직관)</b><span class="sp" style="flex:1"></span><button id="ordX" title="닫기">✕</button></div>
+<div id="ord" hidden><div id="ordGrip" title="끌어서 창 넓이 바꾸기"></div><div class="lmH" id="ordHead"><b>📐 도면 → 발주서 (직관)</b><span class="sp" style="flex:1"></span><button id="ordX" title="닫기">✕</button></div>
+ <div class="lmT"><button id="ordFind" class="pri" title="누르면 길이 고르는 창이 먼저 떠요">① 덕트 찾기</button><button id="ordPut">② 도면에 치수 넣기</button><button id="ordCopy">③ 직관만 복사</button><button id="ordSend" class="pri" title="덕트 발주 메이커를 열고 직관·곡관을 자동으로 채워요">④ 메이커로 보내기</button></div>
+ <div class="lmT"><button id="ordUndo" title="체크·방향·고친 길이·도면에 넣은 치수를 한 단계 되돌려요">↶ 실행취소</button><button id="ordRedo">↷ 다시 실행</button><button id="ordReset" title="찾은 결과를 모두 지우고 처음으로">⟲ 처음으로</button></div>
+ <details id="ordSet"><summary class="note" style="cursor:pointer;padding:4px 14px">길이 설정 (찾기 전에 고르는 창과 같아요)</summary>
  <div class="lmT"><label>직관 길이 <select id="ordStd"><option value="1435">1435</option><option value="1440">1440</option><option value="c">직접</option></select></label><input id="ordStdC" type="number" value="1435" style="width:70px" hidden><label title="이보다 짧은 단관은 ⚠ 표시">짧은 단관 경고 <input id="ordMin" type="number" value="200" style="width:60px"></label></div>
+ <div class="lmT" style="font-size:12px"><label>캡 끝 <input id="ordCap" type="number" value="1450" style="width:62px"></label><label>T분기 <input id="ordTee" type="number" value="1405" style="width:62px"></label><label title="분기 폭 + 시보리가 T분기 길이보다 크면 T분기를 늘려요">시보리 <input id="ordSib" type="number" value="150" style="width:52px"></label><label title="T분기를 늘릴 때 올림 단위">늘림 단위 <select id="ordUnit"><option>50</option><option>100</option></select></label></div>
+ <div class="lmT" style="font-size:12px"><label>댐퍼 <input id="ordDmp" type="number" value="200" style="width:52px"></label><label>SMD <input id="ordSmd" type="number" value="170" style="width:52px"></label><label title="0이면 도면에 그려진 길이 그대로">고바이 기장 <input id="ordGob" type="number" value="650" style="width:62px"></label><label title="고바이 앞 단관이 1435보다 이만큼 이하로 모자라면 1435로 밀고 고바이를 뒤로 보냄">1435로 밀기 <input id="ordPush" type="number" value="100" style="width:56px">mm 이하</label></div></details>
  <div class="lmT"><label title="덕트 선이 그려진 레이어 하나만 골라서 찾기. 사이즈 글자는 다른 레이어에 있어도 찾아요.">덕트 레이어 <select id="ordLy" style="max-width:250px"><option value="">자동 (켜진 레이어, 건축·기둥·그릴 제외)</option></select></label></div>
- <div class="lmT"><button id="ordFind" class="pri">① 덕트 찾기</button><button id="ordPut">② 도면에 치수 넣기</button><button id="ordCopy">③ 발주서 메이커로 복사</button></div>
  <div class="lmT" style="font-size:12px"><label><input type="checkbox" id="ordCirc" checked> 조각마다 동그라미</label><label>치수 띄우기 <input id="ordOff" type="number" value="250" style="width:60px">mm</label><button id="ordBox">영역 지정</button><button id="ordAll">전체</button><button id="ordClr" title="JW_발주 레이어에 넣은 것 지우기">넣은 치수 지우기</button></div>
  <div class="note" id="ordInfo" style="padding:6px 14px"></div>
- <div class="ordBody"><table><thead><tr><th></th><th>#</th><th>사이즈</th><th class="num">길이</th><th class="num">직관</th><th class="num">단관</th><th></th></tr></thead><tbody id="ordList"></tbody></table>
- <h4 style="margin:10px 0 4px">발주 수량 (사이즈·길이별)</h4><table><thead><tr><th>사이즈</th><th class="num">길이</th><th class="num">수량</th></tr></thead><tbody id="ordSum"></tbody></table>
- <p class="note">줄을 누르면 도면에서 그 덕트로 이동해요. 체크를 끄면 발주에서 빠져요. ⇄ 는 1435를 반대쪽 끝부터 자르기.<br>노란 선 = 자르는 곳, 주황 숫자 = 짧은 단관.</p></div></div>
+ <div class="ordBody"><table><thead><tr><th></th><th>#</th><th>사이즈</th><th class="num">길이</th><th class="num">직관</th><th class="num">단관</th><th>부속</th><th></th></tr></thead><tbody id="ordList"></tbody></table>
+ <h4 style="margin:10px 0 4px">직관 발주 수량 (사이즈·길이별)</h4><table><thead><tr><th>사이즈</th><th class="num">길이</th><th class="num">수량</th></tr></thead><tbody id="ordSum"></tbody></table>
+ <h4 style="margin:10px 0 4px">부속 (T분기 · 고바이 · 댐퍼 · 레듀셔 · 구찌 · 엘보) — 메이커 곡관 탭에 입력</h4><table><thead><tr><th>종류</th><th>사이즈</th><th class="num">길이</th><th>비고</th><th class="num">수량</th></tr></thead><tbody id="ordFit"></tbody></table>
+ <h4 style="margin:10px 0 4px">분기(T) — 메이커 [분기(T)] 칸에 넣을 숫자 <span id="ordTeeN" class="note"></span></h4><p class="note" style="margin:0 0 4px">메이커 칸 순서 그대로예요. 틀린 칸은 여기서 고치면 돼요 · # 누르면 도면에서 보여줘요</p><div style="overflow-x:auto"><table class="ordTeeT"><thead><tr><th></th><th>본관 폭</th><th>본관 높이</th><th>본관 길이</th><th>분기 방향</th><th>분기까지 거리</th><th>분기 폭</th><th>분기 높이</th><th>수평</th><th>왼쪽 분기까지</th><th>왼쪽 분기 폭</th><th>왼쪽 분기 높이</th><th>위쪽</th></tr></thead><tbody id="ordTeeB"></tbody></table></div>
+ <h4 style="margin:10px 0 4px">⚠ 확인할 곳 <span id="ordWarnN" class="note"></span></h4><ul id="ordWarn" class="ordW"></ul>
+ <p class="note">줄을 누르면 도면에서 그 덕트로 이동해요. 체크를 끄면 발주에서 빠져요. ⇄ 는 1435를 반대쪽 끝부터 자르기 (막힌 끝·캡이 있으면 캡 쪽부터 자동).<br>노란 선 = 자르는 곳, 주황 숫자 = 짧은 단관, 흰 숫자 = 손으로 고친 조각.<br><b>조각 숫자를 더블클릭</b>하면 길이·종류를 고칠 수 있어요 (바로 옆 조각만 늘거나 줄어요).</p></div></div>
+<div id="ordPre" class="dlg" hidden><div class="dlgBox" style="width:min(470px,95vw)"><div class="lmH"><b>📐 덕트 찾기 — 길이 정하기</b><span style="flex:1"></span><button id="ordPreX">✕</button></div>
+ <div class="ordPreG">
+  <label>직관 길이<span><select id="p_ordStd"><option value="1435">1435</option><option value="1440">1440</option><option value="c">직접 입력</option></select><input id="p_ordStdC" type="number" value="1435" hidden></span></label>
+  <label>캡 끝 (막힌 끝)<input id="p_ordCap" type="number"></label>
+  <label>T분기 (본관 길이)<input id="p_ordTee" type="number"></label>
+  <label title="분기 폭 + 시보리가 T분기보다 크면 T분기를 늘려요">시보리 구간<input id="p_ordSib" type="number"></label>
+  <label title="T분기를 늘릴 때 올림 단위">T분기 늘림 단위<select id="p_ordUnit"><option>50</option><option>100</option></select></label>
+  <label title="0이면 도면에 그려진 길이 그대로">고바이 기장<input id="p_ordGob" type="number"></label>
+  <label title="고바이 앞 단관이 직관보다 이만큼 이하로 모자라면 직관으로 밀어요">직관으로 밀기 (이하)<input id="p_ordPush" type="number"></label>
+  <label>댐퍼<input id="p_ordDmp" type="number"></label>
+  <label>SMD<input id="p_ordSmd" type="number"></label>
+  <label title="이보다 짧은 단관은 ⚠ 표시">짧은 단관 경고<input id="p_ordMin" type="number"></label>
+ </div><p class="note" style="padding:0 16px">고른 값은 기억해 둬요 · 남는 길이는 단관 하나로 합쳐요 · 구찌는 길이를 적지 않아요</p>
+ <div class="prF"><button id="ordPreGo" class="pri">이 길이로 찾기</button><button id="ordPreNo">취소</button></div></div></div>
 <div id="qto" class="dlg" hidden><div class="dlgBox" style="width:min(980px,97vw);height:min(760px,94vh)"><div class="lmH"><b>덕트 물량 산출 · 발주서</b><span id="qtoMsg"></span><button id="qtoX">✕</button></div>
  <div class="lmT"><label><input type="checkbox" id="qtoRec" checked> 가져온 도면 덕트 인식</label><label><input type="checkbox" id="qtoDed" checked> 엘보·레듀샤 길이 빼기</label><label><input type="checkbox" id="qtoWoolMain"> 보온은 메인만(분기 제외)</label><label><input type="checkbox" id="qtoShow"> 도면에 표시</label><span class="sp"></span><button id="qtoBoxB">영역 지정</button><button id="qtoAll">전체</button><button id="qtoRun">다시 계산</button><button id="qtoXlsx" class="pri">엑셀 발주서 저장</button></div>
  <div class="lmT" id="qtoLays" style="font-size:13px"></div>
@@ -306,7 +327,7 @@ tr.tot td{color:var(--acc);font-weight:700}
 <style>#alBody td{padding:3px 6px;border-bottom:1px solid #e1e6ec;color:#1b2430}#alBody input{width:100%;background:#fff;color:#1b2430;border:1px solid #c8d0da;font:13px "IBM Plex Mono",monospace;text-transform:uppercase}#alBody tr.dup input{border-color:#b3261e;background:#fdecea}</style>
 <div id="opt" hidden><div id="optBox" role="dialog" aria-label="옵션">
  <div class="hd"><span>옵션</span><button id="optX" aria-label="닫기">✕</button></div>
- <div id="optTabs"><button data-o="draft" class="on">제도</button><button data-o="disp">화면표시</button><button data-o="selp">선택</button><button data-o="user">사용자 기본 설정</button></div>
+ <div id="optTabs"><button data-o="draft" class="on">제도</button><button data-o="disp">화면표시</button><button data-o="selp">선택</button><button data-o="dims">치수 스타일</button><button data-o="user">사용자 기본 설정</button></div>
  <div class="opane" id="o-draft">
   <fieldset><legend>AutoSnap 설정</legend>
    <label><input type="checkbox" data-k="marker">표식기(M)</label>
@@ -321,6 +342,18 @@ tr.tot td{color:var(--acc);font-weight:700}
  <div class="opane" id="o-disp" hidden>
   <fieldset><legend>색상</legend><label>도면 배경색 <input type="color" data-k="bg"></label><label>십자선 색 <input type="color" data-k="crossColor"></label><label>선택 강조 색 <input type="color" data-k="selColor"></label></fieldset>
   <fieldset><legend>십자선 크기</legend><div class="row2"><input type="range" min="2" max="100" data-k="crossPct"><span id="crossV"></span></div><p class="onote">100이면 화면 끝까지 이어져요.</p></fieldset>
+ </div>
+ <div class="opane" id="o-dims" hidden>
+  <fieldset><legend>미리보기</legend><svg id="dimPv" viewBox="0 0 320 130" style="width:100%;max-width:420px;background:var(--bg,#0b1a2e);border-radius:6px"></svg></fieldset>
+  <fieldset><legend>화살표 (치수선 끝 표시)</legend>
+   <label>모양 <select data-k="dimArrow" style="min-width:150px"><option value="0">／ 사선(틱)</option><option value="1">◀ 화살표</option><option value="2">● 점</option><option value="3">없음</option></select></label>
+   <label>크기 <input type="number" min="0" step="10" data-k="dimAsz" style="width:90px"> mm <span class="onote">0 = 자동 (치수 글자 높이에 맞춤)</span></label></fieldset>
+  <fieldset><legend>치수보조선 (세로로 내려오는 선)</legend>
+   <label>원점에서 띄우기 <input type="number" min="0" step="10" data-k="dimExo" style="width:90px"> mm <span class="onote">덕트 선과 보조선 사이 간격</span></label>
+   <label>치수선 위로 넘기기 <input type="number" min="0" step="10" data-k="dimExe" style="width:90px"> mm <span class="onote">보조선이 치수선을 지나 더 나가는 길이</span></label></fieldset>
+  <fieldset><legend>치수선</legend>
+   <label>보조선 밖으로 넘기기 <input type="number" min="0" step="10" data-k="dimDle" style="width:90px"> mm <span class="onote">사선·없음일 때만</span></label></fieldset>
+  <p class="onote">값을 바꾸고 [적용]을 누르면 도면의 모든 치수가 이 모양으로 바뀌어요. DXF로 저장할 때도 이 모양 그대로 저장돼요.</p>
  </div>
  <div class="opane" id="o-selp" hidden>
   <fieldset><legend>선택 상자 크기(P)</legend><div class="row2"><div class="pv"><b></b><em id="pvPb"></em></div><input type="range" min="2" max="20" data-k="pickbox"></div><p class="onote">객체를 클릭해서 선택할 때 잡히는 범위예요.</p></fieldset>
@@ -410,6 +443,7 @@ function core(){
   case'pl':{let a=1/0,b=1/0,c=-1/0,d=-1/0;const p=e.p;for(let i=0;i<p.length;i+=2){if(p[i]<a)a=p[i];if(p[i]>c)c=p[i];if(p[i+1]<b)b=p[i+1];if(p[i+1]>d)d=p[i+1]}return[a,b,c,d]}
   case'text':{const L=e.s.length*e.h*.75+e.h;return[e.x1-L,e.y1-L,e.x1+L,e.y1+L]}
   case'fill':{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const p of e.rs)for(let i=0;i<p.length;i+=2){if(p[i]<a)a=p[i];if(p[i]>c)c=p[i];if(p[i+1]<b)b=p[i+1];if(p[i+1]>d)d=p[i+1]}return[a,b,c,d]}}return[0,0,0,0]}
+ conv.bi=0;
  function conv(list,tf,out,depth,blocks,inh,inLy,LAY){
   for(let k=0;k<list.length;k++){const r=list[k];const G=gget(r),N=n=>+(G(n)||0);
    if(G(60)!==undefined&&+G(60)===1)continue;
@@ -443,7 +477,7 @@ function core(){
    case'SOLID':case'TRACE':case'3DFACE':{const P=[tf(N(10),N(20)),tf(N(11),N(21)),tf(N(12),N(22)),tf(N(13),N(23))];const ord=r.type==='3DFACE'?[0,1,2,3]:[0,1,3,2];const ring=[];for(const i of ord){const q=P[i];if(!ring.length||Math.hypot(q[0]-ring[ring.length-2],q[1]-ring[ring.length-1])>1e-9)ring.push(q[0],q[1])}if(ring.length>=6){if(r.type==='3DFACE')out.push({t:'pl',p:ring,cl:1});else out.push({t:'fill',rs:[ring]})}break}
    case'HATCH':{const h=hatchOut(r.g,tf);if(h)out.push(...h);break}
    case'INSERT':{if(depth>6)break;const b=blocks[G(2)];if(!b)break;const ix=N(10),iy=N(20),sx=G(41)!==undefined?N(41):1,sy=G(42)!==undefined?N(42):1,ro=N(50)*R,cs=Math.cos(ro),sn=Math.sin(ro);
-    const t2=(x,y)=>{x=(x-b.bx)*sx;y=(y-b.by)*sy;return tf(x*cs-y*sn+ix,x*sn+y*cs+iy)};t2.k=tf.k*Math.abs(sx);t2.rot=tf.rot+N(50);conv(b.ents,t2,out,depth+1,blocks,cl,ly,LAY);break}
+    const t2=(x,y)=>{x=(x-b.bx)*sx;y=(y-b.by)*sy;return tf(x*cs-y*sn+ix,x*sn+y*cs+iy)};t2.k=tf.k*Math.abs(sx);t2.rot=tf.rot+N(50);const s0=out.length,bn=(G(2)||'').trim(),bi=++conv.bi;conv(b.ents,t2,out,depth+1,blocks,cl,ly,LAY);for(let q=s0;q<out.length;q++)if(out[q].bn===undefined){out[q].bn=bn;out[q].bi=bi}break}
    case'DIMENSION':{if(depth>6)break;const b=blocks[G(2)];if(!b)break;conv(b.ents,tf,out,depth+1,blocks,cl,ly,LAY);break}
    }
    for(let q=st;q<out.length;q++){const o=out[q];if(o.col===undefined)o.col=cl;if(o.ly===undefined)o.ly=ly}}}
@@ -465,7 +499,7 @@ const ICO={"new": "<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"
 const $=id=>document.getElementById(id);
 const R=Math.PI/180;
 const cv=$('cv'),cx=cv.getContext('2d');
-const OPT_DEF={marker:true,magnet:true,snapTip:true,markerSize:7,markerColor:'#ffd23f',aperture:14,osEnd:true,osMid:true,osCen:true,osInt:true,osNear:true,bg:'#0b1a2e',crossPct:6,crossColor:'#ffffff',pickbox:6,selColor:'#ffd23f',rightEnter:true,wheel:1.2,autoSave:true};
+const OPT_DEF={marker:true,magnet:true,snapTip:true,markerSize:7,markerColor:'#ffd23f',aperture:14,osEnd:true,osMid:true,osCen:true,osInt:true,osNear:true,bg:'#0b1a2e',crossPct:6,crossColor:'#ffffff',pickbox:6,selColor:'#ffd23f',rightEnter:true,wheel:1.2,autoSave:true,dimArrow:0,dimAsz:0,dimExo:0,dimExe:0,dimDle:0};
 let OPT={...OPT_DEF};try{Object.assign(OPT,JSON.parse(localStorage.getItem('jwpcOpts')||'{}'))}catch(e){}
 let BG=OPT.bg;
 let DPR=1,SW=0,SH=0;
@@ -494,6 +528,14 @@ function bbox(e){switch(e.t){
  case'fill':{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const p of e.rs)for(let i=0;i<p.length;i+=2){if(p[i]<a)a=p[i];if(p[i]>c)c=p[i];if(p[i+1]<b)b=p[i+1];if(p[i+1]>d)d=p[i+1]}return[a,b,c,d]}
  case'dim':{const g=dimGeom(e);return[Math.min(e.x1,e.x2,g.a[0],g.b[0])-e.th,Math.min(e.y1,e.y2,g.a[1],g.b[1])-e.th*2,Math.max(e.x1,e.x2,g.a[0],g.b[0])+e.th,Math.max(e.y1,e.y2,g.a[1],g.b[1])+e.th]}}
  return[0,0,0,0]}
+function dimParts(e){const g=dimGeom(e),A=g.a,B=g.b;let ux=B[0]-A[0],uy=B[1]-A[1];const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;const nx=-uy,ny=ux;
+ const typ=+OPT.dimArrow||0,asz=+OPT.dimAsz>0?+OPT.dimAsz:e.th*.8,exo=Math.max(0,+OPT.dimExo||0),exe=Math.max(0,+OPT.dimExe||0),dle=(typ===0||typ===3)?Math.max(0,+OPT.dimDle||0):0;
+ const lines=[],tris=[],dots=[];for(const[O,G]of[[[e.x1,e.y1],A],[[e.x2,e.y2],B]]){const dx=G[0]-O[0],dy=G[1]-O[1],d=Math.hypot(dx,dy);if(d<1e-6){continue}const qx=dx/d,qy=dy/d,st=Math.min(exo,d);lines.push([O[0]+qx*st,O[1]+qy*st,G[0]+qx*exe,G[1]+qy*exe])}
+ lines.push([A[0]-ux*dle,A[1]-uy*dle,B[0]+ux*dle,B[1]+uy*dle]);
+ if(typ===0){const tx=(ux-nx)/Math.SQRT2,ty=(uy-ny)/Math.SQRT2,h=asz*.7;for(const P of[A,B])lines.push([P[0]-tx*h,P[1]-ty*h,P[0]+tx*h,P[1]+ty*h])}
+ else if(typ===1){const w=asz/6;for(const[P,sg]of[[A,1],[B,-1]]){const bx=P[0]+ux*asz*sg,by=P[1]+uy*asz*sg;tris.push([P[0],P[1],bx+nx*w,by+ny*w,bx-nx*w,by-ny*w])}}
+ else if(typ===2){for(const P of[A,B])dots.push([P[0],P[1],asz/4])}
+ return{g,lines,tris,dots}}
 function dimGeom(e){let a,b,v;if(e.dir==='h'){a=[e.x1,e.py];b=[e.x2,e.py];v=Math.abs(e.x2-e.x1)}else if(e.dir==='v'){a=[e.px,e.y1];b=[e.px,e.y2];v=Math.abs(e.y2-e.y1)}
  else{const dx=e.x2-e.x1,dy=e.y2-e.y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,d=(e.px-e.x1)*nx+(e.py-e.y1)*ny;a=[e.x1+nx*d,e.y1+ny*d];b=[e.x2+nx*d,e.y2+ny*d];v=L}
  return{a,b,v}}
@@ -542,8 +584,8 @@ function drawFill(c,e,s,ox,oy,col){c.save();c.beginPath();for(const p of e.rs){c
 function drawSpecial(c,e,s,ox,oy,col,hi){
  if(e.t==='text'){const px=e.h*s;if(px<3)return;c.save();c.translate(e.x1*s+ox,e.y1*s+oy);if(e.rot)c.rotate(-e.rot*R);c.font=`${px}px "IBM Plex Sans KR",sans-serif`;c.fillStyle=col;c.textAlign=e.ha==='c'?'center':e.ha==='r'?'right':'left';c.textBaseline=e.va==='t'?'top':e.va==='m'?'middle':e.va==='b'?'bottom':'alphabetic';c.fillText(e.s,0,0);c.restore();return}
  if(e.t==='dim'){const g=dimGeom(e),P=(x,y)=>[x*s+ox,y*s+oy];c.strokeStyle=col;c.lineWidth=hi?2:1;c.beginPath();
-  const[a1,a2]=P(e.x1,e.y1),[b1,b2]=P(e.x2,e.y2),[ga1,ga2]=P(...g.a),[gb1,gb2]=P(...g.b);c.moveTo(a1,a2);c.lineTo(ga1,ga2);c.moveTo(b1,b2);c.lineTo(gb1,gb2);c.moveTo(ga1,ga2);c.lineTo(gb1,gb2);
-  const t=Math.max(3,e.th*.4*s);[[ga1,ga2],[gb1,gb2]].forEach(([x,y])=>{c.moveTo(x-t,y+t);c.lineTo(x+t,y-t)});c.stroke();
+  const[ga1,ga2]=P(...g.a),[gb1,gb2]=P(...g.b),DP=dimParts(e);for(const q of DP.lines){c.moveTo(...P(q[0],q[1]));c.lineTo(...P(q[2],q[3]))}c.stroke();
+  if(DP.tris.length||DP.dots.length){c.fillStyle=col;c.beginPath();for(const q of DP.tris){c.moveTo(...P(q[0],q[1]));c.lineTo(...P(q[2],q[3]));c.lineTo(...P(q[4],q[5]));c.closePath()}for(const q of DP.dots){const[x,y]=P(q[0],q[1]);c.moveTo(x+Math.max(1.5,q[2]*s),y);c.arc(x,y,Math.max(1.5,q[2]*s),0,Math.PI*2)}c.fill()}
   const px=e.th*s;if(px>=4){let ang=Math.atan2(gb2-ga2,gb1-ga1);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;c.save();c.translate((ga1+gb1)/2,(ga2+gb2)/2);c.rotate(ang);c.font=`${px}px "IBM Plex Sans KR",sans-serif`;c.textAlign='center';c.textBaseline='bottom';c.fillStyle=col;c.fillText(String(Math.round(g.v)),0,-px*.25);c.restore()}return}
  if(e.t==='duct'){const[L,Rr]=ductSides(e);c.strokeStyle=col;c.lineWidth=hi?2:1.2;c.beginPath();[L,Rr].forEach(q=>{c.moveTo(q[0]*s+ox,q[1]*s+oy);for(let j=2;j<q.length;j+=2)c.lineTo(q[j]*s+ox,q[j+1]*s+oy)});
   const n=L.length;c.moveTo(L[0]*s+ox,L[1]*s+oy);c.lineTo(Rr[0]*s+ox,Rr[1]*s+oy);c.moveTo(L[n-2]*s+ox,L[n-1]*s+oy);c.lineTo(Rr[n-2]*s+ox,Rr[n-1]*s+oy);c.stroke();
@@ -590,11 +632,14 @@ function draw0(fromCache){cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle=BG;cx.fi
   if(snap.k==='end')cx.rect(a-r,b-r,r*2,r*2);else if(snap.k==='mid'){cx.moveTo(a,b-r);cx.lineTo(a+r,b+r);cx.lineTo(a-r,b+r);cx.closePath()}else if(snap.k==='cen')cx.arc(a,b,r,0,7);else if(snap.k==='int'){cx.moveTo(a-r,b-r);cx.lineTo(a+r,b+r);cx.moveTo(a+r,b-r);cx.lineTo(a-r,b+r)}else{cx.moveTo(a-r,b-r);cx.lineTo(a+r,b-r);cx.lineTo(a-r,b+r);cx.lineTo(a+r,b+r);cx.closePath()}cx.stroke();
   if(OPT.snapTip){cx.font='12px "IBM Plex Sans KR",sans-serif';cx.fillStyle=OPT.markerColor;cx.fillText({end:'끝점',mid:'중간점',cen:'중심',int:'교차점',near:'근처점'}[snap.k],a+r+4,b-r-4)}}
  // 십자선
- if(mouseS){let[a,b]=mouseS;if(OPT.magnet&&snap){[a,b]=W2S(snap.p[0],snap.p[1])}a=Math.round(a);b=Math.round(b);const h=OPT.crossPct>=100?Math.max(SW,SH)*2:Math.max(SW,SH)*OPT.crossPct/200;cx.strokeStyle=OPT.crossColor;cx.globalAlpha=.8;cx.lineWidth=1;cx.beginPath();cx.moveTo(a-h,b+.5);cx.lineTo(a+h,b+.5);cx.moveTo(a+.5,b-h);cx.lineTo(a+.5,b+h);cx.stroke();const pb=OPT.pickbox;if(!cmd||cmd.selecting||cmd.pick){cx.strokeRect(a-pb+.5,b-pb+.5,pb*2,pb*2)}else{const ap=OPT.aperture;cx.setLineDash([2,2]);cx.globalAlpha=.35;cx.strokeRect(a-ap+.5,b-ap+.5,ap*2,ap*2);cx.setLineDash([])}cx.globalAlpha=1}
+ if(mouseS){let[a,b]=mouseS;if(OPT.magnet&&snap){[a,b]=W2S(snap.p[0],snap.p[1])}a=Math.round(a);b=Math.round(b);const h=OPT.crossPct>=100?Math.max(SW,SH)*2:Math.max(SW,SH)*OPT.crossPct/200;cx.strokeStyle=OPT.crossColor;cx.globalAlpha=.8;cx.lineWidth=1;cx.beginPath();if(snapAng){const[ax,ay]=angAx();cx.moveTo(a-ax[0]*h,b-ax[1]*h);cx.lineTo(a+ax[0]*h,b+ax[1]*h);cx.moveTo(a-ay[0]*h,b-ay[1]*h);cx.lineTo(a+ay[0]*h,b+ay[1]*h)}else{cx.moveTo(a-h,b+.5);cx.lineTo(a+h,b+.5);cx.moveTo(a+.5,b-h);cx.lineTo(a+.5,b+h)}cx.stroke();const pb=OPT.pickbox;if(!cmd||cmd.selecting||cmd.pick){cx.strokeRect(a-pb+.5,b-pb+.5,pb*2,pb*2)}else{const ap=OPT.aperture;cx.setLineDash([2,2]);cx.globalAlpha=.35;cx.strokeRect(a-ap+.5,b-ap+.5,ap*2,ap*2);cx.setLineDash([])}cx.globalAlpha=1}
 }
 
 /* ===== 스냅 ===== */
-let osnap=true,ortho=false,snap=null;
+let osnap=true,ortho=false,snap=null;let snapAng=0;try{snapAng=+localStorage.getItem('jwSnapAng')||0}catch(e){}
+function angAx(){const a=snapAng*R;return[[Math.cos(a),-Math.sin(a)],[Math.sin(a),Math.cos(a)]]}
+function angOrtho(b,w){const[ax,ay]=angAx(),d=[w[0]-b[0],w[1]-b[1]],p=d[0]*ax[0]+d[1]*ax[1],q=d[0]*ay[0]+d[1]*ay[1];return Math.abs(p)>=Math.abs(q)?[b[0]+ax[0]*p,b[1]+ax[1]*p]:[b[0]+ay[0]*q,b[1]+ay[1]*q]}
+function setAng(v){v=Math.round(((v%180)+180)%180*100)/100;if(v>=179.995)v=0;snapAng=v;try{localStorage.setItem('jwSnapAng',v)}catch(e){}stat();reqDraw();msg(v?`방향을 ${v}° 돌렸어요 — 십자선·직교(F8)·모눈 스냅이 이 각도를 따라가요 (0 입력하면 원래대로)`:'방향을 원래대로(0°) 돌렸어요')}
 function segsOf(e,fn){switch(e.t){case'line':fn(e.x1,e.y1,e.x2,e.y2);break;case'pl':case'duct':{const p=e.p;for(let i=2;i<p.length;i+=2)fn(p[i-2],p[i-1],p[i],p[i+1]);if(e.cl&&p.length>4)fn(p[p.length-2],p[p.length-1],p[0],p[1]);if(e.t==='duct'){const[L,Rr]=ductSides(e);for(const q of[L,Rr])for(let i=2;i<q.length;i+=2)fn(q[i-2],q[i-1],q[i],q[i+1])}break}
  case'dim':{const g=dimGeom(e);fn(g.a[0],g.a[1],g.b[0],g.b[1]);break}
  case'fill':{for(const p of e.rs){for(let i=2;i<p.length;i+=2)fn(p[i-2],p[i-1],p[i],p[i+1]);fn(p[p.length-2],p[p.length-1],p[0],p[1])}break}}}
@@ -618,12 +663,12 @@ function segCirc(a,b,c,d,e){const dx=c-a,dy=d-b,fx=a-e.x1,fy=b-e.y1,A=dx*dx+dy*d
 /* ===== 입력: 점 구하기 ===== */
 let mouseS=null,mouseW=null,curPt=null,win=null;
 function pointAt(sp){let w=S2W(...sp);snap=null;if(osnap&&cmd&&!cmd.selecting&&!cmd.pick){const s=findSnap(sp,cmd.skip);if(s){snap=s;w=s.p.slice()}}
- if(gridSnap&&!snap&&cmd&&!cmd.selecting){w=[Math.round(w[0]/gridSp)*gridSp,Math.round(w[1]/gridSp)*gridSp]}
- if(ortho&&cmd&&cmd.base&&!snap){const b=cmd.base;if(Math.abs(w[0]-b[0])>Math.abs(w[1]-b[1]))w[1]=b[1];else w[0]=b[0]}return w}
+ if(gridSnap&&!snap&&cmd&&!cmd.selecting){if(snapAng){const[ax,ay]=angAx(),p=Math.round((w[0]*ax[0]+w[1]*ax[1])/gridSp)*gridSp,q=Math.round((w[0]*ay[0]+w[1]*ay[1])/gridSp)*gridSp;w=[ax[0]*p+ay[0]*q,ax[1]*p+ay[1]*q]}else w=[Math.round(w[0]/gridSp)*gridSp,Math.round(w[1]/gridSp)*gridSp]}
+ if(ortho&&cmd&&cmd.base&&!snap){const b=cmd.base;if(snapAng)w=angOrtho(b,w);else if(Math.abs(w[0]-b[0])>Math.abs(w[1]-b[1]))w[1]=b[1];else w[0]=b[0]}return w}
 function parsePt(str,base,cur){str=str.trim().replace(/\s+/g,'');let m;
  if((m=str.match(/^@?(-?[\d.]+)<(-?[\d.]+)$/))&&base){const d=+m[1],a=+m[2]*R;return[base[0]+d*Math.cos(a),base[1]-d*Math.sin(a)]}
  if(m=str.match(/^(@)?(-?[\d.]+),(-?[\d.]+)$/)){const x=+m[2],y=+m[3];return m[1]&&base?[base[0]+x,base[1]-y]:m[1]?null:[x,-y]}
- if(/^-?[\d.]+$/.test(str)&&base&&cur){let dx=cur[0]-base[0],dy=cur[1]-base[1];if(ortho){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}const L=Math.hypot(dx,dy);if(!L)return null;const d=+str;return[base[0]+dx/L*d,base[1]+dy/L*d]}
+ if(/^-?[\d.]+$/.test(str)&&base&&cur){let dx=cur[0]-base[0],dy=cur[1]-base[1];if(ortho){if(snapAng){const q=angOrtho(base,cur);dx=q[0]-base[0];dy=q[1]-base[1]}else if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}const L=Math.hypot(dx,dy);if(!L)return null;const d=+str;return[base[0]+dx/L*d,base[1]+dy/L*d]}
  return null}
 
 /* ===== 선택 ===== */
@@ -643,6 +688,7 @@ function selInfo(){try{expandGroups()}catch(e){}$('selInfo').textContent=sel.siz
 
 /* ===== 명령어 ===== */
 let cmd=null,lastCmd='',lastDuct='600x400',lastOff=100,lastTextH=300,dimTH=250;
+function dimLy(){const L=layers.get(curLayer);if(L&&!L.on&&!dimLy.w){dimLy.w=1;setTimeout(()=>{dimLy.w=0},4000);msg(`※ 현재 레이어 "${curLayer}"가 꺼져 있어서 치수가 안 보여요. 레이어를 켜거나 다른 레이어를 고르세요.`)}return curLayer}
 const hist=$('hist');function msg(t){const d=document.createElement('div');d.textContent=t;hist.appendChild(d);while(hist.childNodes.length>60)hist.firstChild.remove();hist.scrollTop=1e9}
 function setPrompt(){$('prompt').textContent=cmd?(cmd.selecting?'객체 선택 (끝나면 Enter):':typeof cmd.prompt==='function'?cmd.prompt():cmd.prompt):'명령:';if(typeof updDyn==='function')updDyn()}
 const clone=e=>{const c=JSON.parse(JSON.stringify(e));delete c.id;delete c.st;delete c.b;return c};
@@ -666,7 +712,7 @@ const CMDS={
  DIMLINEAR(){return this.DIM('auto')},DIMALIGNED(){return this.DIM('a')},
  DIM(mode){return{prompt(){return !this.p1?'치수 첫 점:':!this.p2?'치수 둘째 점:':'치수선 위치:'},
   point(w){if(!this.p1){this.p1=w;this.base=w;return}if(!this.p2){this.p2=w;this.base=null;return}commit([this.mk(w)],[],'치수');endCmd()},
-  mk(w){const[x1,y1]=this.p1,[x2,y2]=this.p2;let dir=mode==='a'?'a':(Math.abs(w[1]-(y1+y2)/2)>=Math.abs(w[0]-(x1+x2)/2)?'h':'v');return{t:'dim',x1,y1,x2,y2,px:w[0],py:w[1],dir,th:dimTH,ly:layers.has('DIM')?'DIM':curLayer}},
+  mk(w){const[x1,y1]=this.p1,[x2,y2]=this.p2;let dir=mode==='a'?'a':(Math.abs(w[1]-(y1+y2)/2)>=Math.abs(w[0]-(x1+x2)/2)?'h':'v');return{t:'dim',x1,y1,x2,y2,px:w[0],py:w[1],dir,th:dimTH,ly:dimLy()}},
   preview(c,w){if(this.p1&&!this.p2){const[a,b]=W2S(...this.p1),[d,e]=W2S(...w);c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke();return}if(this.p2){const e=this.mk(w);e.b=bbox(e);drawSpecial(c,e,view.s,view.ox,view.oy,'#ffd23f')}}}},
  TEXT(){return{prompt(){return !this.p?'글자 위치:':this.h==null?`글자 높이 <${lastTextH}>:`:'글자 내용 (띄어쓰기 가능, Enter 확정):'},raw(){return this.h!=null},
   point(w){if(!this.p){this.p=w;return}},text(s){if(!this.p)return;if(this.h==null){this.h=+s||lastTextH;lastTextH=this.h;return true}if(s.trim()){commit([{t:'text',x1:this.p[0],y1:this.p[1],h:this.h,s:s.trim(),rot:0,ly:layers.has('TEXT')?'TEXT':curLayer}],[],'글자');endCmd()}return true},
@@ -714,7 +760,7 @@ const CMDS={
  LAYON(){layUndo('레이어 모두 켜기');layers.forEach(L=>L.on=true);layerVer++;cacheDirty();renderLayers();saveSoon();msg('모든 레이어를 켰어요');reqDraw();return null},
  LAYLCK(){return{pick:true,prompt:'잠글 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layUndo('레이어 잠금 '+e.ly);layers.get(e.ly).lock=true;sel.clear();renderLayers();saveSoon();msg(`레이어 잠금: ${e.ly}`)},enter(){endCmd()}}},
  LAYULK(){return{pick:true,prompt:'잠금 풀 레이어의 객체 클릭 (Enter 끝):',click(sp){const e=hitTest(sp,true);if(!e)return;layUndo('잠금 해제 '+e.ly);layers.get(e.ly).lock=false;renderLayers();saveSoon();msg(`잠금 해제: ${e.ly}`)},enter(){endCmd()}}},
- OPTIONS(){openOpt('draft');return null},
+ OPTIONS(){openOpt('draft');return null},DIMSTYLE(){openOpt('dims');return null},
  EXPLODE(){return needSel({afterSel(){this.done=true;const old=[...sel].map(id=>ents.get(id)).filter(e=>e&&!isLock(e)),add=[];const keep=e=>({ly:e.ly,...(e.col?{col:e.col}:{}),...(e.lt?{lt:e.lt}:{}),...(e.lw?{lw:e.lw}:{})});const L=(e,a,b,c,d)=>add.push({t:'line',x1:a,y1:b,x2:c,y2:d,...keep(e)});let n=0;
   for(const e of old){if(e.t==='pl'){const p=e.p;for(let i=2;i<p.length;i+=2)L(e,p[i-2],p[i-1],p[i],p[i+1]);if(e.cl&&p.length>4)L(e,p[p.length-2],p[p.length-1],p[0],p[1]);n++}
    else if(e.t==='duct'){const[A,B]=ductSides(e);for(const q of[A,B])for(let i=2;i<q.length;i+=2)L(e,q[i-2],q[i-1],q[i],q[i+1]);const m=A.length;L(e,A[0],A[1],B[0],B[1]);L(e,A[m-2],A[m-1],B[m-2],B[m-1]);n++}
@@ -733,9 +779,9 @@ const CMDS={
 const CMD_INFO=[['LINE','선','line','L'],['PLINE','폴리선','pline','PL'],['RECTANG','사각형','rect','REC'],['CIRCLE','원','circle','C'],['TEXT','글자','text','T'],['DUCT','덕트','duct','DU'],['DY','S곡관(고바이)','pline','DY'],['ARC','호','circle','A'],['ELLIPSE','타원','circle','EL'],['POLYGON','다각형','rect','POL'],['POINT','점','circle','PO'],['HATCH','해치','rect','H'],['REVCLOUD','구름 표시','pline',''],
  ['DIMLINEAR','선형 치수','dim','DLI'],['DIMALIGNED','정렬 치수','dal','DAL'],['DIST','거리 재기','dal','DI'],['DIMCONTINUE','연속 치수','dim','DCO'],['DIMRADIUS','반지름 치수','dal','DRA'],['DIMDIAMETER','지름 치수','dal','DDI'],['DIMANGULAR','각도 치수','dal','DAN'],['QLEADER','지시선','pline','LE'],
  ['COPY','복사','copy','CO'],['MOVE','이동','move','M'],['OFFSET','간격띄우기','offset','O'],['TRIM','자르기','trim','TR'],['EXTEND','연장','extend','EX'],['ERASE','지우기','erase','E'],['EXPLODE','분해','erase','X'],['MATCHPROP','속성 일치','copy','MA'],['ROTATE','회전','undo','RO'],['MIRROR','대칭','copy','MI'],['SCALE','축척','zoom','SC'],['STRETCH','신축','move','S'],['FILLET','모깎기','offset','F'],['CHAMFER','모따기','offset','CHA'],['JOIN','결합','pline','J'],['BREAK','끊기','trim','BR'],['ARRAY','배열','copy','AR'],['DIVIDE','등분','trim','DIV'],['MEASURE','길이마다 나누기','trim','ME'],['DDEDIT','글자 고치기','text','ED'],['PROPERTIES','속성','layer','PR'],
- ['UNDO','되돌리기','undo','U'],['REDO','다시 실행','redo',''],['ZOOM','전체 보기','zoom','Z'],['PAN','화면 이동','move','P'],['REGEN','다시 그리기','zoom','RE'],['GRID','모눈 켜기/간격','rect',''],['SNAP','모눈 스냅','rect','SN'],['SELECTALL','모두 선택','rect',''],['CLEANSCREEN','화면 정리','zoom',''],['CMDLINE','명령행 켜기/끄기','zoom',''],
+ ['SNAPANG','방향 돌리기 (십자선·직교 각도)','move','SNA'],['UNDO','되돌리기','undo','U'],['REDO','다시 실행','redo',''],['ZOOM','전체 보기','zoom','Z'],['PAN','화면 이동','move','P'],['REGEN','다시 그리기','zoom','RE'],['GRID','모눈 켜기/간격','rect',''],['SNAP','모눈 스냅','rect','SN'],['SELECTALL','모두 선택','rect',''],['CLEANSCREEN','화면 정리','zoom',''],['CMDLINE','명령행 켜기/끄기','zoom',''],
  ['LAYER','레이어 관리자','layer','LA'],['LAYMCUR','객체 레이어를 현재로','laycur',''],['LAYOFF','레이어 끄기','layoff',''],['LAYISO','선택 레이어만 보기','layiso',''],['LAYON','레이어 모두 켜기','layon',''],['LAYLCK','레이어 잠금','laylck',''],['LAYULK','레이어 잠금 해제','layulk',''],['LAYFRZ','레이어 동결','layoff',''],
- ['OSNAP','객체 스냅 설정','zoom','OS'],['OPTIONS','옵션','zoom','OP'],['AREA','면적 재기','rect','AA'],['LIST','객체 정보','zoom','LI'],['ID','좌표 확인','zoom',''],['PURGE','빈 레이어 정리','erase','PU'],['ALIASEDIT','단축키 설정','zoom',''],['QTY','덕트 물량 산출·발주서','duct',''],['ORD','도면 → 발주서 (직관 자동)','duct','ORD'],['FIT','부속 그리기','duct','FIT'],['PININ','현장 사진 핀 불러오기','open',''],['PINCLEAR','사진 핀 모두 지우기','erase',''],['VIEW3D','3D 보기','duct','3D'],['SIDEPANEL','오른쪽 창 숨기기/보이기','zoom',''],['HELP','명령어 도움말','zoom',''],['ABOUT','지운CAD 정보','zoom',''],
+ ['OSNAP','객체 스냅 설정','zoom','OS'],['OPTIONS','옵션','zoom','OP'],['DIMSTYLE','치수 스타일','dim','DST'],['AREA','면적 재기','rect','AA'],['LIST','객체 정보','zoom','LI'],['ID','좌표 확인','zoom',''],['PURGE','빈 레이어 정리','erase','PU'],['ALIASEDIT','단축키 설정','zoom',''],['QTY','덕트 물량 산출·발주서','duct',''],['ORD','도면 → 발주서 (직관 자동)','duct','ORD'],['FIT','부속 그리기','duct','FIT'],['PININ','현장 사진 핀 불러오기','open',''],['PINCLEAR','사진 핀 모두 지우기','erase',''],['VIEW3D','3D 보기','duct','3D'],['SIDEPANEL','오른쪽 창 숨기기/보이기','zoom',''],['HELP','명령어 도움말','zoom',''],['ABOUT','지운CAD 정보','zoom',''],
  ['NEW','새 도면','new',''],['RESUME','이전 작업 열기','open',''],['OPEN','DXF 열기','open',''],['SAVE','DXF 저장','save',''],['PNGOUT','화면 이미지 저장','save','']];
 const ALIAS={},CMDLIST=[];let USER_ALIAS={};try{USER_ALIAS=JSON.parse(localStorage.getItem('jwpcAlias')||'{}')}catch(e){}
 let PGPM={};try{PGPM=JSON.parse(localStorage.getItem('jwpcPgp')||'{}')}catch(e){}
@@ -746,7 +792,7 @@ function rebuildAliases(){for(const k in ALIAS)delete ALIAS[k];for(const[n]of CM
 rebuildAliases();
 const KNAME={LINE:'선',DY:'S곡관',PLINE:'폴리선',RECTANG:'사각형',CIRCLE:'원',DIMLINEAR:'치수',DIMALIGNED:'정렬 치수',TEXT:'글자',DUCT:'덕트',ERASE:'지우기',COPY:'복사',MOVE:'이동',OFFSET:'간격띄우기',TRIM:'자르기',EXTEND:'연장',NEW:'새 도면',LAYMCUR:'레이어 현재로',LAYOFF:'레이어 끄기',LAYISO:'레이어 분리',LAYON:'레이어 모두 켜기',LAYLCK:'레이어 잠금',LAYULK:'레이어 잠금 해제',OPTIONS:'옵션',OSNAP:'객체 스냅 설정',EXPLODE:'분해',DIST:'거리 재기',MATCHPROP:'속성 일치',SELECTALL:'모두 선택',CLEANSCREEN:'화면 정리',CMDLINE:'명령행',PNGOUT:'화면 이미지 저장',ALIASEDIT:'단축키 설정',HELP:'도움말',ZOOM:'전체 보기',UNDO:'되돌리기',REDO:'다시 실행',LAYER:'레이어',QTY:'덕트 물량',ORD:'도면→발주서',OPEN:'열기',SAVE:'DXF 저장'};
 function startCmd(name){const k=ALIAS[name.toUpperCase()];if(!k){msg(`알 수 없는 명령: ${name}  (도움말 탭 참고)`);return}cancelCmd(true);
- if(!['UNDO','REDO'].includes(k))lastCmd=k;if(CMDS[k]&&['ZOOM','UNDO','REDO','LAYON','OPTIONS','OSNAP','LAYER','QTY','ORD','OPEN','SAVE','SELECTALL','CLEANSCREEN','CMDLINE','PNGOUT','ALIASEDIT','HELP','ABOUT','SIDEPANEL','RESUME'].includes(k))msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
+ if(!['UNDO','REDO'].includes(k))lastCmd=k;if(CMDS[k]&&['ZOOM','UNDO','REDO','LAYON','OPTIONS','OSNAP','LAYER','QTY','ORD','DIMSTYLE','OPEN','SAVE','SELECTALL','CLEANSCREEN','CMDLINE','PNGOUT','ALIASEDIT','HELP','ABOUT','SIDEPANEL','RESUME'].includes(k))msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);const o=k==='DIMLINEAR'?CMDS.DIM.call(CMDS,'auto'):k==='DIMALIGNED'?CMDS.DIM.call(CMDS,'a'):CMDS[k].call(CMDS);if(!o||o.done){setPrompt();return}
  cmd=o;cmd.name=k;lastCmd=k;msg(`명령: ${k}${KNAME[k]?' ('+KNAME[k]+')':''}`);setPrompt();reqDraw()}
 function endCmd(){cmd=null;snap=null;curPt=null;setPrompt();selInfo();reqDraw()}
 function cancelCmd(silent){if(cmd&&!silent)msg('*취소*');cmd=null;win=null;snap=null;setPrompt();reqDraw()}
@@ -830,9 +876,9 @@ new ResizeObserver(resize).observe($('stage'));
 function zoomExt(){let a=1/0,b=1/0,c=-1/0,d=-1/0;const xs=[],ys=[];for(const e of ents.values()){if(!isVis(e))continue;const q=e.b;xs.push(q[0],q[2]);ys.push(q[1],q[3])}
  if(xs.length>400){xs.sort((m,n)=>m-n);ys.sort((m,n)=>m-n);const lo=Math.floor(xs.length*.003),hi=Math.ceil(xs.length*.997)-1;a=xs[lo];c=xs[hi];b=ys[lo];d=ys[hi];const px=(c-a)*.03,py=(d-b)*.03;a-=px;c+=px;b-=py;d+=py}else{for(let i=0;i<xs.length;i+=2){a=Math.min(a,xs[i]);c=Math.max(c,xs[i+1]);b=Math.min(b,ys[i]);d=Math.max(d,ys[i+1])}}if(!isFinite(a)){view.s=.05;view.ox=SW/2;view.oy=SH/2;reqDraw();return}
  const bw=Math.max(c-a,1),bh=Math.max(d-b,1);view.s=Math.min((SW-60)/bw,(SH-60)/bh);view.ox=(SW-bw*view.s)/2-a*view.s;view.oy=(SH-bh*view.s)/2-b*view.s;reqDraw();saveView()}
-function stat(){$('bSnap').classList.toggle('on',osnap);$('bOrtho').classList.toggle('on',ortho);$('bDyn').classList.toggle('on',dynOn);$('bLw').classList.toggle('on',lwOn);if($('bGrid')){$('bGrid').classList.toggle('on',gridOn);$('bGSnap').classList.toggle('on',gridSnap)}}
+function stat(){if($('bAng')){$('bAng').textContent='각도 '+snapAng+'°';$('bAng').classList.toggle('on',!!snapAng)}$('bSnap').classList.toggle('on',osnap);$('bOrtho').classList.toggle('on',ortho);$('bDyn').classList.toggle('on',dynOn);$('bLw').classList.toggle('on',lwOn);if($('bGrid')){$('bGrid').classList.toggle('on',gridOn);$('bGSnap').classList.toggle('on',gridSnap)}}
 setTimeout(()=>{$('bGrid').onclick=()=>{gridOn=!gridOn;saveGrid()};$('bGSnap').onclick=()=>{gridSnap=!gridSnap;if(gridSnap)gridOn=true;saveGrid()};stat()},0);
-$('bSnap').onclick=()=>{osnap=!osnap;stat()};$('bDyn').onclick=()=>{dynOn=!dynOn;stat();updDyn()};$('bLw').onclick=()=>{lwOn=!lwOn;stat();cacheDirty();reqDraw()};$('bOrtho').onclick=()=>{ortho=!ortho;stat()};
+$('bSnap').onclick=()=>{osnap=!osnap;stat()};$('bDyn').onclick=()=>{dynOn=!dynOn;stat();updDyn()};$('bLw').onclick=()=>{lwOn=!lwOn;stat();cacheDirty();reqDraw()};$('bOrtho').onclick=()=>{ortho=!ortho;stat()};$('bAng').onclick=()=>startCmd('SNAPANG');
 document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{startCmd(b.dataset.cmd);cmdIn.focus()}));
 
 /* ===== 레이어 ===== */
@@ -878,10 +924,11 @@ $('mqAdd').onclick=()=>{const m=$('mqS').value.match(/(\d+)\s*[x×*X]\s*(\d+)/),
 $('mqList').addEventListener('click',e=>{if(e.target.id==='mqClr'){if(confirm('직접 입력한 덕트를 모두 지울까요?')){MQ=[];saveMQ();renderMQ();renderQty()}return}const b=e.target.closest('[data-i]');if(!b)return;MQ.splice(+b.dataset.i,1);saveMQ();renderMQ();renderQty()});
 renderMQ();
 /* ===== 도면 → 발주서 (직관 자동) ===== */
-var ORD={runs:[],on:false,sel:-1};
+var ORD={runs:[],on:false,sel:-1,hist:[],redo:[],warn:[],elb:[],bend:[],red:[],failL:[],tov:{}};
 const ORD_SZ=/(\d{2,4})\s*[xX×*]\s*(\d{2,4})/;
 const ORD_XR=/\$0\$|^XR-|COL(UMN)?$|기둥|건축|GRILLE|그릴/i;
-function ordSegs(x0,y0,x1,y1){const out=[],LY=ORD.ly;query(x0,y0,x1,y1,e=>{if(LY?e.ly!==LY:(!isVis(e)||/^JW_발주/.test(e.ly)||ORD_XR.test(e.ly)))return;if(e.t==='line'){out.push({a:[e.x1,e.y1],b:[e.x2,e.y2],ly:e.ly,id:e.id})}else if(e.t==='pl'){const p=e.p,n=p.length/2,k=e.cl?n:n-1;for(let i=0;i<k;i++){const j=(i+1)%n;out.push({a:[p[i*2],p[i*2+1]],b:[p[j*2],p[j*2+1]],ly:e.ly,id:e.id+':'+i})}}});
+// any=true: 덕트 레이어가 아니어도 (보이는 선 전부, 건축·발주 제외)
+function ordSegs(x0,y0,x1,y1,any){const out=[],LY=ORD.ly;query(x0,y0,x1,y1,e=>{if(/^JW_발주/.test(e.ly))return;if(any?(e.ly!==LY&&(!isVis(e)||ORD_XR.test(e.ly))):(LY?e.ly!==LY:(!isVis(e)||ORD_XR.test(e.ly))))return;if(e.t==='line'){out.push({a:[e.x1,e.y1],b:[e.x2,e.y2],ly:e.ly,id:e.id,bn:e.bn})}else if(e.t==='pl'){const p=e.p,n=p.length/2,k=e.cl?n:n-1;for(let i=0;i<k;i++){const j=(i+1)%n;out.push({a:[p[i*2],p[i*2+1]],b:[p[j*2],p[j*2+1]],ly:e.ly,id:e.id+':'+i,bn:e.bn})}}});
  for(const s of out){const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],L=Math.hypot(dx,dy);s.L=L;s.u=L?[dx/L,dy/L]:[1,0]}return out.filter(s=>s.L>1)}
 const ordPar=(u,v,t)=>Math.abs(u[0]*v[1]-u[1]*v[0])<t;
 // 옆선 하나를 같은 줄로 이어 붙여서 [시작,끝] 구하기 (tol = 허용 틈)
@@ -891,6 +938,14 @@ function ordGrow(seg,u,o,tol){const n=[-u[1],u[0]],pj=p=>(p[0]-o[0])*u[0]+(p[1]-
    for(const s of c){if(s.ly!==seg.ly||!ordPar(s.u,u,.004))continue;const so=(s.a[0]-o[0])*n[0]+(s.a[1]-o[1])*n[1];if(Math.abs(so-off)>3)continue;const a=pj(s.a),b=pj(s.b),lo=Math.min(a,b),hi=Math.max(a,b);
     if(end){if(lo<=t1+tol&&hi>t1+1&&(!best||hi>best))best=hi}else{if(hi>=t0-tol&&lo<t0-1&&(best==null||lo<best))best=lo}}
    if(best!=null){if(end)t1=best;else t0=best;ext=true}}if(!ext)break}return[t0,t1,off]}
+// 한 줄(옆선) 위에 있는 선 구간들 [lo,hi,ids]
+function ordCov(ly,u,o,off,ta,tb){const n=[-u[1],u[0]],pj=p=>(p[0]-o[0])*u[0]+(p[1]-o[1])*u[1],A=[o[0]+u[0]*ta+n[0]*off,o[1]+u[1]*ta+n[1]*off],B=[o[0]+u[0]*tb+n[0]*off,o[1]+u[1]*tb+n[1]*off];const iv=[];
+ for(const s of ordSegs(Math.min(A[0],B[0])-6,Math.min(A[1],B[1])-6,Math.max(A[0],B[0])+6,Math.max(A[1],B[1])+6)){if(s.ly!==ly||!ordPar(s.u,u,.004))continue;const so=(s.a[0]-o[0])*n[0]+(s.a[1]-o[1])*n[1];if(Math.abs(so-off)>3)continue;const a=pj(s.a),b=pj(s.b);iv.push([Math.min(a,b),Math.max(a,b),[s.id],[[Math.min(a,b),Math.max(a,b),s.id]]])}
+ iv.sort((p,q)=>p[0]-q[0]);const m=[];for(const v of iv){const l=m[m.length-1];if(l&&v[0]<=l[1]+25){l[1]=Math.max(l[1],v[1]);l[2].push(...v[2]);l[3].push(...v[3])}else m.push([v[0],v[1],v[2].slice(),v[3].slice()])}return m}
+// 덕트 띠 안에 비스듬한 선(고바이)이 있나
+function ordDiagIn(u,o,s0,s1,ta,tb){const n=[-u[1],u[0]],lo=Math.min(s0,s1),hi=Math.max(s0,s1),W=hi-lo,P=[[ta,lo],[ta,hi],[tb,lo],[tb,hi]].map(([t,s])=>[o[0]+u[0]*t+n[0]*s,o[1]+u[1]*t+n[1]*s]);
+ const sj=p=>(p[0]-o[0])*n[0]+(p[1]-o[1])*n[1],pj=p=>(p[0]-o[0])*u[0]+(p[1]-o[1])*u[1];
+ return ordSegs(Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1])),true).some(s=>{const d=Math.abs(s.u[0]*u[0]+s.u[1]*u[1]);if(d<.04||d>.985)return false;const a=sj(s.a),b=sj(s.b);if(Math.min(a,b)<lo-3||Math.max(a,b)>hi+3)return false;if(Math.abs(a-b)<W*.4)return false;const t=(pj(s.a)+pj(s.b))/2;return t>ta-30&&t<tb+30})}
 function ordPair(c,W,lyF,od,th){const r=W*1.2+400;const S=ordSegs(c[0]-r,c[1]-r,c[0]+r,c[1]+r).filter(s=>s.L>=Math.min(300,W*.5)&&(!lyF||lyF.has(s.ly)));let best=null;
  for(let i=0;i<S.length;i++){const A=S[i],n=[-A.u[1],A.u[0]],dA=(c[0]-A.a[0])*n[0]+(c[1]-A.a[1])*n[1];if(od){if(!ordPar(A.u,od,.03))continue;if(Math.abs(dA)>W+th+5)continue}else if(Math.abs(dA)>W*1.05+5)continue;
   for(let j=i+1;j<S.length;j++){const B=S[j];if(!ordPar(A.u,B.u,.004))continue;const dB=(c[0]-B.a[0])*n[0]+(c[1]-B.a[1])*n[1];const sp=Math.abs(dA-dB);if(Math.abs(sp-W)>Math.max(6,W*.03))continue;if(od){if(Math.sign(dA)!==Math.sign(dB)||Math.min(Math.abs(dA),Math.abs(dB))>th)continue}else if(Math.sign(dA)===Math.sign(dB))continue;
@@ -898,62 +953,307 @@ function ordPair(c,W,lyF,od,th){const r=W*1.2+400;const S=ordSegs(c[0]-r,c[1]-r,
    const gap=lo>0?lo:hi<0?-hi:0;if(od&&gap>th)continue;const sc=gap+Math.abs(sp-W)*3+(od?Math.min(Math.abs(dA),Math.abs(dB))*2:0);if(!best||sc<best.sc)best={A,B,sc}}}return best}
 function ordIn(r){const B=ORD.box;if(!B)return true;const m=ordPt(r,(r.t0+r.t1)/2,0);return m[0]>=B[0]&&m[0]<=B[2]&&m[1]>=B[1]&&m[1]<=B[3]}
 function ordStd(){const v=$('ordStd').value;return v==='c'?(+$('ordStdC').value||1435):+v}
-function ordCut(L,std){L=Math.round(L/5)*5;let n=Math.floor((L+2)/std),r=L-n*std;if(r<3)r=0;return{L,n,r}}
-function ordFind(){const t0=performance.now();const labels=[];
+function ordPj(r,p){return(p[0]-r.o[0])*r.u[0]+(p[1]-r.o[1])*r.u[1]}
+function ordSj(r,p){return(p[0]-r.o[0])*r.n[0]+(p[1]-r.o[1])*r.n[1]}
+function ordFind(){const t0=performance.now();const labels=[];ORD.o=ordOpt();
  for(const e of ents.values()){if(e.t!=='text'||(!ORD.ly&&!isVis(e))||/^JW_발주/.test(e.ly))continue;const s=String(e.s).replace(/\s+/g,' ');const m=s.match(ORD_SZ);if(!m||/[ØΦφ]/.test(s))continue;const w=+m[1],h=+m[2];if(w<80||w>6000||h<50||h>4000)continue;
-  const r=(e.rot||0)*R,L=s.length*e.h*.3,dir=[Math.cos(r),-Math.sin(r)];let c=[e.x1+dir[0]*L-Math.sin(r)*e.h*.5,e.y1+dir[1]*L-Math.cos(r)*e.h*.5];if(e.ha==='c')c=[e.x1-Math.sin(r)*e.h*.5,e.y1-Math.cos(r)*e.h*.5];labels.push({c,w,h,ly:e.ly,tid:e.id,s,dir,th:Math.max(450,e.h*3)})}
- const runs=[],side=new Map();let fail=0;
- for(const lb of labels){let pr=null,W=lb.w;for(const[ww,lf,o]of[[lb.w,new Set([lb.ly])],[lb.w,null],[lb.h,new Set([lb.ly])],[lb.h,null],[lb.w,new Set([lb.ly]),1],[lb.w,null,1]]){pr=ordPair(lb.c,ww,lf,o?lb.dir:null,lb.th);if(pr){W=ww;lb.out=!!o;break}}
-  if(!pr){fail++;lb.fail=true;continue}
+  const r=(e.rot||0)*R,L=s.length*e.h*.3,dir=[Math.cos(r),-Math.sin(r)];let c=[e.x1+dir[0]*L-Math.sin(r)*e.h*.5,e.y1+dir[1]*L-Math.cos(r)*e.h*.5];if(e.ha==='c')c=[e.x1-Math.sin(r)*e.h*.5,e.y1-Math.cos(r)*e.h*.5];labels.push({c,w,h,ly:e.ly,tid:e.id,s,dir,th:Math.max(450,e.h*3),eh:e.h,inBlk:e.bi!==undefined})}
+ const runs=[],side=new Map();let fail=0;const failL=[];
+ for(const lb of labels){let pr=null,W=lb.w;const tries=[[lb.w,new Set([lb.ly])],[lb.w,null],[lb.h,new Set([lb.ly])],[lb.h,null],[lb.w,new Set([lb.ly]),1],[lb.w,null,1]];
+  for(const[ww,lf,o]of tries){pr=ordPair(lb.c,ww,lf,o?lb.dir:null,lb.th);if(pr){W=ww;lb.out=!!o;break}}
+  // 글자가 덕트 선에 걸쳐 있으면 글자 위·아래로 옮겨서 한 번 더
+  if(!pr){const nn=[-lb.dir[1],lb.dir[0]];for(const k of[1,-1,2,-2]){const c2=[lb.c[0]+nn[0]*lb.eh*k*.8,lb.c[1]+nn[1]*lb.eh*k*.8];for(const ww of[lb.w,lb.h]){pr=ordPair(c2,ww,null,null,lb.th);if(pr){W=ww;break}}if(pr)break}}
+  if(!pr){fail++;lb.fail=true;failL.push(lb);continue}
   const u=pr.A.u,o=pr.A.a,tc=(lb.c[0]-o[0])*u[0]+(lb.c[1]-o[1])*u[1];
+  const key=[pr.A.id,pr.B.id];if(key.some(k=>side.has(k))){const q=side.get(key.find(k=>side.has(k)));q.labels.push(lb.s);q.tids.push(lb.inBlk?null:lb.tid);q.lbs.push({t:ordPj(q,lb.c),w:lb.w,h:lb.h});continue}
   const As=ordGrow(pr.A,u,o,25),Bs=ordGrow(pr.B,u,o,25),Al=ordGrow(pr.A,u,o,2500),Bl=ordGrow(pr.B,u,o,2500);
-  const iv=[[Math.max(As[0],Bl[0]),Math.min(As[1],Bl[1])],[Math.max(Al[0],Bs[0]),Math.min(Al[1],Bs[1])]].filter(v=>v[1]-v[0]>50);if(!iv.length){fail++;continue}
+  const iv=[[Math.max(As[0],Bl[0]),Math.min(As[1],Bl[1])],[Math.max(Al[0],Bs[0]),Math.min(Al[1],Bs[1])]].filter(v=>v[1]-v[0]>50);if(!iv.length){fail++;failL.push(lb);continue}
   let a=Math.min(...iv.map(v=>v[0])),b=Math.max(...iv.map(v=>v[1]));
-  const key=[pr.A.id,pr.B.id];if(key.some(k=>side.has(k))){const q=side.get(key.find(k=>side.has(k)));q.labels.push(lb.s);continue}
+  // 양쪽 옆선이 같이 끊긴 곳(고바이)은 이어 붙이기
+  const IA=ordCov(pr.A.ly,u,o,As[2],a-8000,b+8000),IB=ordCov(pr.B.ly,u,o,Bs[2],a-8000,b+8000);
+  for(let it=0;it<12;it++){const na=IA.find(v=>v[0]>b+1),nb=IB.find(v=>v[0]>b+1);if(!na||!nb)break;const g1=Math.max(na[0],nb[0]);if(g1-b>1500||g1-b<1||!ordDiagIn(u,o,As[2],Bs[2],b-30,g1+30))break;b=Math.min(na[1],nb[1])}
+  for(let it=0;it<12;it++){const na=[...IA].reverse().find(v=>v[1]<a-1),nb=[...IB].reverse().find(v=>v[1]<a-1);if(!na||!nb)break;const g0=Math.min(na[1],nb[1]);if(a-g0>1500||a-g0<1||!ordDiagIn(u,o,As[2],Bs[2],g0-30,a+30))break;a=Math.max(na[0],nb[0])}
   const off=(As[2]+Bs[2])/2,n=[-u[1],u[0]];
-  const run={u,o,n,off,t0:a,t1:b,w:lb.w,h:lb.h,W:Math.abs(As[2]-Bs[2]),ly:pr.A.ly,labels:[lb.s],tid:lb.tid,rev:false,on:true};run.L=b-a;if(run.L<150)continue;run.box=run.L<=run.W*1.15&&run.L<1000;run.on=!run.box;runs.push(run);key.forEach(k=>side.set(k,run))}
- runs.forEach((r,i)=>r.no=i+1);ORD.runs=runs;ORD.labels=labels.length;ORD.fail=fail;ORD.ms=Math.round(performance.now()-t0);return runs}
+  const run={u,o,n,off,sA:As[2],sB:Bs[2],t0:a,t1:b,w:lb.w,h:lb.h,W:Math.abs(As[2]-Bs[2]),ly:pr.A.ly,labels:[lb.s],tids:[lb.inBlk?null:lb.tid],tid:lb.tid,lbs:[{t:tc,w:lb.w,h:lb.h}],rev:false,on:true,ed:[]};run.L=b-a;if(run.L<150)continue;run.box=run.L<=run.W*1.15&&run.L<1000;run.on=!run.box;runs.push(run);
+  key.forEach(k=>side.set(k,run));for(const I of[IA,IB])for(const v of I)for(const g of v[3])if(g[0]>=a-5&&g[1]<=b+5&&!side.has(g[2]))side.set(g[2],run)}
+ // 같은 덕트를 두 번 찾은 것 합치기
+ const keep=[];for(const r of runs.sort((p,q)=>q.L-p.L)){const d=keep.find(q=>ordPar(q.u,r.u,.004)&&Math.abs(q.W-r.W)<6&&Math.abs(ordSj(q,ordPt(r,(r.t0+r.t1)/2,0))-q.off)<6&&(()=>{const a=ordPj(q,ordPt(r,r.t0,0)),b=ordPj(q,ordPt(r,r.t1,0));return Math.min(a,b)>=q.t0-30&&Math.max(a,b)<=q.t1+30})());
+  if(d){d.labels.push(...r.labels);d.tids.push(...r.tids);for(const l of r.lbs)d.lbs.push({t:ordPj(d,ordPt(r,l.t,0)),w:l.w,h:l.h});continue}keep.push(r)}
+ keep.sort((p,q)=>p.tid-q.tid);keep.forEach((r,i)=>r.no=i+1);ORD.runs=keep;ORD.labels=labels.length;ORD.fail=fail;ORD.failL=failL;
+ ordPost();ORD.ms=Math.round(performance.now()-t0);ORD.hist=[];ORD.redo=[];ORD.tov={};return keep}
 function ordPt(r,t,s){return[r.o[0]+r.u[0]*t+r.n[0]*(r.off+s),r.o[1]+r.u[1]*t+r.n[1]*(r.off+s)]}
-// 조각 경계 위치 (t 값들)
-function ordMarks(r,std){const c=ordCut(r.L,std),ts=[];const dirS=r.rev?-1:1,st=r.rev?r.t1:r.t0;for(let i=0;i<=c.n;i++)ts.push(st+dirS*i*std);if(c.r)ts.push(st+dirS*(c.n*std+c.r));return{c,ts}}
-function ordRows(){const std=ordStd(),m=new Map();for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;const c=ordCut(r.L,std);const add=(len,q)=>{const k=`${r.w}|${r.h}|${len}`;m.set(k,(m.get(k)||0)+q)};if(c.n)add(std,c.n);if(c.r)add(c.r,1)}
+// ===== 부속 찾기 (댐퍼 · 분기 · 고바이 · 캡 · 레듀셔 · 구찌 · 끝 모양) =====
+const ORD_DMP=/^(F?V\.?D|S\.?M\.?D|M\.?F\.?D|M\.?V\.?D|M\.?D|F\.?D|B\.?D\.?D|PD)\d*/i;
+function ordOpt(){const g=id=>+$(id).value;return{std:ordStd(),cap:g('ordCap')||1450,tee:g('ordTee')||1405,dmp:g('ordDmp')||200,smd:g('ordSmd')||170,min:g('ordMin')||200,gob:g('ordGob'),push:g('ordPush'),sib:g('ordSib')||0,unit:g('ordUnit')||50}}
+// 끝 모양: elb(곡관) red(레듀셔) bend(꺾임) 또는 ''
+function ordEnd(r,t,dir){const pj=p=>ordPj(r,p),res={arc:0,diag:[],cont:0};
+ for(const so of[r.sA,r.sB]){const c=ordPt(r,t,so-r.off);
+  query(c[0]-40,c[1]-40,c[0]+40,c[1]+40,e=>{if(/^JW_발주/.test(e.ly)||(e.ly!==r.ly&&(!isVis(e)||ORD_XR.test(e.ly))))return;
+   if(e.t==='arc'){for(const a of[e.a1,e.a2]){const p=[e.x1+e.r*Math.cos(a*R),e.y1-e.r*Math.sin(a*R)];if(Math.hypot(p[0]-c[0],p[1]-c[1])<30){res.arc++;res.arcE=res.arcE||[];res.arcE.push(e)}}return}
+   const segs=[];if(e.t==='line')segs.push([[e.x1,e.y1],[e.x2,e.y2]]);else if(e.t==='pl'){const p=e.p,n=p.length/2,k=e.cl?n:n-1;for(let i=0;i<k;i++){const j=(i+1)%n;segs.push([[p[i*2],p[i*2+1]],[p[j*2],p[j*2+1]]])}}
+   for(const[a,b]of segs)for(const[q,o2]of[[a,b],[b,a]]){if(Math.hypot(q[0]-c[0],q[1]-c[1])>30)continue;const dd=dir*(pj(o2)-t);if(dd<20)continue;const L=Math.hypot(o2[0]-q[0],o2[1]-q[1]),v=[(o2[0]-q[0])/L,(o2[1]-q[1])/L],d=Math.abs(v[0]*r.u[0]+v[1]*r.u[1]);if(d>.995){res.cont++;continue}if(d<.5)continue;res.diag.push({v,L,so})}})}
+ if(res.arc)return{k:'elb',arcs:res.arcE};
+ if(res.diag.length){const A=res.diag.filter(x=>x.so===r.sA),B=res.diag.filter(x=>x.so===r.sB);if(A.length&&B.length&&ordPar(A[0].v,B[0].v,.02)&&Math.min(A[0].L,B[0].L)>r.W*.6)return{k:'bend',v:A[0].v};return{k:'red'}}
+ return{k:''}}
+function ordFeat(r){if(r.F)return r;const u=r.u,pj=p=>ordPj(r,p),sj=p=>ordSj(r,p);
+ const lo=Math.min(r.sA,r.sB),hi=Math.max(r.sA,r.sB),W=hi-lo,mid=(lo+hi)/2,inB=(p,m)=>{const s=sj(p);return s>lo-m&&s<hi+m};
+ const P=[ordPt(r,r.t0-400,-W/2-600),ordPt(r,r.t0-400,W/2+600),ordPt(r,r.t1+400,-W/2-600),ordPt(r,r.t1+400,W/2+600)];
+ const x0=Math.min(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),x1=Math.max(...P.map(p=>p[0])),y1=Math.max(...P.map(p=>p[1]));
+ // 1) 댐퍼: 블록 이름 + (이름 없는 블록이면 근처 V.D·F.D 글자)
+ const grp=new Map(),dtx=[];
+ query(x0,y0,x1,y1,e=>{if(!isVis(e)&&!ORD.ly)return;if(e.t==='text'){const s=String(e.s).trim();if(ORD_DMP.test(s)&&s.length<=7)dtx.push({p:[e.x1,e.y1],s});return}
+  if(e.bi===undefined||!e.bn)return;const dn=ORD_DMP.test(e.bn),anon=/^\*U/.test(e.bn);if(!dn&&!anon)return;const q=e.b,c=[(q[0]+q[2])/2,(q[1]+q[3])/2];if(!inB(c,5))return;
+  let g=grp.get(e.bi);if(!g){g={bn:e.bn,dn,a:1/0,b:-1/0};grp.set(e.bi,g)}for(const p of[[q[0],q[1]],[q[2],q[3]],[q[0],q[3]],[q[2],q[1]]]){const t=pj(p);if(t<g.a)g.a=t;if(t>g.b)g.b=t}});
+ const F=[];for(const g of grp.values()){let kind=g.dn?g.bn.match(ORD_DMP)[0]:null;const c=(g.a+g.b)/2;if(c<r.t0-50||c>r.t1+50)continue;
+  if(!kind){const tx=dtx.map(t=>({t,d:Math.hypot(...[0,1].map(k=>ordPt(r,c,0)[k]-t.p[k]))})).sort((a,b)=>a.d-b.d)[0];if(!tx||tx.d>W+1500||g.b-g.a>W*2.5)continue;kind=tx.t.s}
+  const smd=/S\.?M\.?D/i.test(kind),L=smd?ORD.o.smd:ORD.o.dmp;F.push({k:'D',name:kind.replace(/\d+$/,'').toUpperCase(),a:c-L/2,b:c+L/2,len:L})}
+ const noBlk=s=>!(s.bn&&(ORD_DMP.test(s.bn)||/^\*U/.test(s.bn)));
+ const S=ordSegs(x0,y0,x1,y1).filter(s=>s.ly===r.ly&&noBlk(s)),S2=ordSegs(x0,y0,x1,y1,true).filter(noBlk);
+ // 2) 가로지르는 선 (폭 전체를 가로지름)
+ const cross=[];for(const s of S){if(Math.abs(s.u[0]*u[0]+s.u[1]*u[1])>.04)continue;const sa=sj(s.a),sb=sj(s.b);if(Math.min(sa,sb)>lo+W*.08||Math.max(sa,sb)<hi-W*.08)continue;cross.push((pj(s.a)+pj(s.b))/2)}
+ cross.sort((a,b)=>a-b);r.cross=cross;
+ // 3) 고바이: 덕트 안 비스듬한 선 → 앞뒤 가로선 사이
+ for(const s of S2){const d=Math.abs(s.u[0]*u[0]+s.u[1]*u[1]);if(d<.04||d>.985)continue;if(!inB(s.a,3)||!inB(s.b,3))continue;const sa=sj(s.a),sb=sj(s.b);if(Math.abs(sa-sb)<W*.4&&s.L<W*.25)continue;if(Math.abs(sa-sb)<W*.25)continue;
+  const ta=Math.min(pj(s.a),pj(s.b)),tb=Math.max(pj(s.a),pj(s.b));if(tb<r.t0||ta>r.t1)continue;
+  const c0=[...cross].reverse().find(t=>t<=ta+20),c1=cross.find(t=>t>=tb-20);const a=c0!==undefined&&ta-c0<1500?c0:ta,b=c1!==undefined&&c1-tb<1500?c1:tb;if(F.some(f=>f.k==='G'&&f.a<b-5&&f.b>a+5))continue;
+  const m=ordPt(r,(a+b)/2,0);let hgt='',hd=1/0;query(m[0]-W-1500,m[1]-W-1500,m[0]+W+1500,m[1]+W+1500,e=>{if(e.t==='text'){const q=String(e.s).trim().match(/^(UP|DN|DOWN)\s*[:.]?\s*(\d+)/i);if(q){const d=Math.hypot(e.x1-m[0],e.y1-m[1]);if(d<hd){hd=d;hgt=(q[1].toUpperCase()==='DOWN'?'DN':q[1].toUpperCase())+' '+q[2]}}}});
+  F.push({k:'G',a,b,len:Math.round(b-a),h:hgt})}
+ // 4) 레듀셔 (한 덕트 안에 사이즈 글자가 다를 때: 두 글자 사이 짧은 구간)
+ const lbs=[...(r.lbs||[])].sort((p,q)=>p.t-q.t);for(let i=0;i+1<lbs.length;i++){const A=lbs[i],B=lbs[i+1];if(A.w===B.w&&A.h===B.h)continue;const okW=x=>Math.abs(x.w-W)<W*.06+10||Math.abs(x.h-W)<W*.06+10;if(!okW(A)||!okW(B))continue;let best=null;
+  for(let k=0;k+1<cross.length;k++){const a=cross[k],b=cross[k+1];if(a<A.t-50||b>B.t+50)continue;const g=b-a;if(g<100||g>1500)continue;if(!best||g<best.b-best.a)best={a,b}}
+  if(!best)continue;F.push({k:'X',a:best.a,b:best.b,len:Math.round(best.b-best.a),w1:A.w,h1:A.h,w2:B.w,h2:B.h})}
+ F.sort((p,q)=>p.a-q.a);const FF=[];for(const f of F){const l=FF[FF.length-1];if(l&&f.a<l.b-5){if(f.k==='D'&&l.k==='G')continue;if(l.k==='D'&&f.k==='G'){FF[FF.length-1]=f;continue}if(f.k==='X'){FF.push(f);continue}continue}FF.push(f)}r.F=FF;
+ // 5) 분기: 옆선에 붙어서 바깥으로 나가는 선 2개 = 분기 입구
+ const B=[];for(const[sd,so]of[[0,r.sA],[1,r.sB]]){const out=so>mid?1:-1,ts=[];
+  for(const s of S){if(Math.abs(s.u[0]*u[0]+s.u[1]*u[1])>.95)continue;for(const[q,o2]of[[s.a,s.b],[s.b,s.a]]){if(Math.abs(sj(q)-so)>6)continue;const t=pj(q);if(t<r.t0+30||t>r.t1-30)continue;if((sj(o2)-so)*out>20)ts.push(t)}}
+  ts.sort((a,b)=>a-b);const uq=[];for(const t of ts)if(!uq.length||t-uq[uq.length-1]>15)uq.push(t);
+  for(let k=0;k+1<uq.length;k++){const g=uq[k+1]-uq[k];if(g>=80&&g<=Math.max(3000,W*3)){B.push({a:uq[k],b:uq[k+1],w:Math.round(g),side:sd});k++}}}
+ r.B=B;
+ // 6) 구찌: 끝 가까이에서 옆선에 붙어 45°로 벌어지는 선 → 끝 가로선부터 끝까지
+ const gutAt=(t,dir)=>{let best=null;for(const s of S2){const d=Math.abs(s.u[0]*u[0]+s.u[1]*u[1]);if(d<.3||d>.95)continue;for(const[q,o2]of[[s.a,s.b],[s.b,s.a]]){const sq=sj(q);if(Math.abs(sq-r.sA)>8&&Math.abs(sq-r.sB)>8)continue;const tq=pj(q),dq=dir*(t-tq);if(dq<15||dq>900)continue;if(Math.abs(sj(o2)-mid)<Math.abs(sq-mid)+20)continue;if(dir*(pj(o2)-tq)<=0)continue;if(!best||dir*(tq-best)<0)best=tq}}
+  if(best==null)return null;const ext=S2.some(s=>{if(Math.abs(s.u[0]*u[0]+s.u[1]*u[1])>.04)return false;if(Math.abs((pj(s.a)+pj(s.b))/2-t)>40)return false;const a=sj(s.a),b=sj(s.b);return Math.min(a,b)<lo-150||Math.max(a,b)>hi+150});if(!ext)return null;const c=cross.filter(x=>dir*(t-x)>5&&dir*(t-x)<1000&&dir*(best-x)>=-30).sort((a,b)=>dir*(b-a))[0];return c!==undefined?c:best};
+ r.K0=gutAt(r.t0,-1);r.K1=gutAt(r.t1,1);
+ // 7) 끝 모양 + 캡(막힌 끝): 끝에 가로선이 있고 그 너머엔 선이 없음
+ r.E0=ordEnd(r,r.t0,-1);r.E1=ordEnd(r,r.t1,1);
+ const capAt=(t,E,K)=>{if(E.k||K!=null)return false;if(!cross.some(c=>Math.abs(c-t)<25))return false;const dir=t===r.t1?1:-1;return!S.some(s=>{for(let k=0;k<=12;k++){const p=[s.a[0]+(s.b[0]-s.a[0])*k/12,s.a[1]+(s.b[1]-s.a[1])*k/12];const d=dir*(pj(p)-t),q=sj(p);if(d>60&&d<600&&q>lo+5&&q<hi-5)return true}return false})&&!ordArcNear(r,t,dir,inB,pj)};
+ r.cap0=capAt(r.t0,r.E0,r.K0)&&!r.open0;r.cap1=capAt(r.t1,r.E1,r.K1)&&!r.open1;return r}
+function ordArcNear(r,t,dir,inB,pj){const A=ordPt(r,t+dir*60,-r.W/2),B=ordPt(r,t+dir*600,r.W/2);let hit=false;query(Math.min(A[0],B[0]),Math.min(A[1],B[1]),Math.max(A[0],B[0]),Math.max(A[1],B[1]),e=>{if(hit||e.ly!==r.ly||e.t!=='arc')return;for(const a of[e.a1,(e.a1+e.a2)/2,e.a2]){const p=[e.x1+e.r*Math.cos(-a*R),e.y1+e.r*Math.sin(-a*R)];const d=dir*(pj(p)-t);if(d>40&&d<650&&inB(p,5)){hit=true;break}}});return hit}
+function ordGapEmpty(r,ta,tb){const lo=Math.min(r.sA,r.sB)-r.off,hi=Math.max(r.sA,r.sB)-r.off,P=[ordPt(r,ta,lo+20),ordPt(r,ta,hi-20),ordPt(r,tb,lo+20),ordPt(r,tb,hi-20)];let n=0;for(const s of ordSegs(Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1])))){const t=(ordPj(r,s.a)+ordPj(r,s.b))/2,v=(ordSj(r,s.a)+ordSj(r,s.b))/2-r.off;if(t>Math.min(ta,tb)&&t<Math.max(ta,tb)&&v>lo+10&&v<hi-10&&s.L>Math.abs(hi-lo)*.3)n++}return n===0}
+// 다 찾은 뒤: 열린 끝 · 상자 · 엘보 · 꺾임 · 레듀셔 짝 · 경고
+function ordPost(){const R0=ORD.runs;ORD.warn=[];ORD.elb=[];ORD.bend=[];ORD.red=[];
+ for(const r of R0){r.F=null;r.open0=r.open1=false}
+ // 같은 줄에 떨어져 있는 다른 덕트 → 그 끝은 열린 끝(장비 자리 등)
+ for(const r of R0)for(const[end,dir]of[[0,-1],[1,1]]){const t=end?r.t1:r.t0;for(const q of R0){if(q===r||!ordPar(q.u,r.u,.01))continue;const qc=ordPt(q,(q.t0+q.t1)/2,0);if(Math.abs(ordSj(r,qc)-r.off)>Math.max(r.W,q.W)/2)continue;const a=ordPj(r,ordPt(q,q.t0,0)),b=ordPj(r,ordPt(q,q.t1,0)),near=dir>0?Math.min(a,b):Math.max(a,b),g=dir*(near-t);if(g>5&&g<4000&&ordGapEmpty(r,t+dir*40,near-dir*40)){if(end)r.open1=true;else r.open0=true;break}}}
+ for(const r of R0){ordFeat(r);if(r.box&&!(r.cap0&&r.cap1)){r.box=false;r.on=true}}
+ // 엘보 (같은 중심의 호 묶음 · R = 안쪽 반지름)
+ const seen=new Set();for(const r of R0)for(const E of[r.E0,r.E1]){if(E.k!=='elb')continue;for(const a of E.arcs){const key=Math.round(a.x1)+','+Math.round(a.y1);if(seen.has(key))continue;seen.add(key);
+   const rs=[];query(a.x1-a.r*3,a.y1-a.r*3,a.x1+a.r*3,a.y1+a.r*3,e=>{if(e.t==='arc'&&Math.hypot(e.x1-a.x1,e.y1-a.y1)<3&&(e.ly===r.ly||isVis(e))&&!/^JW_발주/.test(e.ly))rs.push(e)});
+   const rr=rs.map(e=>e.r).sort((p,q)=>p-q);const rin=rr[0],rout=rr[rr.length-1];if(rout-rin<r.W*.7)continue;const e0=rs.find(e=>e.r===rin);let sw=((e0.a2-e0.a1)%360+360)%360;
+   ORD.elb.push({c:[a.x1,a.y1],rin,rout,a1:e0.a1,a2:e0.a2,sw:Math.round(sw),w:r.w,h:r.h,run:r})}}
+ // 꺾임 (호 없이 비스듬히 꺾임)
+ const bk=new Set();for(const r of R0)for(const[E,t]of[[r.E0,r.t0],[r.E1,r.t1]]){if(E.k!=='bend')continue;const p=ordPt(r,t,0);let best=null;for(const q of R0){if(q===r||ordPar(q.u,r.u,.02))continue;for(const tq of[q.t0,q.t1]){const pq=ordPt(q,tq,0),d=Math.hypot(pq[0]-p[0],pq[1]-p[1]);if(d<r.W*3&&(!best||d<best.d))best={q,d,pq}}}
+  if(!best)continue;const k=[r.no,best.q.no].sort().join('-');if(bk.has(k))continue;bk.add(k);const ang=Math.round(Math.acos(Math.min(1,Math.abs(r.u[0]*best.q.u[0]+r.u[1]*best.q.u[1])))/R);ORD.bend.push({p:[(p[0]+best.pq[0])/2,(p[1]+best.pq[1])/2],ang,w:r.w,h:r.h})}
+ // 레듀셔 (평면 폭이 달라지는 곳): 끝 모양이 red 인 곳과 가장 가까운 다른 덕트 끝
+ const rk=new Set();for(const r of R0)for(const[E,t]of[[r.E0,r.t0],[r.E1,r.t1]]){if(E.k!=='red')continue;const p=ordPt(r,t,0);let best=null;for(const q of R0){if(q===r||Math.abs(q.u[0]*r.u[0]+q.u[1]*r.u[1])<.86)continue;for(const[tq,Eq]of[[q.t0,q.E0],[q.t1,q.E1]]){if(!Eq||Eq.k!=='red')continue;const pq=ordPt(q,tq,0),d=Math.hypot(pq[0]-p[0],pq[1]-p[1]);if(d<1500&&(!best||d<best.d))best={q,d,pq}}}
+  if(!best)continue;const k=[r.no,best.q.no].sort().join('-');if(rk.has(k))continue;rk.add(k);ORD.red.push({p:[(p[0]+best.pq[0])/2,(p[1]+best.pq[1])/2],len:Math.round(best.d),w1:r.w,h1:r.h,w2:best.q.w,h2:best.q.h})}
+ // 경고 1: 엘보와 엘보 사이 단관이 100 이하
+ const faces=[];ORD.elb.forEach((g,i)=>{for(const a of[g.a1,g.a2]){const P=k=>[g.c[0]+k*Math.cos(a*R),g.c[1]-k*Math.sin(a*R)];const m=P((g.rin+g.rout)/2);faces.push({i,m,g})}});
+ for(let i=0;i<faces.length;i++)for(let j=i+1;j<faces.length;j++){const A=faces[i],B=faces[j];if(A.i===B.i)continue;const d=Math.hypot(A.m[0]-B.m[0],A.m[1]-B.m[1]);if(d>1&&d<=100)ORD.warn.push({p:[(A.m[0]+B.m[0])/2,(A.m[1]+B.m[1])/2],s:`엘보 사이 단관 ${Math.round(d)}mm — 너무 짧아요 (옆 단관을 늘리고 엘보 옮기기 검토)`})}
+ // 경고 2: 덕트가 다른 덕트를 비스듬히 관통 · 겹침
+ const inR=(r,p,m)=>{const t=ordPj(r,p),s=ordSj(r,p);return t>r.t0+m&&t<r.t1-m&&s>Math.min(r.sA,r.sB)+m&&s<Math.max(r.sA,r.sB)-m};
+ const pen=(r,q)=>{let n=0;const st=50;for(let t=q.t0;t<=q.t1;t+=st)if(inR(r,ordPt(q,t,0),40))n+=st;return n};
+ const bb=r=>{const P=[ordPt(r,r.t0,-r.W/2),ordPt(r,r.t0,r.W/2),ordPt(r,r.t1,-r.W/2),ordPt(r,r.t1,r.W/2)];return[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))]};const BB=R0.map(bb);
+ for(let i=0;i<R0.length;i++)for(let j=i+1;j<R0.length;j++){const a=BB[i],b=BB[j];if(a[0]>b[2]||b[0]>a[2]||a[1]>b[3]||b[1]>a[3])continue;const r=R0[i],q=R0[j];{const dt=Math.abs(r.u[0]*q.u[0]+r.u[1]*q.u[1]);if(dt>.985||dt<.17)continue}
+  const endIn=(r,q)=>inR(r,ordPt(q,q.t0,0),-200)||inR(r,ordPt(q,q.t1,0),-200);if(pen(r,q)>60&&pen(q,r)>60&&(endIn(r,q)||endIn(q,r))){for(const x of[r,q]){x.bad='겹침';x.on=false}const m=ordPt(q,(Math.max(q.t0,0)+q.t1)/2,0);let best=null;for(let t=q.t0;t<=q.t1;t+=50){const p=ordPt(q,t,0);if(inR(r,p,40)){best=p;break}}ORD.warn.push({p:best||m,s:`#${r.no}·#${q.no} 덕트가 겹쳐 지나가요 — 도면을 다시 그려야 해요`})}}
+ // 경고 2-2: 비스듬한 덕트가 다른 덕트를 뚫고 반대편으로 이어짐
+ for(const q of R0)for(const[t,dir]of[[q.t0,-1],[q.t1,1]]){const p=ordPt(q,t,0),dv=[q.u[0]*dir,q.u[1]*dir];for(const r of R0){if(r===q)continue;const dt=Math.abs(r.u[0]*q.u[0]+r.u[1]*q.u[1]);if(dt<.17||dt>.94)continue;const pr=ordPj(r,p),sr=ordSj(r,p)-r.off;if(pr<r.t0-50||pr>r.t1+50||Math.abs(sr)>r.W/2+q.W)continue;
+   const sin=Math.sqrt(1-dt*dt),f=[p[0]+dv[0]*(r.W/sin+250),p[1]+dv[1]*(r.W/sin+250)];const hit=ordSegs(f[0]-250,f[1]-250,f[0]+250,f[1]+250).some(s=>ordPar(s.u,q.u,.01)&&Math.abs(ordSj(q,s.a)-q.off)<=q.W/2+10&&s.L>150);
+   if(hit&&!q.bad){q.bad='관통';q.on=false;ORD.warn.push({p,s:`#${q.no} 덕트가 #${r.no} 덕트를 비스듬히 뚫고 지나가요 — 도면을 다시 그려야 해요`})}}}
+ for(const lb of ORD.failL)ORD.warn.push({p:lb.c,s:`'${lb.s}' 덕트를 못 찾았어요`,fail:true})}
+// 분기 묶기: 가까이 붙은 분기(양쪽 포함)는 하나로
+function ordBr(r,T){const o=ORD.o,br=r.B.map(b=>({a:Math.min(T(b.a),T(b.b)),b:Math.max(T(b.a),T(b.b)),parts:[{a:Math.min(T(b.a),T(b.b)),b:Math.max(T(b.a),T(b.b)),side:b.side,w:b.w}]})).sort((p,q)=>p.a-q.a);
+ const m=[];for(const z of br){const l=m[m.length-1];if(l&&z.a-l.b<Math.min(700,o.std/2)){l.b=Math.max(l.b,z.b);l.parts.push(...z.parts)}else m.push(z)}return m}
+// 자르기 계획: 조각 목록 [{a,b,len,k}]  k: S직관 C캡 R단관 T분기 D댐퍼 G고바이 X레듀셔 K구찌
+function ordPlan(r){ordFeat(r);const o=ORD.o,L0=Math.round(r.t1-r.t0);
+ let rev=r.rev;if(r.cap1&&!r.cap0)rev=true;else if(r.cap0&&!r.cap1)rev=false;const capFirst=rev?r.cap1:r.cap0,capLast=rev?r.cap0:r.cap1;
+ const T=t=>Math.round(rev?r.t1-t:t-r.t0);
+ const Ks=rev?r.K1:r.K0,Ke=rev?r.K0:r.K1;const zs=Ks!=null?Math.max(0,T(Ks)):0,ze=Ke!=null?Math.min(L0,T(Ke)):L0;
+ const all=r.F.map(f=>({...f,za:Math.min(T(f.a),T(f.b)),zb:Math.max(T(f.a),T(f.b))})).filter(f=>f.zb>0&&f.za<L0).sort((a,b)=>a.za-b.za);
+ const feats=all.filter(f=>f.za>=zs-5&&f.zb<=ze+5),inK=all.filter(f=>f.k==='D'&&!(f.za>=zs-5&&f.zb<=ze+5));
+ const br=ordBr(r,T).filter(z=>z.b>zs&&z.a<ze);
+ const out=[];let p=zs,first=true;if(zs>0)out.push({s:0,len:zs,k:'K'});
+ const fill=(e)=>{ // p→e 를 직관으로 채우고 남는 길이는 단관 하나로
+  while(e-p>3){const L=first&&capFirst?o.cap:o.std;if(e-p<=L+2){const rest=e-p;out.push({s:p,len:rest,k:Math.abs(rest-L)<=2?(first&&capFirst?'C':'S'):'R'});p=e;first=false;return}out.push({s:p,len:L,k:first&&capFirst?'C':'S'});p+=L;first=false}p=e};
+ const placeT=(z,e)=>{let bw,tl,s;for(let it=0;it<6;it++){bw=z.b-z.a;const need=bw+o.sib;tl=o.tee;if(need>o.tee)tl=Math.ceil(need/o.unit)*o.unit;tl=Math.min(tl,e-p);const fitS=p+tl>=z.b+o.sib/2,fitE=e-tl<=z.a-o.sib/2;s=fitS?p:fitE?e-tl:Math.round(z.b+o.sib/2-tl);s=Math.max(p,Math.min(s,e-tl,z.a));
+   const nb=br.find(b=>!b.done&&b!==z&&b.a>z.a&&b.a<e&&b.a-(s+tl)<o.min+o.sib/2);if(!nb)break;z.b=Math.max(z.b,nb.b);z.parts.push(...nb.parts);nb.done=true}
+  if(s>p&&s-p<=300&&first&&p<=zs+1){tl+=s-p;s=p}
+  if(e===ze&&e-(s+tl)>0&&e-(s+tl)<=300)tl=e-s;
+  if(s-p>3)fill(s);const sides=[...new Set(z.parts.map(x=>x.side))];out.push({s,len:tl,k:'T',bw:Math.round(bw),z,sides,endT:(s===zs&&capFirst)||(s+tl===ze&&capLast)});p=s+tl;first=false;z.done=true};
+ // 시작~e 자르기. last=false 면 마지막 남는 길이를 돌려줌
+ const cut=(e,last)=>{while(e-p>3){const z=br.find(b=>!b.done&&b.b>p+3&&b.a<e+5);const L=first&&capFirst?o.cap:o.std;
+   if(z&&p+L>z.a-o.sib/2){placeT(z,e);continue}
+   if(last&&capLast&&!z&&e-p>o.cap+2&&e-p<=o.cap+L+2){const s=e-o.cap;fill(s);out.push({s,len:o.cap,k:'C'});p=e;return 0}
+   if(e-p<=L+2){const rest=e-p;if(!last&&Math.abs(rest-L)>2)return rest;out.push({s:p,len:rest,k:Math.abs(rest-L)<=2?(first&&capFirst?'C':(last&&capLast&&Math.abs(rest-o.cap)<=2?'C':'S')):(last&&capLast&&Math.abs(rest-o.cap)<=2?'C':'R')});p=e;first=false;return 0}
+   out.push({s:p,len:L,k:first&&capFirst?'C':'S'});p+=L;first=false}return 0};
+ for(const f of feats){if(f.za<p-5)continue;
+  if(f.k==='G'||f.k==='X'){const rest=cut(f.za,false);
+   if(rest>0){if(o.std-rest<=o.push){out.push({s:p,len:o.std,k:'S'});p+=o.std}else{out.push({s:p,len:rest,k:'R'});p+=rest}}
+   const gl=f.k==='G'?(o.gob>0?o.gob:f.zb-f.za):Math.round(f.zb-f.za);if(gl>0){out.push(f.k==='G'?{s:p,len:gl,k:'G',ud:f.h}:{s:p,len:gl,k:'X',f});p+=gl}first=false}
+  else{const st=Math.max(p,Math.round((f.za+f.zb)/2-f.len/2));const rest=cut(st,false);if(rest>0){out.push({s:p,len:rest,k:'R'});p+=rest}out.push({s:p,len:f.len,k:'D',name:f.name});p+=f.len;first=false}}
+ if(ze-p>3)cut(ze,true);
+ if(ze<L0)out.push({s:ze,len:L0-ze,k:'K'});
+ for(const f of inK)out.push({s:f.za,len:f.len,k:'D',name:f.name,inK:true});
+ const P=out.map(x=>{const a=rev?r.t1-x.s-x.len:r.t0+x.s;return{...x,a,b:a+x.len}});
+ // 사이즈: 레듀셔(X)를 지나면 바뀜
+ const lbs=[...(r.lbs||[])].sort((p,q)=>p.t-q.t),Xs=P.filter(x=>x.k==='X').sort((p,q)=>p.a-q.a);
+ for(const x of P){let w=lbs.length?lbs[0].w:r.w,h=lbs.length?lbs[0].h:r.h;const tc=(x.a+x.b)/2;for(const X of Xs){if(x===X)break;if((X.a+X.b)/2<tc){w=X.f.w2;h=X.f.h2}}if(x.k==='X'){w=x.f.w1;h=x.f.h1}x.w=w;x.h=h}
+ P.sort((x,y)=>x.a-y.a);P.rev=rev;P.L0=L0;return P.filter(x=>x.len>0)}
+// 손으로 고친 길이 반영 (옆 조각 하나만 늘리고 줄임)
+const ORD_FIX='CTGDXK';
+function ordPlanE(r){const P=ordPlan(r);if(!r.ed||!r.ed.length)return P;const Q=P.filter(x=>!x.inK);
+ for(const e of r.ed){const x=Q[e.i];if(!x)continue;const d=e.len-x.len;x.len=e.len;if(e.k)x.k=e.k;x.ed=true;let j=-1;if(Q[e.i+1]&&!ORD_FIX.includes(Q[e.i+1].k))j=e.i+1;else if(Q[e.i-1]&&!ORD_FIX.includes(Q[e.i-1].k))j=e.i-1;else if(Q[e.i+1]&&Q[e.i+1].k!=='K')j=e.i+1;else if(Q[e.i-1]&&Q[e.i-1].k!=='K')j=e.i-1;if(j>=0){Q[j].len-=d;Q[j].ed=true}}
+ let t=Q.length?Q[0].a:r.t0;for(const x of Q){x.a=t;x.b=t+x.len;t=x.b}return Q.concat(P.filter(x=>x.inK)).sort((p,q)=>p.a-q.a)}
+const ORD_K={S:'직관',C:'캡',R:'단관',T:'T분기관',D:'댐퍼',G:'고바이',X:'레듀셔',K:'구찌',E:'엘보',A:'꺾임',Y:'레듀셔'};
+function ordRows(){ORD.o=ordOpt();const m=new Map(),f=new Map(),add=(k)=>f.set(k,(f.get(k)||0)+1);
+ for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;for(const x of ordPlanE(r)){if('SCR'.includes(x.k)){const k=`${x.w}|${x.h}|${x.len}`;m.set(k,(m.get(k)||0)+1)}else if(x.k==='K')add(`K|${x.w}|${x.h}||`);else if(x.k==='X')add(`X|${x.f.w1}|${x.f.h1}|${x.len}|→ ${x.f.w2}×${x.f.h2}`);else add(`${x.k}|${x.w}|${x.h}|${x.len}|${x.k==='D'?x.name:x.k==='T'?'분기폭 '+x.bw+(x.sides&&x.sides.length>1?' 양쪽':''):x.ud||''}`)}}
+ const inB=p=>{const B=ORD.box;return!B||(p[0]>=B[0]&&p[0]<=B[2]&&p[1]>=B[1]&&p[1]<=B[3])};
+ for(const g of ORD.elb)if(g.run.on&&inB(g.c))add(`E|${g.w}|${g.h}||R${Math.round(g.rin)} ${g.sw}°`);
+ for(const g of ORD.bend)if(inB(g.p))add(`A|${g.w}|${g.h}||${g.ang}°`);
+ for(const g of ORD.red)if(inB(g.p))add(`Y|${g.w1}|${g.h1}|${g.len}|→ ${g.w2}×${g.h2}`);
+ ORD.fit=[...f].map(([k,q])=>{const[t,w,h,len,note]=k.split('|');return{t,w:+w,h:+h,len:len===''?'':+len,note,q}}).sort((a,b)=>a.t.localeCompare(b.t)||b.w-a.w);
  return[...m].map(([k,q])=>{const[w,h,len]=k.split('|').map(Number);return{w,h,len,q}}).sort((a,b)=>b.w-a.w||b.h-a.h||b.len-a.len)}
-function ordRender(){const std=ordStd(),mw=+$('ordMin').value||200;const R0=ORD.runs;
- $('ordInfo').textContent=R0.length?`사이즈 글자 ${ORD.labels}개에서 직관 덕트 ${R0.length}개를 찾았어요${ORD.fail?` · 덕트와 짝을 못 지은 글자 ${ORD.fail}개`:''} · 상자처럼 짧은 ${R0.filter(r=>r.box).length}개는 빼 두었어요${ORD.box?` · 지정 영역 안 ${R0.filter(ordIn).length}개`:''}`:'① [덕트 찾기]를 누르세요';
- $('ordList').innerHTML=R0.map((r,i)=>{if(!ordIn(r))return'';const c=ordCut(r.L,std),warn=c.r&&c.r<mw;return`<tr data-i="${i}" class="${ORD.sel===i?'on':''}${r.on?'':' off'}"><td><input type="checkbox" data-on="${i}" ${r.on?'checked':''}></td><td>${r.no}</td><td>${r.w}×${r.h}${r.box?' <span class="warn" title="그릴·상자일 수 있어서 처음엔 빼 두었어요">상자?</span>':''}</td><td class="num">${c.L.toLocaleString()}</td><td class="num">${c.n}</td><td class="num${warn?' warn':''}">${c.r?(warn?'⚠ ':'')+c.r:'-'}</td><td><button data-rev="${i}" title="자르기 시작 방향 바꾸기">⇄</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">아직 없어요</td></tr>';
- const rows=ordRows();$('ordSum').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.w}×${x.h}</td><td class="num">${x.len}</td><td class="num">${x.q}</td></tr>`).join('')+`<tr class="tot"><td>합계</td><td></td><td class="num">${rows.reduce((t,x)=>t+x.q,0)}</td></tr>`:'<tr><td colspan="3" class="empty">-</td></tr>';reqDraw()}
-function drawORD(c){if(typeof ORD==='undefined'||!ORD.on||!ORD.runs.length)return;const std=ordStd(),mw=+$('ordMin').value||200;c.save();c.lineWidth=2;
- if(ORD.box){const[a,b]=W2S(ORD.box[0],ORD.box[1]),[d,f]=W2S(ORD.box[2],ORD.box[3]);c.save();c.setLineDash([8,5]);c.strokeStyle='#ffd600';c.strokeRect(a,b,d-a,f-b);c.restore()}
- ORD.runs.forEach((r,i)=>{if(!ordIn(r))return;if(!r.on)c.globalAlpha=.35;const hw=r.W/2,{c:ct,ts}=ordMarks(r,std);const sel=ORD.sel===i;
-  c.strokeStyle=sel?'#fff':'#00e676';c.beginPath();const P=(t,s)=>W2S(...ordPt(r,t,s));c.moveTo(...P(r.t0,-hw));c.lineTo(...P(r.t1,-hw));c.moveTo(...P(r.t0,hw));c.lineTo(...P(r.t1,hw));c.stroke();
-  c.strokeStyle='#ffd600';c.beginPath();ts.forEach(t=>{c.moveTo(...P(t,-hw));c.lineTo(...P(t,hw))});c.stroke();
-  const fs=Math.max(9,Math.min(14,r.W*view.s*.35));c.font=`bold ${fs}px sans-serif`;c.textAlign='center';c.textBaseline='middle';
-  for(let k=0;k+1<ts.length;k++){const len=Math.round(Math.abs(ts[k+1]-ts[k])),[x,y]=P((ts[k]+ts[k+1])/2,0);if(Math.abs(ts[k+1]-ts[k])*view.s<fs*2.2)continue;c.fillStyle=len<mw?'#ff9100':'#ffd600';c.fillText(len,x,y)}
-  if(sel||view.s*r.L>80){const[x,y]=P(r.t0,0);c.fillStyle='#00e676';c.font='bold 12px sans-serif';c.fillText('#'+r.no,x,y-14)}c.globalAlpha=1});c.restore()}
-function ordGo(i){const r=ORD.runs[i];if(!r)return;ORD.sel=i;const a=ordPt(r,r.t0,0),b=ordPt(r,r.t1,0),pad=Math.max(r.W*3,1500);const x0=Math.min(a[0],b[0])-pad,x1=Math.max(a[0],b[0])+pad,y0=Math.min(a[1],b[1])-pad,y1=Math.max(a[1],b[1])+pad;view.s=Math.min((SW-60)/(x1-x0),(SH-60)/(y1-y0));view.ox=(SW-(x1-x0)*view.s)/2-x0*view.s;view.oy=(SH-(y1-y0)*view.s)/2-y0*view.s;ordRender()}
-function ordCommit(){const std=ordStd(),add=[],circ=$('ordCirc').checked,off=+$('ordOff').value||250;addLayer('JW_발주','#ffd600');addLayer('JW_발주치수','#ff9100');
- const old=[...ents.values()].filter(e=>/^JW_발주/.test(e.ly));
- for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;const hw=r.W/2,{ts}=ordMarks(r,std);
-  for(let k=1;k+1<ts.length;k++){const a=ordPt(r,ts[k],-hw),b=ordPt(r,ts[k],hw);add.push({t:'line',x1:a[0],y1:a[1],x2:b[0],y2:b[1],ly:'JW_발주'})}
-  for(let k=0;k+1<ts.length;k++){const a=ordPt(r,ts[k],hw),b=ordPt(r,ts[k+1],hw),p=ordPt(r,(ts[k]+ts[k+1])/2,hw+off);add.push({t:'dim',x1:a[0],y1:a[1],x2:b[0],y2:b[1],px:p[0],py:p[1],dir:'a',th:dimTH,ly:'JW_발주치수'});
-   if(circ){const m=ordPt(r,(ts[k]+ts[k+1])/2,0);add.push({t:'circle',x1:m[0],y1:m[1],r:Math.max(40,Math.min(160,r.W*.28,Math.abs(ts[k+1]-ts[k])*.3)),ly:'JW_발주'})}}}
- if(!add.length){msg('넣을 덕트가 없어요');return}
- commit(add,old,'발주 치수');if(typeof renderLayers==='function')try{renderLayers()}catch(_){}
- msg(`도면에 발주 치수 ${add.filter(e=>e.t==='dim').length}개를 넣었어요 (레이어 JW_발주 · JW_발주치수, Ctrl+Z로 되돌리기)`)}
 function ordText(){return ordRows().map(x=>`${x.w} ${x.h} ${x.len} ${x.q}`).join('\n')}
+// 분기(T) 메이커 입력 숫자
+function ordTees(){const out=[];for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;const P=ordPlanE(r),rev=P.rev,d=rev?[-r.u[0],-r.u[1]]:r.u,rn=[-d[1],d[0]],mid=(r.sA+r.sB)/2;
+  P.forEach((x,i)=>{if(x.k!=='T'||!x.z)return;const parts=x.z.parts.map(pt=>{const so=pt.side?r.sB:r.sA,sg=so>mid?1:-1,on=[r.n[0]*sg,r.n[1]*sg],right=on[0]*rn[0]+on[1]*rn[1]>0;
+    const zc=(pt.a+pt.b)/2,tc=rev?r.t1-zc:r.t0+zc,op=ordPt(r,tc,so-r.off),oo=[op[0]+on[0]*300,op[1]+on[1]*300];let q=null,qd=1/0;
+    for(const s of ORD.runs){if(s===r)continue;for(const t of[s.t0,s.t1]){const e=ordPt(s,t,0),dd=Math.hypot(e[0]-oo[0],e[1]-oo[1]);if(dd<Math.max(s.W,700)&&dd<qd){qd=dd;q=s}}}
+    return{right,rr:Math.round(pt.a-x.s),ba:q?q.w:pt.w,bb:q?q.h:''}});
+   const R1=parts.find(p=>p.right),L1=parts.find(p=>!p.right),side=R1&&L1?'양쪽':R1?'오른쪽':'왼쪽',m=R1||L1,key=r.no+':'+i,ov=ORD.tov[key]||{};
+   out.push({key,run:r,i,v:Object.assign({a1:x.w,b1:x.h,l:x.len,side,rr:m.rr,ba:m.ba,bb:m.bb,lvl:'없음',rl:R1&&L1?L1.rr:'',ba2:R1&&L1?L1.ba:'',bb2:R1&&L1?L1.bb:'',cap:x.endT?'CAP':'열림'},ov)})})}return out}
+
+const ORD_C={S:'#ffd600',C:'#ffd600',R:'#ff9100',T:'#ff4dff',D:'#40c4ff',G:'#ff7043',X:'#b388ff',K:'#8d6e63',E:'#ff5252',A:'#ff5252',Y:'#b388ff'};
+const ORD_TF=[['a1','본관 폭'],['b1','본관 높이'],['l','본관 길이'],['side','분기 방향'],['rr','분기까지 거리'],['ba','분기 폭'],['bb','분기 높이'],['lvl','수평'],['rl','왼쪽 분기까지'],['ba2','왼쪽 분기 폭'],['bb2','왼쪽 분기 높이'],['cap','위쪽']];
+function ordRender(){ORD.o=ordOpt();const R0=ORD.runs,mw=ORD.o.min;
+ $('ordInfo').textContent=R0.length?`사이즈 글자 ${ORD.labels}개에서 덕트 ${R0.length}개를 찾았어요${ORD.fail?` · 못 찾은 글자 ${ORD.fail}개 (도면에 빨간 ?)`:''} · 상자처럼 짧은 ${R0.filter(r=>r.box).length}개는 빼 두었어요${ORD.box?` · 지정 영역 안 ${R0.filter(ordIn).length}개`:''}`:'① [덕트 찾기]를 누르세요';
+ $('ordUndo').disabled=!ORD.hist.length;$('ordRedo').disabled=!ORD.redo.length;
+ $('ordList').innerHTML=R0.map((r,i)=>{if(!ordIn(r))return'';const P=r.on?ordPlanE(r):[];const cnt=k=>P.filter(x=>x.k===k).length;const nS=cnt('S')+cnt('C');const rs=P.filter(x=>x.k==='R');const tags=[cnt('T')?`<span style="color:${ORD_C.T}">T${cnt('T')}</span>`:'',cnt('D')?`<span style="color:${ORD_C.D}">댐${cnt('D')}</span>`:'',cnt('G')?`<span style="color:${ORD_C.G}">고${cnt('G')}</span>`:'',cnt('X')?`<span style="color:${ORD_C.X}">레${cnt('X')}</span>`:'',cnt('K')?`<span style="color:${ORD_C.K}">구찌</span>`:'',cnt('C')?'캡':'',r.bad?`<span class="warn">⚠${r.bad}</span>`:''].filter(Boolean).join(' ');
+  return`<tr data-i="${i}" class="${ORD.sel===i?'on':''}${r.on?'':' off'}"><td><input type="checkbox" data-on="${i}" ${r.on?'checked':''}></td><td>${r.no}</td><td>${r.w}×${r.h}${r.box?' <span class="warn" title="그릴·상자일 수 있어서 처음엔 빼 두었어요">상자?</span>':''}</td><td class="num">${Math.round(r.L).toLocaleString()}</td><td class="num">${r.on?nS:'-'}</td><td class="num">${rs.map(x=>`<span class="${x.len<mw?'warn':''}">${x.len<mw?'⚠':''}${x.len}</span>`).join(' ')||'-'}</td><td>${tags}</td><td><button data-rev="${i}" title="자르기 시작 방향 바꾸기">⇄</button></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">아직 없어요</td></tr>';
+ const rows=ordRows();$('ordSum').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.w}×${x.h}</td><td class="num">${x.len}</td><td class="num">${x.q}</td></tr>`).join('')+`<tr class="tot"><td>합계</td><td></td><td class="num">${rows.reduce((t,x)=>t+x.q,0)}</td></tr>`:'<tr><td colspan="3" class="empty">-</td></tr>';
+ $('ordFit').innerHTML=ORD.fit.length?ORD.fit.map(x=>`<tr><td style="color:${ORD_C[x.t]}">${ORD_K[x.t]}</td><td>${x.w}×${x.h}</td><td class="num">${x.len}</td><td>${esc(x.note||'')}</td><td class="num">${x.q}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">-</td></tr>';
+ const TS=ordTees();ORD.teeL=TS;$('ordTeeN').textContent=TS.length?`(${TS.length}개)`:'';
+ $('ordTeeB').innerHTML=TS.length?TS.map((t,k)=>`<tr data-tk="${k}"><td><button data-tg="${k}" title="도면에서 보기">#${t.run.no}</button></td>${ORD_TF.map(([f])=>`<td><input data-tf="${f}" data-tk="${k}" value="${esc(String(t.v[f]??''))}" style="width:${f==='side'||f==='lvl'||f==='cap'?54:50}px"></td>`).join('')}</tr>`).join(''):`<tr><td colspan="${ORD_TF.length+1}" class="empty">T분기가 없어요</td></tr>`;
+ const W=ORD.warn.filter(w=>{const B=ORD.box;return!B||(w.p[0]>=B[0]&&w.p[0]<=B[2]&&w.p[1]>=B[1]&&w.p[1]<=B[3])});$('ordWarnN').textContent=W.filter(w=>!w.fail).length?`(${W.filter(w=>!w.fail).length}개)`:'';
+ const Wf=W.filter(w=>w.fail),Wn=W.filter(w=>!w.fail);$('ordWarn').innerHTML=(Wn.map(w=>`<li data-wk="${ORD.warn.indexOf(w)}" class="warn">⚠ ${esc(w.s)}</li>`).join('')+(Wf.length?`<li><details><summary>덕트와 짝을 못 지은 사이즈 글자 ${Wf.length}개 (도면에 작은 빨간 ? — 대부분 그릴·장비 글자예요)</summary>${Wf.slice(0,300).map(w=>`<div data-wk="${ORD.warn.indexOf(w)}" style="cursor:pointer;padding:2px 0">? ${esc(w.s)}</div>`).join('')}</details></li>`:''))||'<li class="empty">없어요</li>';reqDraw()}
+function drawORD(c){if(typeof ORD==='undefined'||!ORD.on||!ORD.runs.length)return;ORD.o=ordOpt();const mw=ORD.o.min;c.save();c.lineWidth=2;
+ if(ORD.box){const[a,b]=W2S(ORD.box[0],ORD.box[1]),[d,f]=W2S(ORD.box[2],ORD.box[3]);c.save();c.setLineDash([8,5]);c.strokeStyle='#ffd600';c.strokeRect(a,b,d-a,f-b);c.restore()}
+ const vb=[S2W(0,0),S2W(SW,SH)],vx0=Math.min(vb[0][0],vb[1][0]),vx1=Math.max(vb[0][0],vb[1][0]),vy0=Math.min(vb[0][1],vb[1][1]),vy1=Math.max(vb[0][1],vb[1][1]);const vis=(p,m)=>p[0]>vx0-m&&p[0]<vx1+m&&p[1]>vy0-m&&p[1]<vy1+m;
+ ORD.runs.forEach((r,i)=>{if(!ordIn(r))return;const A=ordPt(r,r.t0,0),Bp=ordPt(r,r.t1,0);if(Math.max(A[0],Bp[0])<vx0-r.W||Math.min(A[0],Bp[0])>vx1+r.W||Math.max(A[1],Bp[1])<vy0-r.W||Math.min(A[1],Bp[1])>vy1+r.W)return;
+  if(!r.on)c.globalAlpha=.35;const hw=r.W/2,sel=ORD.sel===i,P=(t,s)=>W2S(...ordPt(r,t,s));
+  c.strokeStyle=r.bad?'#ff5252':sel?'#fff':'#00e676';c.beginPath();c.moveTo(...P(r.t0,-hw));c.lineTo(...P(r.t1,-hw));c.moveTo(...P(r.t0,hw));c.lineTo(...P(r.t1,hw));c.stroke();
+  const fs=Math.max(9,Math.min(14,r.W*view.s*.35));c.font=`bold ${fs}px sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const pl=r.on?ordPlanE(r):[];for(const x of pl){const col=ORD_C[x.k];if(!'SCR'.includes(x.k)){c.fillStyle=col+'33';c.beginPath();c.moveTo(...P(x.a,-hw));c.lineTo(...P(x.b,-hw));c.lineTo(...P(x.b,hw));c.lineTo(...P(x.a,hw));c.closePath();c.fill()}
+   if(!x.inK){c.strokeStyle='#ffd600';c.beginPath();for(const t of[x.a,x.b]){c.moveTo(...P(t,-hw));c.lineTo(...P(t,hw))}c.stroke()}
+   if((x.b-x.a)*view.s<fs*2.2&&x.k!=='K')continue;const[mx,my]=P((x.a+x.b)/2,0);c.fillStyle=x.k==='R'&&x.len<mw?'#ff9100':x.ed?'#fff':col;c.fillText(x.k==='K'?'구찌':(x.k==='S'||x.k==='R'?'':ORD_K[x.k].replace('관','')+' ')+x.len,mx,my)}
+  if(r.B)for(const b of r.B){c.strokeStyle=ORD_C.T;c.lineWidth=3;c.beginPath();const so=b.side?(r.sB-r.off):(r.sA-r.off);c.moveTo(...P(b.a,so));c.lineTo(...P(b.b,so));c.stroke();c.lineWidth=2}
+  if(sel||view.s*r.L>80){const[x,y]=P(r.t0,0);c.fillStyle='#00e676';c.font='bold 12px sans-serif';c.fillText('#'+r.no,x,y-14)}c.globalAlpha=1});
+ c.font='bold 12px sans-serif';c.textAlign='center';c.textBaseline='middle';
+ for(const g of ORD.elb){if(!vis(g.c,g.rout*2))continue;const am=((g.a1+g.sw/2))*R,Pk=k=>W2S(g.c[0]+k*Math.cos(am),g.c[1]-k*Math.sin(am)),W=g.rout-g.rin;c.strokeStyle='#ff5252';c.lineWidth=1.5;c.beginPath();c.moveTo(...Pk(g.rin-W*.1));c.lineTo(...Pk(g.rout+W*.1));c.stroke();c.fillStyle='#ff8a80';c.fillText(`R${Math.round(g.rin)}${g.sw!==90?' '+g.sw+'°':''}`,...Pk(g.rout+W*.1+Math.max(150,16/view.s)))}
+ for(const g of ORD.bend){if(!vis(g.p,500))continue;c.fillStyle='#ff8a80';c.fillText(`꺾임 ${g.ang}°`,...W2S(...g.p))}
+ for(const g of ORD.red){if(!vis(g.p,500))continue;c.fillStyle=ORD_C.Y;c.fillText(`레듀셔 ${g.len}`,...W2S(...g.p))}
+ for(const w of ORD.warn){if(!vis(w.p,500))continue;const[x,y]=W2S(...w.p);c.strokeStyle='#ff1744';c.lineWidth=2.5;c.beginPath();const rr=w.fail?7:13;c.arc(x,y,rr,0,Math.PI*2);c.stroke();if(w.fail){c.font='bold 10px sans-serif'}c.fillStyle='#ff1744';c.font='bold 15px sans-serif';c.fillText(w.fail?'?':'!',x,y+1);if((!w.fail&&view.s>.02)||view.s>.12||ORD.wsel===w){c.font='bold 12px sans-serif';c.textAlign='left';c.fillText(w.s,x+17,y);c.textAlign='center'}}
+ c.restore()}
+// 실행취소 · 다시 실행 · 처음으로
+function ordSnap(){return{s:ORD.runs.map(r=>[r.on,r.rev,JSON.stringify(r.ed||[])]),box:ORD.box,tov:JSON.stringify(ORD.tov)}}
+function ordApply(S){S.s.forEach((v,i)=>{const r=ORD.runs[i];if(!r)return;r.on=v[0];r.rev=v[1];r.ed=JSON.parse(v[2])});ORD.box=S.box;ORD.tov=JSON.parse(S.tov)}
+function ordMark(label,put){ORD.hist.push({...ordSnap(),label,put:!!put});ORD.redo=[];if(ORD.hist.length>200)ORD.hist.shift()}
+function ordUndo(){const h=ORD.hist.pop();if(!h){msg('되돌릴 것이 없어요');return}const cur=ordSnap();if(h.put)undo();ordApply(h);ORD.redo.push({...cur,label:h.label,put:h.put});ordRender();msg('되돌림: '+h.label)}
+function ordRedoF(){const h=ORD.redo.pop();if(!h)return;const cur=ordSnap();if(h.put)redo();ordApply(h);ORD.hist.push({...cur,label:h.label,put:h.put});ordRender();msg('다시: '+h.label)}
+function ordReset(){if(ORD.runs.length&&!confirm('찾은 덕트·고친 길이를 모두 지우고 처음으로 돌아갈까요?\n(도면에 넣은 치수는 그대로예요 — 지우려면 [넣은 치수 지우기])'))return;Object.assign(ORD,{runs:[],box:null,hist:[],redo:[],warn:[],elb:[],bend:[],red:[],failL:[],tov:{},sel:-1});ordRender();msg('처음으로 돌아왔어요')}
+// 사이즈 글자 놓을 자리 (덕트 바깥, 겹치는 게 적은 쪽)
+function ordLabelPos(r,e,t,off){const hw=r.W/2,h=e.h||200,len=String(e.s).length*h*.62,cand=[-(hw+h*.9+60),hw+off+h*1.8,-(hw+off+h*1.8),hw+h*.9+60];let best=null;
+ for(const s of cand){const p=ordPt(r,t,s),q=[ordPt(r,t-len/2,s-h/2),ordPt(r,t+len/2,s+h/2)];let n=0;query(Math.min(q[0][0],q[1][0]),Math.min(q[0][1],q[1][1]),Math.max(q[0][0],q[1][0]),Math.max(q[0][1],q[1][1]),x=>{if(x.id!==e.id&&isVis(x))n++});if(!best||n<best.n)best={p,n}}return best.p}
+function ordCommit(){ORD.o=ordOpt();const add=[],circ=$('ordCirc').checked,off=+$('ordOff').value||250;addLayer('JW_발주','#ffd600');addLayer('JW_발주치수','#ff9100');
+ const old=[...ents.values()].filter(e=>/^JW_발주/.test(e.ly));let nd=0,nm=0;const th=Math.max(80,dimTH*.8),rot=ang=>{let q=((ang%360)+360)%360;if(q>90&&q<=270)q-=180;return q};
+ for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;const hw=r.W/2,pl=ordPlanE(r),ang=rot(Math.atan2(-r.u[1],r.u[0])/R);
+  pl.forEach((x,k)=>{if(x.inK){const m=ordPt(r,(x.a+x.b)/2,0);add.push({t:'text',x1:m[0],y1:m[1],h:th,s:`${x.name}`,rot:ang,ha:'c',va:'m',ly:'JW_발주'});return}
+   if(k>0){const a=ordPt(r,x.a,-hw),b=ordPt(r,x.a,hw);add.push({t:'line',x1:a[0],y1:a[1],x2:b[0],y2:b[1],ly:'JW_발주'})}
+   const m=ordPt(r,(x.a+x.b)/2,0);
+   if(x.k==='K'){add.push({t:'text',x1:m[0],y1:m[1],h:th,s:'구찌',rot:ang,ha:'c',va:'m',ly:'JW_발주'});return}
+   const a=ordPt(r,x.a,hw),b=ordPt(r,x.b,hw),p=ordPt(r,(x.a+x.b)/2,hw+off);add.push({t:'dim',x1:a[0],y1:a[1],x2:b[0],y2:b[1],px:p[0],py:p[1],dir:'a',th:dimTH,ly:'JW_발주치수'});nd++;
+   if(circ&&(x.k==='S'||x.k==='C'||x.k==='R'))add.push({t:'circle',x1:m[0],y1:m[1],r:Math.max(40,Math.min(160,r.W*.28,(x.b-x.a)*.3)),ly:'JW_발주'});
+   if(!'SR'.includes(x.k))add.push({t:'text',x1:m[0],y1:m[1],h:th,s:x.k==='D'?`${x.name} ${x.len}`:x.k==='T'?`T분기 ${x.len}`:x.k==='G'?`고바이 ${x.len}${x.ud?' '+x.ud:''}`:x.k==='X'?`레듀셔 ${x.len}`:`캡 ${x.len}`,rot:ang,ha:'c',va:'m',ly:'JW_발주'})});
+  // 사이즈 글자는 덕트 바깥으로
+  for(const id of r.tids){const e=id!=null&&ents.get(id);if(!e||e.t!=='text'||e.bi!==undefined||old.includes(e))continue;const L=layers.get(e.ly);if(L&&L.lock)continue;
+   let t=ordPj(r,[e.x1,e.y1]);t=Math.max(r.t0+Math.min(300,r.L/2),Math.min(r.t1-Math.min(300,r.L/2),t));const p=ordLabelPos(r,e,t,off);const n={...e,x1:p[0],y1:p[1],rot:ang,ha:'c',va:'m'};delete n.id;delete n.st;delete n.b;add.push(n);old.push(e);nm++}}
+ const inB=p=>{const B=ORD.box;return!B||(p[0]>=B[0]&&p[0]<=B[2]&&p[1]>=B[1]&&p[1]<=B[3])};
+ for(const g of ORD.elb){if(!g.run.on||!inB(g.c))continue;const am=(g.a1+g.sw/2)*R,W=g.rout-g.rin,Pk=k=>[g.c[0]+k*Math.cos(am),g.c[1]-k*Math.sin(am)],a=Pk(g.rin-W*.1),b=Pk(g.rout+W*.1),tp=Pk(g.rout+W*.1+th*2.2);add.push({t:'line',x1:a[0],y1:a[1],x2:b[0],y2:b[1],ly:'JW_발주',col:'#ff5252'});add.push({t:'text',x1:tp[0],y1:tp[1],h:th,s:`R${Math.round(g.rin)}${g.sw!==90?' '+g.sw+'°':''}`,rot:rot(am/R),ha:'c',va:'m',ly:'JW_발주',col:'#ff5252'})}
+ for(const g of ORD.bend){if(!inB(g.p))continue;add.push({t:'text',x1:g.p[0],y1:g.p[1],h:th,s:`${g.ang}°`,rot:0,ha:'c',va:'m',ly:'JW_발주',col:'#ff5252'})}
+ for(const g of ORD.red){if(!inB(g.p))continue;add.push({t:'text',x1:g.p[0],y1:g.p[1],h:th,s:`레듀셔 ${g.len}`,rot:0,ha:'c',va:'m',ly:'JW_발주'})}
+ if(!add.length){msg('넣을 덕트가 없어요');return}
+ ordMark('도면에 치수 넣기',true);commit(add,old,'발주 치수');if(typeof renderLayers==='function')try{renderLayers()}catch(_){}ordRender();
+ msg(`도면에 발주 치수 ${nd}개를 넣었어요${nm?` · 사이즈 글자 ${nm}개를 덕트 밖으로 옮겼어요`:''} (되돌리기는 [실행취소])`)}
+function ordGo(i){const r=ORD.runs[i];if(!r)return;ORD.sel=i;const a=ordPt(r,r.t0,0),b=ordPt(r,r.t1,0),pad=Math.max(r.W*3,1500);ordZoom(Math.min(a[0],b[0])-pad,Math.min(a[1],b[1])-pad,Math.max(a[0],b[0])+pad,Math.max(a[1],b[1])+pad);ordRender()}
+function ordZoom(x0,y0,x1,y1){view.s=Math.min((SW-60)/(x1-x0),(SH-60)/(y1-y0));view.ox=(SW-(x1-x0)*view.s)/2-x0*view.s;view.oy=(SH-(y1-y0)*view.s)/2-y0*view.s;reqDraw()}
 function ordLyFill(){const cnt=new Map();for(const e of ents.values()){if(e.t==='line'||e.t==='pl')cnt.set(e.ly,(cnt.get(e.ly)||0)+1)}const sel=$('ordLy'),cur=sel.value;sel.innerHTML='<option value="">자동 (켜진 레이어, 건축·기둥·그릴 제외)</option>'+[...cnt].filter(([l])=>!/^JW_발주/.test(l)).sort((a,b)=>a[0].localeCompare(b[0])).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');sel.value=cur}
 function openORD(){$('ord').hidden=false;ORD.on=true;ordLyFill();ordRender()}
+// 찾기 전 길이 고르는 창
+const ORD_OK=['ordStd','ordStdC','ordCap','ordTee','ordSib','ordUnit','ordGob','ordPush','ordDmp','ordSmd','ordMin'];
+function ordLoadOpt(){try{const o=JSON.parse(localStorage.getItem('jwOrdOpt')||'null');if(o)for(const k of ORD_OK)if(o[k]!=null&&$(k))$(k).value=o[k]}catch(_){}$('ordStdC').hidden=$('ordStd').value!=='c'}
+function ordSaveOpt(){const o={};for(const k of ORD_OK)o[k]=$(k).value;try{localStorage.setItem('jwOrdOpt',JSON.stringify(o))}catch(_){}}
+function ordPreOpen(){for(const k of ORD_OK)$('p_'+k).value=$(k).value;$('p_ordStdC').hidden=$('p_ordStd').value!=='c';$('ordPre').hidden=false;setTimeout(()=>$('p_ordStd').focus(),30)}
+function ordRun(){ORD.ly=$('ordLy').value||null;$('ordInfo').textContent='찾는 중…';setTimeout(()=>{try{ordFind();ORD.sel=-1;ordRender();msg(`덕트 ${ORD.runs.length}개를 찾았어요 (직관 ${ordStd()} · 캡 ${$('ordCap').value} · T분기 ${$('ordTee').value})`)}catch(e){$('ordInfo').textContent='찾지 못했어요: '+e.message;console.error(e)}},30)}
+ordLoadOpt();
 
 $('ordOpen').onclick=openORD;
-$('ordBox').onclick=()=>{startCmd('ORDBOX')};$('ordAll').onclick=()=>{ORD.box=null;ordRender()};
+(()=>{const g=$('ordGrip'),P=$('ord');try{const w=+localStorage.getItem('jwOrdW');if(w>=360)P.style.width=Math.min(w,innerWidth-40)+'px'}catch(_){}
+ g.addEventListener('pointerdown',e=>{e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add('on');const x0=e.clientX,w0=P.offsetWidth;
+  const mv=ev=>{P.style.width=Math.max(360,Math.min(innerWidth-40,w0+(x0-ev.clientX)))+'px'};
+  const up=()=>{g.classList.remove('on');g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);try{localStorage.setItem('jwOrdW',P.offsetWidth)}catch(_){}};
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up)})})();
+$('ordBox').onclick=()=>{startCmd('ORDBOX')};$('ordAll').onclick=()=>{if(ORD.box)ordMark('영역 지정 풀기');ORD.box=null;ordRender()};
 $('ordX').onclick=()=>{$('ord').hidden=true;ORD.on=false;reqDraw()};
-$('ordStd').onchange=()=>{$('ordStdC').hidden=$('ordStd').value!=='c';ordRender()};$('ordStdC').oninput=ordRender;$('ordMin').oninput=ordRender;
+$('ordStd').onchange=()=>{$('ordStdC').hidden=$('ordStd').value!=='c';ordSaveOpt();ordRender()};$('ordStdC').oninput=()=>{ordSaveOpt();ordRender()};$('ordMin').oninput=()=>{ordSaveOpt();ordRender()};['ordCap','ordTee','ordDmp','ordSmd','ordGob','ordPush','ordSib','ordUnit'].forEach(id=>$(id).oninput=$(id).onchange=()=>{ordSaveOpt();ORD.runs.forEach(r=>r.F=null);ordRender()});
 $('ordLy').onchange=()=>{ORD.ly=$('ordLy').value||null;ORD.runs=[];ordRender()};
-$('ordFind').onclick=()=>{ORD.ly=$('ordLy').value||null;$('ordInfo').textContent='찾는 중…';setTimeout(()=>{try{ordFind();ORD.sel=-1;ordRender();msg(`덕트 ${ORD.runs.length}개를 찾았어요`)}catch(e){$('ordInfo').textContent='찾지 못했어요: '+e.message}},30)};
+$('ordFind').onclick=ordPreOpen;
+$('p_ordStd').onchange=()=>{$('p_ordStdC').hidden=$('p_ordStd').value!=='c'};
+$('ordPreGo').onclick=()=>{for(const k of ORD_OK)$(k).value=$('p_'+k).value;$('ordStdC').hidden=$('ordStd').value!=='c';ordSaveOpt();$('ordPre').hidden=true;ordRun()};
+$('ordPreNo').onclick=$('ordPreX').onclick=()=>{$('ordPre').hidden=true};
+$('ordPre').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ordPreGo').click()}if(e.key==='Escape'){e.preventDefault();$('ordPre').hidden=true}});
+
+// ===== 덕트 발주 메이커로 보내기 =====
+function ordMakerData(){ORD.o=ordOpt();const st=ordRows().map(x=>({a:x.w,b:x.h,len:x.len,qty:x.q})),bd=[],agg=new Map(),put=(p,q)=>{const k=JSON.stringify(p);agg.set(k,(agg.get(k)||0)+(q||1))};
+ for(const t of ordTees()){const v=t.v;bd.push({type:'tee',a1:v.a1,b1:v.b1,l:v.l,side:v.side,rr:v.rr,ba:v.ba,bb:v.bb,lvl:v.lvl,rl:v.rl,ba2:v.ba2,bb2:v.bb2,cap:v.cap,qty:1,memo:'지운CAD #'+t.run.no})}
+ for(const f of ORD.fit){const note=String(f.note||'');
+  if(f.t==='G'){const m=note.match(/(\d+)/);put({type:'offset',a:f.w,b:f.h,l:f.len,h:m?+m[1]:'',lvl:'없음'},f.q)}
+  else if(f.t==='E'){const m=note.match(/R(\d+)\s+(\d+)/);put({type:'elbow',a:f.w,b:f.h,r:m?+m[1]:'',ang:m?m[2]:'90'},f.q)}
+  else if(f.t==='A'){put({type:'elbow',a:f.w,b:f.h,ang:String(parseInt(note)||'')},f.q)}
+  else if(f.t==='X'||f.t==='Y'){const m=note.match(/(\d+)\s*×\s*(\d+)/);put({type:'reducer',a2:f.w,b2:f.h,a1:m?+m[1]:'',b1:m?+m[2]:'',l:f.len,ecc:'중심'},f.q)}
+  else if(f.t==='K')put({type:'etc',text:`구찌\n${f.w} X ${f.h}`},f.q);
+  else if(f.t==='D')put({type:'etc',text:`${note} ${f.len}\n${f.w} X ${f.h}`},f.q)}
+ for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;for(const x of ordPlanE(r))if(x.k==='C')put({type:'cap',a:x.w,b:x.h},1)}
+ for(const[k,q]of agg)bd.push({...JSON.parse(k),qty:q});
+ let zone='';try{zone=(document.title||'').replace(/\s*[-—·|].*$/,'').replace(/\.(dxf|dwg)$/i,'')}catch(_){}return{v:1,src:'지운CAD',st,bd,zone:''}}
+function ordSend(){if(!ORD.runs.length){msg('먼저 ① 덕트 찾기를 눌러주세요');return}const D=ordMakerData();if(!D.st.length&&!D.bd.length){msg('보낼 덕트가 없어요');return}
+ try{localStorage.setItem('jwcad-send',JSON.stringify({at:Date.now(),data:D}))}catch(_){}ORD.sendData=D;
+ const w=window.open('maker.html#jwcad','jwmaker');if(!w){alert('새 창이 막혔어요.\n주소창 오른쪽의 [팝업 차단] 표시를 눌러 "항상 허용"을 고른 뒤 다시 눌러 주세요.');return}
+ msg(`덕트 발주 메이커로 보냈어요 — 직관 ${D.st.length}줄 · 곡관 ${D.bd.length}개${ORD.box?' (지정 영역만)':''}`)}
+window.addEventListener('message',e=>{if(e.data==='jwcad-ready'&&ORD.sendData&&e.source)try{e.source.postMessage({jwcad:ORD.sendData},'*')}catch(_){}});
+$('ordSend').onclick=ordSend;
+$('ordUndo').onclick=ordUndo;$('ordRedo').onclick=ordRedoF;$('ordReset').onclick=ordReset;
 $('ordPut').onclick=()=>{if(!ORD.runs.length){msg('먼저 ① 덕트 찾기를 눌러주세요');return}ordCommit();reqDraw()};
 $('ordClr').onclick=()=>{const old=[...ents.values()].filter(e=>/^JW_발주/.test(e.ly));if(!old.length){msg('지울 발주 치수가 없어요');return}commit([],old,'발주 치수 지우기');msg(`발주 치수 ${old.length}개를 지웠어요`);reqDraw()};
 $('ordCopy').onclick=async()=>{const t=ordText();if(!t){msg('발주할 덕트가 없어요');return}try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}msg('복사했어요 → 발주서 메이커 [2. 직관] → "여러 줄 한꺼번에 붙여넣기"에 붙여넣고 [붙여넣은 내용 넣기]');alert('복사했어요!\n\n발주서 메이커 → [2. 직관] 탭 → "여러 줄 한꺼번에 붙여넣기" 칸에 붙여넣고\n[붙여넣은 내용 넣기]를 누르세요.\n\n('+ordRows().length+'줄 · 폭 높이 길이 수량)')};
-$('ordList').addEventListener('click',e=>{const on=e.target.closest('[data-on]');if(on){const r=ORD.runs[+on.dataset.on];r.on=on.checked;ordRender();return}const rv=e.target.closest('[data-rev]');if(rv){const r=ORD.runs[+rv.dataset.rev];r.rev=!r.rev;ordRender();return}const tr=e.target.closest('tr[data-i]');if(tr)ordGo(+tr.dataset.i)});
+$('ordList').addEventListener('click',e=>{const on=e.target.closest('[data-on]');if(on){const r=ORD.runs[+on.dataset.on];ordMark(on.checked?'덕트 넣기':'덕트 빼기');r.on=on.checked;ordRender();return}const rv=e.target.closest('[data-rev]');if(rv){const r=ORD.runs[+rv.dataset.rev];ordMark('자르는 방향 바꾸기');r.rev=!r.rev;r.ed=[];ordRender();return}const tr=e.target.closest('tr[data-i]');if(tr)ordGo(+tr.dataset.i)});
+$('ordTeeB').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(!b)return;const t=ORD.teeL[+b.dataset.tg];if(!t)return;const r=t.run,x=ordPlanE(r)[t.i];ORD.sel=ORD.runs.indexOf(r);const a=ordPt(r,x.a,0),c=ordPt(r,x.b,0),pad=Math.max(r.W*2.5,1500);ordZoom(Math.min(a[0],c[0])-pad,Math.min(a[1],c[1])-pad,Math.max(a[0],c[0])+pad,Math.max(a[1],c[1])+pad);ordRender()});
+$('ordTeeB').addEventListener('change',e=>{const i=e.target.closest('[data-tf]');if(!i)return;const t=ORD.teeL[+i.dataset.tk];if(!t)return;ordMark('분기 숫자 고치기');(ORD.tov[t.key]=ORD.tov[t.key]||{})[i.dataset.tf]=i.value;t.v[i.dataset.tf]=i.value});
+$('ordWarn').addEventListener('click',e=>{if(e.target.closest('summary'))return;const li=e.target.closest('[data-wk]');if(!li)return;const w=ORD.warn[+li.dataset.wk];if(!w)return;ORD.wsel=w;ordZoom(w.p[0]-2500,w.p[1]-1800,w.p[0]+2500,w.p[1]+1800)});
+// 조각 숫자 더블클릭 → 길이·종류 고치기
+cv.addEventListener('dblclick',e=>{if(!ORD.on||!ORD.runs.length||cmd)return;const w=S2W(e.offsetX,e.offsetY);
+ for(const r of ORD.runs){if(!r.on||!ordIn(r))continue;const t=ordPj(r,w),s=ordSj(r,w)-r.off;if(Math.abs(s)>r.W/2||t<r.t0||t>r.t1)continue;const Q=ordPlanE(r).filter(x=>!x.inK),i=Q.findIndex(x=>t>=x.a&&t<=x.b);if(i<0)continue;const x=Q[i];if(x.k==='K'){msg('구찌는 길이를 적지 않아요');return}
+  e.preventDefault();e.stopPropagation();const v=prompt(`#${r.no} ${x.w}×${x.h} · ${ORD_K[x.k]} ${x.len}\n\n새 길이를 넣으세요 (바로 옆 조각 하나만 늘거나 줄어요)\n종류도 바꾸려면 앞에 적기: 직관 / 단관 / 캡 / 고바이 / T분기\n예) 1300   또는   캡 1450`,String(x.len));if(v==null)return;
+  const m=v.trim().match(/^(직관|단관|캡|고바이|T분기|T)?\s*(\d+)$/i);if(!m){msg('숫자를 이해하지 못했어요');return}const K={직관:'S',단관:'R',캡:'C',고바이:'G',T분기:'T',T:'T',t:'T'}[m[1]||'']||null;
+  ordMark('조각 길이 고치기');r.ed=(r.ed||[]).concat([{i,len:+m[2],k:K}]);ordRender();const nQ=ordPlanE(r).filter(y=>!y.inK),bad=nQ.find(y=>y.ed&&y.len<ORD.o.min&&y!==nQ[i]);msg(bad?`⚠ 옆 조각이 ${bad.len}mm로 짧아졌어요`:`#${r.no} 조각을 ${m[2]}으로 고쳤어요`);return}},true);
 
 /* ===== 도면에서 집어서 산출 (표시 모드) ===== */
 var PK={on:false,cur:null,list:[]};
@@ -1013,7 +1313,7 @@ function buildDXF(){const o=[];const P=(...a)=>{for(const v of a)o.push(String(v
   case'arc':head('ARC',e);P(10,f(e.x1),20,f(-e.y1),30,0,40,f(e.r),50,f(e.a1),51,f(e.a2));break;
   case'text':{head('TEXT',e);P(10,f(e.x1),20,f(-e.y1),30,0,40,f(e.h),1,dxfStr(e.s));if(e.rot)P(50,f(e.rot));if(e.ha||e.va){P(72,e.ha==='c'?1:e.ha==='r'?2:0,11,f(e.x1),21,f(-e.y1),31,0,73,e.va==='t'?3:e.va==='m'?2:e.va==='b'?1:0)}break}
   case'fill':for(const p of e.rs){if(p.length===8){head('SOLID',e);P(10,f(p[0]),20,f(-p[1]),30,0,11,f(p[2]),21,f(-p[3]),31,0,12,f(p[6]),22,f(-p[7]),32,0,13,f(p[4]),23,f(-p[5]),33,0)}else if(p.length===6){head('SOLID',e);P(10,f(p[0]),20,f(-p[1]),30,0,11,f(p[2]),21,f(-p[3]),31,0,12,f(p[4]),22,f(-p[5]),32,0,13,f(p[4]),23,f(-p[5]),33,0)}else poly(e,p,1)}break;
-  case'dim':{const g=dimGeom(e);line(e,e.x1,e.y1,g.a[0],g.a[1]);line(e,e.x2,e.y2,g.b[0],g.b[1]);line(e,g.a[0],g.a[1],g.b[0],g.b[1]);const t=e.th*.4;for(const q of[g.a,g.b])line(e,q[0]-t,q[1]+t,q[0]+t,q[1]-t);
+  case'dim':{const DP=dimParts(e),g=DP.g;for(const q of DP.lines)line(e,q[0],q[1],q[2],q[3]);for(const q of DP.tris){line(e,q[0],q[1],q[2],q[3]);line(e,q[2],q[3],q[4],q[5]);line(e,q[4],q[5],q[0],q[1])}for(const q of DP.dots){for(let k=0;k<8;k++){const a1=k*Math.PI/4,a2=(k+1)*Math.PI/4;line(e,q[0]+q[2]*Math.cos(a1),q[1]+q[2]*Math.sin(a1),q[0]+q[2]*Math.cos(a2),q[1]+q[2]*Math.sin(a2))}}
    let ang=Math.atan2(-(g.b[1]-g.a[1]),g.b[0]-g.a[0])/R;if(ang>90)ang-=180;if(ang<-90)ang+=180;const mx=(g.a[0]+g.b[0])/2,my=(g.a[1]+g.b[1])/2,nx=-Math.sin(ang*R)*e.th*.8,ny=-Math.cos(ang*R)*e.th*.8;text(e,mx+nx,my+ny,e.th,String(Math.round(g.v)),ang,true);break}
   case'duct':{const[L,Rr]=ductSides(e);poly(e,L,0);poly(e,Rr,0);const n=L.length;line(e,L[0],L[1],Rr[0],Rr[1]);line(e,L[n-2],L[n-1],Rr[n-2],Rr[n-1]);const p=e.p;
    for(let i=0;i+3<p.length;i+=2){const len=Math.hypot(p[i+2]-p[i],p[i+3]-p[i+1]);if(len<e.w)continue;let ang=Math.atan2(-(p[i+3]-p[i+1]),p[i+2]-p[i])/R;if(ang>90)ang-=180;if(ang<-90)ang+=180;text(e,(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2,Math.min(e.w*.3,300),`${e.w}x${e.h}`,ang,true)}break}}}
@@ -1258,7 +1558,7 @@ Object.assign(CMDS,{
  QLEADER(){return{pts:[],raw(){return this.txt},prompt(){return this.txt?'지시선 글자 (Enter 확정):':!this.pts.length?'화살표 끝점:':'다음 점 (Enter=글자 입력):'},
   point(w){if(this.txt)return;this.pts.push(w);this.base=w},
   text(s){if(!this.txt)return;this.make(s.trim());return true},enter(){if(this.txt){this.make('');return}if(this.pts.length<2){endCmd();return}this.txt=true},
-  make(s){const g=gid(),P={ly:layers.has('DIM')?'DIM':curLayer,g},h=dimTH,p=this.pts,add=[{t:'pl',p:p.flat(),...P},arrowPl(p[0],p[1],h*.9,P)];
+  make(s){const g=gid(),P={ly:dimLy(),g},h=dimTH,p=this.pts,add=[{t:'pl',p:p.flat(),...P},arrowPl(p[0],p[1],h*.9,P)];
    if(s){const L=p[p.length-1],prev=p[p.length-2],right=L[0]>=prev[0],tw=s.length*h*.8;add.push({t:'text',x1:right?L[0]+h*.4:L[0]-h*.4-tw,y1:L[1]+h*.45,h,s,rot:0,...P})}commit(add,[],'지시선');endCmd()},
   preview(c,w){if(!this.pts.length||this.txt)return;const a=W2S(...this.pts[this.pts.length-1]),b=W2S(...w);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}}},
  DIMRADIUS(){return radDim(false)},DIMDIAMETER(){return radDim(true)},
@@ -1267,7 +1567,7 @@ Object.assign(CMDS,{
   mk(w){const X=this.X,r=Math.max(dst(X,w),1e-6),a1=ad(X,this.k1),a2=ad(X,this.k2),aw=ad(X,w);
    const dirs=[a1,(a1+180)%360];const dirs2=[a2,(a2+180)%360];let best=null;for(const s of dirs)for(const t of dirs2){for(const[f,g]of[[s,t],[t,s]]){let sw=(g-f+360)%360;if(sw>180)continue;const rel=(aw-f+360)%360;if(rel<=sw&&(!best||true)){best={f,g,sw}}}}
    if(!best){let sw=(a2-a1+360)%360;best=sw<=180?{f:a1,g:a2,sw}:{f:a2,g:a1,sw:360-sw}}
-   const P={ly:layers.has('DIM')?'DIM':curLayer},mid=best.f+best.sw/2,tp=onArc(X,r+dimTH*.9,mid);const s=fmt1(best.sw)+'°';
+   const P={ly:dimLy()},mid=best.f+best.sw/2,tp=onArc(X,r+dimTH*.9,mid);const s=fmt1(best.sw)+'°';
    return[{t:'arc',x1:X[0],y1:X[1],r,a1:best.f,a2:best.g,...P},{t:'text',x1:tp[0]-s.length*dimTH*.35,y1:tp[1]+dimTH*.45,h:dimTH,s,rot:0,...P}]},
   point(w){if(!this.e2)return;const g=gid(),l=this.mk(w).map(e=>({...e,g}));commit(l,[],'각도 치수');endCmd()},
   preview(c,w){if(!this.e2||!this.X)return;ghost(c,this.mk(w),0,0)}}},
@@ -1348,7 +1648,7 @@ function cornerJoin(e1,k1,e2,k2,rad,cha){const A1=[e1.x1,e1.y1],B1=[e1.x2,e1.y2]
  return{add:[{t:'line',x1:s1.far[0],y1:s1.far[1],x2:T1[0],y2:T1[1],...P1},{t:'line',x1:s2.far[0],y1:s2.far[1],x2:T2[0],y2:T2[1],...P2},{t:'arc',x1:C[0],y1:C[1],r:rad,a1,a2,...P1}],del:[e1,e2]}}
 function radDim(dia){return{pick:true,get pick(){return !this.e},prompt(){return !this.e?`${dia?'지름':'반지름'} 치수 — 원이나 호 클릭:`:'글자 위치 클릭:'},
  click(sp){const e=hitTest(sp);if(!e||(e.t!=='circle'&&e.t!=='arc')){msg('원이나 호를 클릭하세요');return}this.e=e},
- mk(w){const e=this.e,C=[e.x1,e.y1],u=unit(w[0]-C[0],w[1]-C[1]),E=[C[0]+u[0]*e.r,C[1]+u[1]*e.r],P={ly:layers.has('DIM')?'DIM':curLayer},h=dimTH,s=(dia?'Ø':'R')+fmt1(dia?e.r*2:e.r),l=[];
+ mk(w){const e=this.e,C=[e.x1,e.y1],u=unit(w[0]-C[0],w[1]-C[1]),E=[C[0]+u[0]*e.r,C[1]+u[1]*e.r],P={ly:dimLy()},h=dimTH,s=(dia?'Ø':'R')+fmt1(dia?e.r*2:e.r),l=[];
   if(dia){const F=[C[0]-u[0]*e.r,C[1]-u[1]*e.r];const far=dst(C,w)>e.r?w:E;l.push({t:'line',x1:F[0],y1:F[1],x2:far[0],y2:far[1],...P},arrowPl(E,C,h*.9,P),arrowPl(F,C,h*.9,P))}
   else{const st=dst(C,w)>e.r?w:C;l.push({t:'line',x1:st[0],y1:st[1],x2:E[0],y2:E[1],...P},arrowPl(E,dst(C,w)>e.r?w:C,h*.9,P))}
   const right=w[0]>=C[0];l.push({t:'text',x1:right?w[0]+h*.3:w[0]-h*.3-s.length*h*.75,y1:w[1]-h*.3,h,s,rot:0,...P});return l},
@@ -1599,7 +1899,7 @@ function qtoXlsx(){const r=QV.res;if(!r)return;const d=new Date(),ds=`${d.getFul
  const blob=makeXlsx([{name:'발주서',rows:A,cols:[14,14,12,11,11,11,13,12,12,11,11],style}]);const nm=(docName||'도면').replace(/\.dxf$/i,'')+`_발주서_${ds}.xlsx`;download(nm,blob);msg('엑셀 발주서 저장: '+nm)}
 function drawQV(c){if(!QV.on||!QV.ducts.length)return;c.save();c.lineCap='butt';c.lineJoin='miter';for(const d of QV.ducts){const w=Math.max(2,d.w*view.s);c.strokeStyle=d.guess?'rgba(255,170,60,.32)':'rgba(80,220,120,.30)';c.lineWidth=w;c.beginPath();for(let i=0;i<d.p.length;i+=2){const q=W2S(d.p[i],d.p[i+1]);i?c.lineTo(...q):c.moveTo(...q)}c.stroke();
   if(w>12){const m=Math.floor(d.p.length/4)*2,q0=W2S(d.p[m],d.p[m+1]),q1=W2S(d.p[m+2]??d.p[m],d.p[m+3]??d.p[m+1]);c.fillStyle=d.guess?'#ffb347':'#7dff9a';c.font='12px "IBM Plex Sans KR",sans-serif';c.textAlign='center';c.fillText(`${d.w}×${d.h}`,(q0[0]+q1[0])/2,(q0[1]+q1[1])/2+4)}}c.restore()}
-Object.assign(CMDS,{ORDBOX(){return{prompt(){return !this.a?'발주 낼 영역 — 첫 구석:':'반대쪽 구석:'},point(w){if(!this.a){this.a=w;return}ORD.box=[Math.min(this.a[0],w[0]),Math.min(this.a[1],w[1]),Math.max(this.a[0],w[0]),Math.max(this.a[1],w[1])];endCmd();$('ord').hidden=false;ordRender()},preview(c,w){if(!this.a)return;const[a,b]=W2S(...this.a),[d,f]=W2S(...w);c.save();c.setLineDash([6,4]);c.strokeStyle='#ffd600';c.strokeRect(Math.min(a,d),Math.min(b,f),Math.abs(d-a),Math.abs(f-b));c.restore()}}},
+Object.assign(CMDS,{SNAPANG(){return{prompt(){return !this.a?`방향 각도 입력 (지금 ${snapAng}°, 0 = 원래대로) 또는 기준선 첫 점 클릭:`:'기준선 두 번째 점:'},point(w){if(!this.a){this.a=w;return}const g=Math.atan2(-(w[1]-this.a[1]),w[0]-this.a[0])/R;setAng(g);endCmd()},text(v){const n=parseFloat(v);if(isNaN(n))return false;setAng(n);endCmd();return true},preview(c,w){if(!this.a)return;const[a,b]=W2S(...this.a),[d,f]=W2S(...w);c.save();c.strokeStyle='#ffd600';c.setLineDash([6,4]);c.beginPath();c.moveTo(a,b);c.lineTo(d,f);c.stroke();c.restore()}}},ORDBOX(){return{prompt(){return !this.a?'발주 낼 영역 — 첫 구석:':'반대쪽 구석:'},point(w){if(!this.a){this.a=w;return}ORD.box=[Math.min(this.a[0],w[0]),Math.min(this.a[1],w[1]),Math.max(this.a[0],w[0]),Math.max(this.a[1],w[1])];endCmd();$('ord').hidden=false;ordRender()},preview(c,w){if(!this.a)return;const[a,b]=W2S(...this.a),[d,f]=W2S(...w);c.save();c.setLineDash([6,4]);c.strokeStyle='#ffd600';c.strokeRect(Math.min(a,d),Math.min(b,f),Math.abs(d-a),Math.abs(f-b));c.restore()}}},
 QTO(){openQTO();return null},
  QTOBOX(){return{prompt(){return !this.a?'물량을 낼 영역 — 첫 구석:':'반대쪽 구석:'},point(w){if(!this.a){this.a=w;return}qtoBox=[Math.min(this.a[0],w[0]),Math.min(this.a[1],w[1]),Math.max(this.a[0],w[0]),Math.max(this.a[1],w[1])];endCmd();openQTO()},
   preview(c,w){if(!this.a)return;const[a,b]=W2S(...this.a),[d,f]=W2S(...w);c.save();c.setLineDash([6,4]);c.strokeStyle='#7dff9a';c.strokeRect(Math.min(a,d),Math.min(b,f),Math.abs(d-a),Math.abs(f-b));c.restore()}}}});
@@ -1718,7 +2018,7 @@ const MENUS=[['파일(F)',[['NEW'],['OPEN','Ctrl+O'],['RESUME'],'-',['PININ'],['
  ['편집(E)',[['UNDO','Ctrl+Z'],['REDO','Ctrl+Y'],'-',['SELECTALL','Ctrl+A'],['ERASE','Del'],['COPY']]],
  ['뷰(V)',[['ZOOM'],'-',['VIEW3D'],'-',['PAN'],['REGEN'],'-',['GRID','F7'],['SNAP','F9'],'-',['CLEANSCREEN','Ctrl+0'],['CMDLINE','Ctrl+9'],['SIDEPANEL','Ctrl+3']]],
  ['그리기(D)',[['LINE'],['PLINE'],['RECTANG'],['CIRCLE'],['ARC'],['ELLIPSE'],['POLYGON'],['POINT'],'-',['TEXT'],['HATCH'],['REVCLOUD'],'-',['DUCT'],['DY'],['FIT']]],
- ['치수(N)',[['DIMLINEAR'],['DIMALIGNED'],['DIMCONTINUE'],['DIMRADIUS'],['DIMDIAMETER'],['DIMANGULAR'],['QLEADER'],'-',['DIST'],['AREA']]],
+ ['치수(N)',[['DIMLINEAR'],['DIMALIGNED'],['DIMCONTINUE'],['DIMRADIUS'],['DIMDIAMETER'],['DIMANGULAR'],['QLEADER'],'-',['DIMSTYLE'],'-',['DIST'],['AREA']]],
  ['수정(M)',[['COPY'],['MOVE'],['ROTATE'],['MIRROR'],['SCALE'],['STRETCH'],['OFFSET'],['ARRAY'],'-',['TRIM'],['EXTEND'],['BREAK'],['JOIN'],['FILLET'],['CHAMFER'],['ERASE'],'-',['EXPLODE'],['DIVIDE'],['MEASURE'],['DDEDIT'],['MATCHPROP'],['PROPERTIES']]],
  ['레이어(L)',[['LAYER'],'-',['LAYMCUR'],['LAYOFF'],['LAYISO'],['LAYON'],['LAYFRZ'],['LAYLCK'],['LAYULK'],'-',['PURGE']]],
  ['도구(T)',[['QTY'],['FIT'],'-',['AREA'],['LIST'],['ID'],'-',['OSNAP'],['ALIASEDIT'],'-',['OPTIONS']]],
@@ -1762,7 +2062,11 @@ let OPT_EDIT=null;
 function openOpt(tab){OPT_EDIT={...OPT};fillOpt();optTab(tab||'draft');$('opt').hidden=false}
 function optTab(t){document.querySelectorAll('#optTabs button').forEach(b=>b.classList.toggle('on',b.dataset.o===t));document.querySelectorAll('.opane').forEach(p=>p.hidden=p.id!=='o-'+t)}
 function fillOpt(){document.querySelectorAll('#optBox [data-k]').forEach(i=>{const v=OPT_EDIT[i.dataset.k];if(i.type==='checkbox')i.checked=!!v;else i.value=v});optPrev()}
-function optPrev(){const m=OPT_EDIT.markerSize*2;$('pvMk').style.cssText=`width:${m}px;height:${m}px;border-color:${OPT_EDIT.markerColor}`;const a=OPT_EDIT.aperture*2;$('pvAp').style.cssText=`width:${a}px;height:${a}px`;const p=OPT_EDIT.pickbox*2;$('pvPb').style.cssText=`width:${p}px;height:${p}px;border-style:solid`;$('crossV').textContent=OPT_EDIT.crossPct>=100?'화면 전체':OPT_EDIT.crossPct+'%'}
+function optPrev(){const m=OPT_EDIT.markerSize*2;$('pvMk').style.cssText=`width:${m}px;height:${m}px;border-color:${OPT_EDIT.markerColor}`;const a=OPT_EDIT.aperture*2;$('pvAp').style.cssText=`width:${a}px;height:${a}px`;const p=OPT_EDIT.pickbox*2;$('pvPb').style.cssText=`width:${p}px;height:${p}px;border-style:solid`;$('crossV').textContent=OPT_EDIT.crossPct>=100?'화면 전체':OPT_EDIT.crossPct+'%';dimPv()}
+function dimPv(){const sv=$('dimPv');if(!sv)return;const save=OPT;OPT=OPT_EDIT;try{const th=250,k=.1,ox=40,oy=110;const e={t:'dim',x1:0,y1:0,x2:2400,y2:0,px:1200,py:-600,dir:'h',th};const D=dimParts(e);const X=x=>ox+x*k,Y=y=>oy+y*k;
+ let h=`<line x1="${X(-300)}" y1="${Y(0)}" x2="${X(2700)}" y2="${Y(0)}" stroke="#4fd1ff" stroke-width="2"/>`;for(const q of D.lines)h+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(q[2])}" y2="${Y(q[3])}" stroke="#ffb4a2" stroke-width="1.5"/>`;
+ for(const q of D.tris)h+=`<polygon points="${X(q[0])},${Y(q[1])} ${X(q[2])},${Y(q[3])} ${X(q[4])},${Y(q[5])}" fill="#ffb4a2"/>`;for(const q of D.dots)h+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${Math.max(2,q[2]*k)}" fill="#ffb4a2"/>`;
+ h+=`<text x="${X(1200)}" y="${Y(-600)-6}" fill="#ffb4a2" font-size="${th*k}" text-anchor="middle">2400</text>`;sv.innerHTML=h}finally{OPT=save}}
 $('optBox').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=e.target;OPT_EDIT[k]=i.type==='checkbox'?i.checked:(i.type==='range'||i.tagName==='SELECT'||i.type==='number')?+i.value:i.value;optPrev()});
 $('optTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)optTab(b.dataset.o)});
 function applyOpt(){OPT={...OPT_EDIT};BG=OPT.bg;try{localStorage.setItem('jwpcOpts',JSON.stringify(OPT))}catch(e){}cacheDirty();reqDraw();msg('옵션을 적용했어요')}
@@ -1776,7 +2080,7 @@ $('opt').addEventListener('mousedown',e=>{if(e.target.id==='opt'){$('opt').hidde
 stat();renderLayers();renderQty();setPrompt();resize();zoomExt();syncProps();try{if(localStorage.getItem('jwpcSide')==='0')document.body.classList.add('noside')}catch(e){}
 msg('지Woon\'s CAD 준비 완료 — 새 도면이에요. 전에 하던 작업은 파일 → 이전 작업 열기');
 cmdIn.focus();
-window.JW={ORD:()=>ORD,ordFind,W2S,S2W,ents,view,sel,hitTest,dim:()=>[SW,SH],PK:()=>PK};
+window.JW={ORD:()=>ORD,ordFind,ordMakerData,ordPlanE,ordRender,ordCommit,ordPt,ordTees,ordUndo,setAng,snapAng:()=>snapAng,W2S,S2W,ents,view,sel,hitTest,dim:()=>[SW,SH],PK:()=>PK};
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
